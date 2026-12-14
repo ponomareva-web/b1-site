@@ -374,6 +374,11 @@ body.menu-open .btn--menu .i-close, body.menu-open .btn--burger .i-close { displ
 .so__bg .so__img--services { inset: 88px 237px; width: calc(100% - 474px); height: calc(100% - 176px); }
 .so[data-state="services"] .so__img--services { opacity: 1; }
 .so[data-state="services"] .so__img--industries { opacity: 0; }
+/* фон отрасли: при наведении на плитку и пока она выбрана (data-bg на секции) */
+.so__img--mining { opacity: 0; }
+.so__bg .so__img--mining { inset: 88px 237px; width: calc(100% - 474px); height: calc(100% - 176px); }
+.so[data-state="industries"][data-bg="mining"] .so__img--mining { opacity: 1; }
+.so[data-state="industries"][data-bg="mining"] .so__img--industries { opacity: 0; }
 .so__in { position: relative; height: 800px; }
 .so__top { display: flex; justify-content: space-between; padding-top: 48px; }
 .so__counter {
