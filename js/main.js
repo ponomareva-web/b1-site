@@ -1,5 +1,23 @@
 /* Б1 — главная: анимации, меню, вкладки, ленты */
 (() => {
+  /* ---------- Типограф: без висячих предлогов и союзов, тире не отрывается от слова ---------- */
+  (() => {
+    const short = /(^|[\s(«"„])([А-ЯЁа-яё]|[а-яё]{2}|без|для|над|под|при|про|изо|обо|что|как|или|так|его|нам|вас|вам|Для|При|Без|Над|Под|Про|Что|Как)[ \t\n]+/g;
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => /^(SCRIPT|STYLE|TEXTAREA|svg|SVG)$/.test(n.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+    });
+    const nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(n => {
+      let t = n.nodeValue;
+      if (!t.trim()) return;
+      let prev;
+      do { prev = t; t = t.replace(short, '$1$2\u00A0'); } while (t !== prev); // повторяем для цепочек вида «и в»
+      t = t.replace(/ +([—–])/g, '\u00A0$1');
+      if (t !== n.nodeValue) n.nodeValue = t;
+    });
+  })();
+
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mqMobile = window.matchMedia('(max-width: 1023px)');
   const $ = (s, r = document) => r.querySelector(s);
