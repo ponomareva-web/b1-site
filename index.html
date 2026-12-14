@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Montserrat-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=55">
+<link rel="stylesheet" href="css/style.css?v=56">
 <script>document.documentElement.classList.add('js');
 (function () { // масштаб: до 1023 — мобильная версия; 1024–1439 — макет 1440 уменьшается; 1440 — как есть; шире — макет 1440 пропорционально увеличивается.
   // На широких экранах (шире 1920) боковые поля растут быстрее содержимого (как на РЕД СОФТ):
@@ -440,9 +440,10 @@
 </section>
 
 <!-- ============ Услуги и отрасли — вариант 2 (только десктоп) ============ -->
-<section class="so2" id="so2" data-state="industries" aria-label="Услуги и отрасли">
+<section class="so2" id="so2" data-state="industries" data-bg="agro" aria-label="Услуги и отрасли">
   <div class="so2__bg" aria-hidden="true">
     <picture><source media="(max-width: 1023px)" srcset="assets/img/wheat-v2-m-720.jpg 720w, assets/img/wheat-v2-m-1080.jpg 1080w" sizes="100vw"><img class="so2__img so2__img--industries" src="assets/img/wheat-v2-1440.jpg" srcset="assets/img/wheat-v2-1440.jpg 1440w, assets/img/wheat-v2-2448.jpg 2448w" sizes="100vw" alt="" loading="lazy"></picture>
+    <img class="so2__img so2__img--mining" src="assets/img/mining-1440.jpg" srcset="assets/img/mining-720.jpg 720w, assets/img/mining-1440.jpg 1440w" sizes="100vw" alt="" loading="lazy">
     <picture><source media="(max-width: 1023px)" srcset="assets/img/folder-v2-m-720.jpg 720w, assets/img/folder-v2-m-1080.jpg 1080w" sizes="100vw"><img class="so2__img so2__img--services" src="assets/img/folder-v2-1440.jpg" srcset="assets/img/folder-v2-1440.jpg 1440w, assets/img/folder-v2-2448.jpg 2448w" sizes="100vw" alt="" loading="lazy"></picture>
     <i class="so2__spot so2__spot--i1"></i><i class="so2__spot so2__spot--i2"></i>
     <i class="so2__spot so2__spot--s1"></i>
@@ -468,8 +469,8 @@
       <div class="so2__scroll">
         <ul class="so2__list so2__list--industries" data-stagger>
           <li><a href="#" data-anim="fade"><span>Автомобильная промышленность</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="#" data-anim="fade"><span>АПК и агротех</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="#" data-anim="fade"><span>Горнодобывающая<br> и металлургическая отрасль</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="#" class="is-active" data-bg="agro" aria-current="true" data-anim="fade"><span>АПК и агротех</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="#" data-bg="mining" data-anim="fade"><span>Горнодобывающая<br> и металлургическая отрасль</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
           <li><a href="#" data-anim="fade"><span>Государственные организации</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
           <li><a href="#" data-anim="fade"><span>Медико-биологическая<br> и фармацевтическая отрасли</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
           <li><a href="#" data-anim="fade"><span>Недвижимость, гостиничный<br> бизнес и строительство</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
@@ -543,7 +544,7 @@
       <img class="d-only" src="assets/icons/eww-2027.svg" alt="" width="1392" height="454">
       <img class="m-only" src="assets/icons/eww-2027-mobile.svg" alt="" width="328" height="107">
     </div>
-    <h2 class="h-section women__title" data-anim="blur">Открываем новые возможности для женщин в бизнесе</h2>
+    <h2 class="h-section women__title" data-anim="blur">Открываем новые<br class="d"> возможности для женщин<br class="d"> в бизнесе</h2>
     <p class="women__text" data-anim="fade">Программа «Деловые женщины» —<br class="m"> это ежегодный конкурс<br class="d"> и серия образовательных проектов компании<br class="m"> Б1 по поддержке женского предпринимательства и расширению возможностей карьерного роста среди женщин. Прием заявок на конкурс «Деловые женщины 2027» уже открыт!</p>
     <div class="video women__video" data-anim="fade">
       <img src="assets/img/women.jpg" alt="Участницы программы «Деловые женщины»" loading="lazy">
@@ -656,6 +657,6 @@
   </div>
 </div>
 
-<script src="js/main.js?v=16" defer></script>
+<script src="js/main.js?v=17" defer></script>
 </body>
 </html>
