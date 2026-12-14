@@ -150,8 +150,8 @@ sup { font-size: 24px; vertical-align: top; line-height: 1; margin-left: 10px; p
 /* =========================================================
    Шапка
    ========================================================= */
-.header {
-  position: fixed; inset: 0 0 auto; z-index: 50;
+.header { /* шапка уезжает вместе со страницей и не возвращается плашкой при прокрутке вверх */
+  position: absolute; inset: 0 0 auto; z-index: 50;
   transition: transform .4s var(--ease);
 }
 .header__in {
@@ -188,7 +188,7 @@ body:not(.menu-open) .header.is-solid .logo-mark { visibility: visible; }
 .header.is-solid .btn--icon, body.menu-open .btn--icon { background: var(--lg); }
 .header.is-solid .btn--lang, body.menu-open .btn--lang { background: var(--lg); color: var(--dk); }
 .header.is-hidden { transform: translateY(-100%); }
-body.menu-open .header { transform: none; }
+body.menu-open .header { position: fixed; transform: none; }
 .header .btn--menu:hover, .header .btn--menu:focus-visible { background: var(--dk); color: var(--white); }
 body.menu-open .i-grid { display: none; }
 body.menu-open .btn--menu .i-close, body.menu-open .btn--burger .i-close { display: block; }
