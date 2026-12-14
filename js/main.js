@@ -248,17 +248,18 @@
   /* ---------- Фон «Услуг и отраслей» под отрасль ----------
      У плиток с data-bg есть свой фон: «АПК и агротех» — колосья (по умолчанию), «Горнодобывающая» — камни.
      Фон показывает наведённую плитку, иначе выбранную; плитка, чей фон на экране, подсвечена. */
-  if (so) {
+  [[so, '.tile'], [so2, '.so2__list--industries a']].forEach(([sec, sel]) => {
+    if (!sec) return;
     const setBg = () => {
-      const hov = $('.tile[data-bg]:hover, .tile[data-bg]:focus-visible', so);
-      const act = $('.tile.is-active[data-bg]', so);
+      const hov = $(sel + '[data-bg]:hover, ' + sel + '[data-bg]:focus-visible', sec);
+      const act = $(sel + '.is-active[data-bg]', sec);
       const bg = (hov || act || {}).dataset?.bg;
-      if (bg) so.dataset.bg = bg; // у плитки без своей картинки фон остаётся прежним
+      if (bg) sec.dataset.bg = bg; // у отрасли без своей картинки фон остаётся прежним
     };
-    $$('.tile', so).forEach(t => {
+    $$(sel, sec).forEach(t => {
       ['mouseenter', 'mouseleave', 'focus', 'blur', 'click'].forEach(ev => t.addEventListener(ev, () => requestAnimationFrame(setBg)));
     });
-  }
+  });
 
   /* ---------- Переключатель вариантов (для показа клиенту) ---------- */
   const vs = $('#vswitch');
