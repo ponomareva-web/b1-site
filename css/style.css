@@ -413,7 +413,7 @@ br.m { display: none; }
 @media (max-width: 1023px) { .tiles > li.only-m { display: block; } .tiles > li.only-d { display: none; } }
 .so__special { margin: 24px 0 16px; }
 @media (min-width: 1024px) {
-  .so__panel[data-so-panel="services"] .tile:not(:hover):not(:focus-visible) { height: 120px; }
+  .so__panel[data-so-panel="services"] .tile:not(:hover):not(:focus-visible):not(.is-active) { height: 120px; }
   .so[data-counter="services"] .so__counter { left: auto; right: calc(var(--pad) + 20px); }
 
   /* Стрелки: активная — белая с чёрной иконкой, неактивная — стекло с белой */
@@ -433,8 +433,8 @@ br.m { display: none; }
     transition: height .4s var(--ease), background-color .25s, color .25s;
   }
   .tile .abox { display: inline-grid; align-self: flex-end; --bg: var(--dk); --fg: var(--white); opacity: 0; transition: opacity .25s; }
-  .tile:hover, .tile:focus-visible { height: 230px; background: var(--white); color: var(--dk); }
-  .tile:hover .abox, .tile:focus-visible .abox { opacity: 1; }
+  .tile:hover, .tile:focus-visible, .tile.is-active { height: 230px; background: var(--white); color: var(--dk); }
+  .tile:hover .abox, .tile:focus-visible .abox, .tile.is-active .abox { opacity: 1; } /* выбранная плитка остаётся активной */
 
   /* Услуги — по макету 188:711: счётчика нет, спецнаправления справа сверху, 4 плитки по 120 */
   .so[data-state="services"] .so__counter { opacity: 0; visibility: hidden; }
@@ -835,8 +835,8 @@ br.m { display: none; }
   .js .so2__list a[data-anim].is-in { transition: opacity 1s var(--ease) var(--d, 0s), color .25s; }
   .so2__list a > span { max-width: 540px; }
   .so2__arr { width: 32px; height: 32px; flex: none; margin: -3px 0 -6px; opacity: 0; transition: opacity .25s; }
-  .so2__list a:hover, .so2__list a:focus-visible { color: var(--white); }
-  .so2__list a:hover .so2__arr, .so2__list a:focus-visible .so2__arr { opacity: 1; }
+  .so2__list a:hover, .so2__list a:focus-visible, .so2__list a.is-active { color: var(--white); }
+  .so2__list a:hover .so2__arr, .so2__list a:focus-visible .so2__arr, .so2__list a.is-active .so2__arr { opacity: 1; }
   .so2__thumb { position: absolute; top: 0; right: 0; width: 2px; height: 126px; background: var(--white); transition: opacity .25s; }
 
   /* счётчик услуг */
@@ -959,4 +959,8 @@ body.menu-open .vswitch { display: none; }
 @media (max-width: 1023px) {
   .so__in, .so2 { height: clamp(520px, 100svh, 640px); }
 }
-
+@media (max-width: 1023px) {
+  .tile.is-active { background: var(--white); color: var(--dk); }
+  .tile.is-active .abox { --bg: var(--dk); --fg: var(--white); }
+  .so2__list a.is-active { color: var(--white); }
+}
