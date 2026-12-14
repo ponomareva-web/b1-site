@@ -227,6 +227,19 @@
     item.setAttribute('aria-current', 'true');
   }));
 
+  /* ---------- Фон «Услуг и отраслей» под отрасль: при наведении на плитку и пока она выбрана ---------- */
+  if (so) {
+    const setBg = () => {
+      const hov = $('.tile[data-bg]:hover, .tile[data-bg]:focus-visible', so);
+      const act = $('.tile.is-active', so);
+      const bg = (hov && hov.dataset.bg) || (act && act.dataset.bg) || '';
+      if (bg) so.dataset.bg = bg; else delete so.dataset.bg;
+    };
+    $$('.tile', so).forEach(t => {
+      ['mouseenter', 'mouseleave', 'focus', 'blur', 'click'].forEach(ev => t.addEventListener(ev, () => requestAnimationFrame(setBg)));
+    });
+  }
+
   /* ---------- Переключатель вариантов (для показа клиенту) ---------- */
   const vs = $('#vswitch');
   if (vs) {
