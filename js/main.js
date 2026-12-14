@@ -60,18 +60,9 @@
   };
   window.addEventListener('resize', () => { if (!reduce) parallax(); });
 
-  /* ---------- Шапка: прячется при прокрутке вниз, появляется при прокрутке вверх ---------- */
+  /* ---------- Шапка: на месте вверху страницы, при прокрутке уезжает вместе с контентом (без закреплённой плашки) ---------- */
   const header = $('#header');
-  let lastY = window.scrollY;
   const onScroll = () => {
-    const y = window.scrollY;
-    if (!document.body.classList.contains('menu-open')) {
-      header.classList.toggle('is-solid', y > 40);
-      // вниз — шапка сразу уходит; вверх — возвращается закреплённой с компактным логотипом
-      if (y > lastY && y > 0) header.classList.add('is-hidden');
-      else if (y < lastY || y <= 0) header.classList.remove('is-hidden');
-    }
-    lastY = y;
     if (!reduce && !ticking) { ticking = true; requestAnimationFrame(parallax); }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
