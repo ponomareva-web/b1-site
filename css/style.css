@@ -762,7 +762,9 @@ br.m { display: none; }
 [data-v-hero="2"] .hero__bg--v2 { display: block; }
 .hero__bg--v2 img { object-position: 50% 50%; }
 @media (min-width: 1024px) {
-  .hero__bg--v2 img { top: -322px; aspect-ratio: 1440 / 1555; min-height: calc(100% + 322px); } /* фото поднято на 60; снизу не остаётся пустоты */
+  /* фото переговоров: руки на столе — на 87% первого экрана, как в макете 1440×800, на любых пропорциях окна.
+     Высота фото = ширина × 1555/1440; руки на 61,6% высоты фото → смещение = 696·hs − 0,665·ширина */
+  .hero__bg--v2 img { top: calc(696px * var(--hs, 1) - 0.665 * var(--lw, 1440px)); aspect-ratio: 1440 / 1555; min-height: calc(100% - 696px * var(--hs, 1) + 0.665 * var(--lw, 1440px)); }
   [data-v-hero="2"] .hero__shade:not(.hero__shade--v2) { display: none; }
   [data-v-hero="2"] .hero__shade--v2 { display: block; background: none; }
   .hero__shade--v2 i { position: absolute; border-radius: 50%; }
