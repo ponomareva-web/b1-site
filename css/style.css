@@ -981,6 +981,9 @@ body.menu-open .vswitch { display: none; }
   .hero__screen { top: calc(163px * var(--hs, 1)); }
   .hero__about-row { top: calc(442px * var(--hs, 1)); }
   [data-v-hero="2"] .hero__about-row { top: calc(458px * var(--hs, 1)); }
+  /* портрет (вариант 1): подбородок и шея на 75% первого экрана, как в макете 1440×800, на любых пропорциях окна.
+     Фото квадратное (высота = ширине), подбородок на 44,4% высоты фото → смещение = 600·hs − 0,444·ширина */
+  .hero__bg--v1 img { top: calc(600px * var(--hs, 1) - 0.444 * var(--lw, 1440px)); min-height: calc(100% - 600px * var(--hs, 1) + 0.444 * var(--lw, 1440px)); }
   .hero__focus { top: calc(674px * var(--hs, 1)); }
   .hero__figures { top: calc(848px * var(--hs, 1)); }
 }
