@@ -227,13 +227,15 @@
     item.setAttribute('aria-current', 'true');
   }));
 
-  /* ---------- Фон «Услуг и отраслей» под отрасль: при наведении на плитку и пока она выбрана ---------- */
+  /* ---------- Фон «Услуг и отраслей» под отрасль ----------
+     У плиток с data-bg есть свой фон: «АПК и агротех» — колосья (по умолчанию), «Горнодобывающая» — камни.
+     Фон показывает наведённую плитку, иначе выбранную; плитка, чей фон на экране, подсвечена. */
   if (so) {
     const setBg = () => {
       const hov = $('.tile[data-bg]:hover, .tile[data-bg]:focus-visible', so);
-      const act = $('.tile.is-active', so);
-      const bg = (hov && hov.dataset.bg) || (act && act.dataset.bg) || '';
-      if (bg) so.dataset.bg = bg; else delete so.dataset.bg;
+      const act = $('.tile.is-active[data-bg]', so);
+      const bg = (hov || act || {}).dataset?.bg;
+      if (bg) so.dataset.bg = bg; // у плитки без своей картинки фон остаётся прежним
     };
     $$('.tile', so).forEach(t => {
       ['mouseenter', 'mouseleave', 'focus', 'blur', 'click'].forEach(ev => t.addEventListener(ev, () => requestAnimationFrame(setBg)));
