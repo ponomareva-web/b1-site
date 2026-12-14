@@ -762,7 +762,7 @@ br.m { display: none; }
 [data-v-hero="2"] .hero__bg--v2 { display: block; }
 .hero__bg--v2 img { object-position: 50% 50%; }
 @media (min-width: 1024px) {
-  .hero__bg--v2 img { top: -262px; aspect-ratio: 1440 / 1555; }
+  .hero__bg--v2 img { top: -322px; aspect-ratio: 1440 / 1555; min-height: calc(100% + 322px); } /* фото поднято на 60; снизу не остаётся пустоты */
   [data-v-hero="2"] .hero__shade:not(.hero__shade--v2) { display: none; }
   [data-v-hero="2"] .hero__shade--v2 { display: block; background: none; }
   .hero__shade--v2 i { position: absolute; border-radius: 50%; }
