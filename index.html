@@ -6,7 +6,7 @@
 <title>Группа компаний Б1 — аудит и консалтинг</title>
 <meta name="description" content="Группа компаний Б1 – лидер в сфере аудита и консалтинга с международной экспертизой">
 <link rel="preload" href="assets/fonts/Montserrat-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=50">
+<link rel="stylesheet" href="css/style.css?v=51">
 <script>document.documentElement.classList.add('js');
 (function () { // масштаб: до 1023 — мобильная версия; 1024–1439 — макет 1440 уменьшается; 1440 — как есть; шире — макет 1440 пропорционально увеличивается.
   // На широких экранах (шире 1920) боковые поля растут быстрее содержимого (как на РЕД СОФТ):
@@ -36,6 +36,7 @@
     d.style.setProperty('--zoom', k);
     d.style.setProperty('--unzoom', 1 / k);
     d.style.setProperty('--screen', (innerHeight / k).toFixed(1) + 'px'); // высота экрана в px макета
+    d.style.setProperty('--lw', (w / k).toFixed(1) + 'px'); // ширина раскладки в px макета
     // первый экран: в макете он 800 px высотой; на более низких окнах раскладка по вертикали сжимается (не меньше 0.78)
     d.style.setProperty('--hs', Math.min(1, Math.max(0.78, innerHeight / k / 800)).toFixed(4));
   }
