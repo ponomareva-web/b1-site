@@ -964,3 +964,15 @@ body.menu-open .vswitch { display: none; }
   .tile.is-active .abox { --bg: var(--dk); --fg: var(--white); }
   .so2__list a.is-active { color: var(--white); }
 }
+
+/* ---------- Первый экран: в окно помещается то же, что в макете 1440×800 ----------
+   (шапка, заголовок, «35+ лет», «В фокусе» с тегами). --hs = высота окна / 800 в px макета, от 0.78 до 1. */
+@media (min-width: 1024px) {
+  .hero { height: calc(848px * var(--hs, 1) + 397px); }
+  .hero__screen { top: calc(163px * var(--hs, 1)); }
+  .hero__about-row { top: calc(442px * var(--hs, 1)); }
+  [data-v-hero="2"] .hero__about-row { top: calc(458px * var(--hs, 1)); }
+  .hero__focus { top: calc(674px * var(--hs, 1)); }
+  .hero__figures { top: calc(848px * var(--hs, 1)); }
+}
+
