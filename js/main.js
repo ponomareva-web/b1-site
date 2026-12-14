@@ -217,6 +217,16 @@
     so2.updateThumb = updateThumb;
   }
 
+  /* ---------- Выбранная отрасль / услуга остаётся активной ---------- */
+  $$('.tiles, .so2__list').forEach(list => list.addEventListener('click', e => {
+    const item = e.target.closest('.tile, .so2__list a');
+    if (!item || !list.contains(item)) return;
+    if (item.getAttribute('href') === '#') e.preventDefault();
+    $$('.tile.is-active, .so2__list a.is-active', list).forEach(a => { if (a !== item) { a.classList.remove('is-active'); a.removeAttribute('aria-current'); } });
+    item.classList.add('is-active');
+    item.setAttribute('aria-current', 'true');
+  }));
+
   /* ---------- Переключатель вариантов (для показа клиенту) ---------- */
   const vs = $('#vswitch');
   if (vs) {
