@@ -294,7 +294,8 @@ body.menu-open .btn--menu .i-close, body.menu-open .btn--burger .i-close { displ
 .qmark:hover + .tip__box, .tip__box:hover, .tip:focus-within .tip__box, .tip.is-open .tip__box {
   opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s var(--ease), visibility 0s;
 }
-.hero__screen { z-index: 2; }
+.hero__screen { z-index: 2; will-change: transform, opacity; }
+.hero__about-row { will-change: transform; }
 .hero__figures .figure--2 { z-index: 2; }
 
 .hero__more { position: absolute; inset: 0; pointer-events: none; }
@@ -375,7 +376,7 @@ body.menu-open .btn--menu .i-close, body.menu-open .btn--burger .i-close { displ
 .so__in { position: relative; height: 800px; }
 .so__top { display: flex; justify-content: space-between; padding-top: 48px; }
 .so__counter {
-  position: absolute; top: 28px; left: calc(var(--pad) + (100% - 48px - 88px) / 12 * 9 + 72px - 1px);
+  position: absolute; top: 28px; left: calc(var(--pad) + (100% - 2 * var(--pad) - 88px) / 12 * 9 + 72px - 1px);
   display: flex; align-items: flex-start;
 }
 .so__num { font-size: 240px; line-height: 1; letter-spacing: -.02em; }
@@ -534,7 +535,7 @@ br.m { display: none; }
 .footer__cards .card { min-height: 160px; }
 .footer__copy, .footer__note { position: absolute; bottom: 26px; font-size: 14px; opacity: .4; }
 .footer__copy { left: var(--pad); }
-.footer__note { left: calc(var(--pad) + (100% - 136px) / 12 * 3 + 24px); max-width: 303px; letter-spacing: -.01em; }
+.footer__note { left: calc(var(--pad) + (100% - 2 * var(--pad) - 88px) / 12 * 3 + 24px); max-width: 303px; letter-spacing: -.01em; }
 
 /* =========================================================
    Анимации появления
@@ -633,7 +634,7 @@ br.m { display: none; }
   /* первый экран */
   .hero { height: auto; background: var(--lg); overflow: visible; }
   .hero__bg { height: 640px; bottom: auto; overflow: hidden; }
-  .hero__bg img { top: 0; left: 50%; width: auto; height: 100%; transform: translateX(-50%); }
+  .hero__bg img { top: 0; left: 50%; width: auto; min-width: 100%; height: 100%; object-fit: cover; transform: translateX(-50%); }
   .hero__shade { height: 640px; bottom: auto; background: linear-gradient(180deg, rgba(15, 48, 42, 0) 40%, rgba(15, 48, 42, .85) 100%); }
   .hero__screen { position: relative; inset: auto; height: 640px; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 24px; }
   .hero__title { display: flex; flex-direction: column; gap: 28px; }
@@ -845,13 +846,37 @@ br.m { display: none; }
 }
 
 /* ---------- Переключатель вариантов ---------- */
-.vswitch { position: fixed; right: 16px; bottom: 16px; z-index: 300; font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--white); }
-.vswitch__body { display: grid; gap: 10px; min-width: 232px; padding: 12px; border-radius: var(--r); background: var(--dk); box-shadow: 0 8px 24px rgba(0, 0, 0, .2); }
-.vswitch__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.vswitch__opts { display: flex; gap: 4px; }
-.vswitch__opts button { width: 32px; height: 28px; border-radius: 4px; background: rgba(255, 255, 255, .1); color: var(--white); transition: background-color .25s; }
-.vswitch__opts button:hover { background: rgba(255, 255, 255, .2); }
-.vswitch__opts button.is-active { background: var(--green); }
+/* Переключатель вариантов — вертикальная панель справа (как на РЕД СОФТ).
+   Масштаб страницы на неё не действует: --unzoom = 1 / zoom выставляется в <head>. */
+.vswitch {
+  position: fixed; right: 12px; top: 50%; transform: translateY(-50%); z-index: 300;
+  zoom: var(--unzoom, 1);
+  display: flex; flex-direction: column; padding: 4px;
+  background: var(--dk); border-radius: var(--r); box-shadow: 0 8px 32px rgba(18, 18, 20, .25);
+  font-weight: 500; color: var(--white);
+}
+.vswitch__grp { display: flex; flex-direction: column; gap: 2px; }
+.vswitch__grp + .vswitch__grp { margin-top: 6px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .15); }
+.vswitch__lbl { display: block; padding: 2px 0 4px; text-align: center; font-size: 9px; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; color: rgba(255, 255, 255, .45); }
+.vswitch button {
+  position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 4px;
+  font-size: 14px; color: rgba(255, 255, 255, .6); transition: color .25s, background-color .25s;
+}
+.vswitch button:hover { color: var(--white); background: rgba(255, 255, 255, .1); }
+.vswitch button.is-active { background: var(--green); color: var(--white); }
+.vswitch button::after {
+  content: attr(data-tip); position: absolute; right: calc(100% + 12px); top: 50%; transform: translate(6px, -50%);
+  padding: 6px 10px; border-radius: 4px; background: var(--dk); color: var(--white);
+  font-size: 12px; line-height: 1.2; white-space: nowrap; opacity: 0; pointer-events: none;
+  transition: opacity .25s, transform .35s var(--ease);
+}
+.vswitch button:hover::after, .vswitch button:focus-visible::after { opacity: 1; transform: translate(0, -50%); }
+@media (max-width: 1023px) {
+  .vswitch { right: 8px; top: auto; bottom: 12px; transform: none; padding: 3px; }
+  .vswitch__lbl { font-size: 8px; padding: 1px 0 3px; }
+  .vswitch button { width: 30px; height: 30px; font-size: 12px; }
+  .vswitch button::after { display: none; }
+}
 
 /* ---------- Услуги и отрасли, вариант 2 — адаптив (макет 286:13271) ---------- */
 @media (max-width: 1023px) {
@@ -921,9 +946,3 @@ br.m { display: none; }
   .menu__subscribe { height: 48px; font-size: 14px; letter-spacing: -.02em; }
 }
 body.menu-open .vswitch { display: none; }
-@media (max-width: 1023px) {
-  .vswitch { right: 8px; bottom: 8px; font-size: 11px; }
-  .vswitch__body { min-width: 0; gap: 6px; padding: 8px; }
-  .vswitch__row { gap: 10px; }
-  .vswitch__opts button { width: 26px; height: 24px; }
-}
