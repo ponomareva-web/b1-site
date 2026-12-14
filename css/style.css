@@ -478,7 +478,7 @@ br.m { display: none; }
 .women__in { position: relative; height: 908px; }
 .women__logo { position: absolute; top: 46px; left: var(--pad); right: var(--pad); }
 .women__logo img { width: 100%; height: auto; }
-.women__title { position: relative; padding-top: 35px; max-width: 560px; }
+.women__title { position: relative; padding-top: 49px; max-width: 560px; } /* как заголовок «Услуг и отраслей» */
 .women__text { position: absolute; top: 548px; left: var(--pad); width: 520px; line-height: 1.4; }
 .women__video { position: absolute; top: 548px; left: calc(50% + 4px); right: 0; height: 360px; }
 .women__cards { position: absolute; left: var(--pad); bottom: 0; width: calc(50% - 4px - var(--pad)); } /* до середины сетки при любом поле */
