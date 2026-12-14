@@ -440,6 +440,10 @@ br.m { display: none; }
   .tile .abox { display: inline-grid; align-self: flex-end; --bg: var(--dk); --fg: var(--white); opacity: 0; transition: opacity .25s; }
   .tile:hover, .tile:focus-visible, .tile.is-active { height: 230px; background: var(--white); color: var(--dk); }
   .tile:hover .abox, .tile:focus-visible .abox, .tile.is-active .abox { opacity: 1; } /* выбранная плитка остаётся активной */
+  /* при наведении на другую плитку выбранная сворачивается: раскрыта всегда одна */
+  .tiles:has(.tile:hover) .tile.is-active:not(:hover) { height: 140px; background: rgba(255, 255, 255, .1); color: inherit; }
+  .tiles:has(.tile:hover) .tile.is-active:not(:hover) .abox { opacity: 0; }
+  .so__panel[data-so-panel="services"] .tiles:has(.tile:hover) .tile.is-active:not(:hover) { height: 120px; }
 
   /* Услуги — по макету 188:711: счётчика нет, спецнаправления справа сверху, 4 плитки по 120 */
   .so[data-state="services"] .so__counter { opacity: 0; visibility: hidden; }
