@@ -793,7 +793,7 @@ br.m { display: none; }
   .so2[data-state="services"] .so2__spot--s1 { opacity: 1; }
   .so2[data-state="services"] .so2__spot--s2 { opacity: .8; }
 
-  .so2__title { position: absolute; left: var(--pad); top: 24px; }
+  .so2__title { position: absolute; left: var(--pad); top: 48px; } /* как в первом варианте */
 
   /* спецнаправления — слева снизу, только во вкладке «Услуги» */
   .so2__tags { position: absolute; left: var(--pad); bottom: 24px; width: 553px; transition: opacity .4s ease, visibility .4s; }
@@ -947,3 +947,15 @@ br.m { display: none; }
   .menu__subscribe { height: 48px; font-size: 14px; letter-spacing: -.02em; }
 }
 body.menu-open .vswitch { display: none; }
+
+/* ---------- «Услуги и отрасли» (оба варианта) и «Зеленый свет…» — по высоте в один экран ----------
+   --screen — высота окна в px макета (с учетом масштаба), выставляется в <head>.
+   Высота секции = высоте экрана, но не больше макетных 800 и не меньше 620, чтобы элементы не наезжали. */
+@media (min-width: 1024px) {
+  .so__in, .so2, .career { height: clamp(620px, var(--screen, 800px), 800px); }
+  .so__bottom { top: auto; height: 320px; } /* вкладки и плитки — от низа секции, как в макете */
+}
+@media (max-width: 1023px) {
+  .so__in, .so2 { height: clamp(520px, 100svh, 640px); }
+}
+
