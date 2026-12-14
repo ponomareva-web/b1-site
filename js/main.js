@@ -36,19 +36,29 @@
     track.appendChild(copy);
   });
 
-  /* ---------- Параллакс первого экрана ---------- */
+  /* ---------- Параллакс первого экрана: фон отстаёт, контент обгоняет прокрутку ---------- */
+  // фон: смещается вниз → движется медленнее страницы (скорость 1 − kBg);
+  // заголовок и подзаголовок: смещаются вверх → движутся быстрее страницы (скорость 1 + kFg)
+  // и плавно гаснут; блок «35+ лет» — чуть быстрее страницы, но медленнее заголовка.
   const hero = $('#hero');
   const heroBgs = $$('.hero__bg', hero);
+  const heroScreen = $('.hero__screen', hero);
+  const heroAbout = $('.hero__about-row', hero);
   let ticking = false;
   const parallax = () => {
     ticking = false;
-    const y = window.scrollY;
-    const h = hero.offsetHeight;
+    const y = Math.max(0, window.scrollY);
+    const h = hero.getBoundingClientRect().height; // экранные px
     if (y > h) return;
-    const k = mqMobile.matches ? 0.3 : 0.4;
-    const t = y * k / zoom(); // прокрутка — в экранных px, сдвиг внутри масштаба — в px макета
-    heroBgs.forEach(bg => { bg.style.transform = `translate3d(0, ${t}px, 0)`; });
+    const m = mqMobile.matches;
+    const z = zoom(); // прокрутка — в экранных px, сдвиг внутри масштаба — в px макета
+    const kBg = m ? 0.3 : 0.4, kFg = m ? 0.25 : 0.35, kAbout = m ? 0 : 0.15;
+    heroBgs.forEach(bg => { bg.style.transform = `translate3d(0, ${y * kBg / z}px, 0)`; });
+    heroScreen.style.transform = `translate3d(0, ${-y * kFg / z}px, 0)`;
+    heroScreen.style.opacity = String(Math.max(0, 1 - y / (window.innerHeight * (m ? 0.9 : 1))));
+    if (heroAbout) heroAbout.style.transform = kAbout ? `translate3d(0, ${-y * kAbout / z}px, 0)` : '';
   };
+  window.addEventListener('resize', () => { if (!reduce) parallax(); });
 
   /* ---------- Шапка: прячется при прокрутке вниз, появляется при прокрутке вверх ---------- */
   const header = $('#header');
