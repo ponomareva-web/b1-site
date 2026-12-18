@@ -504,12 +504,13 @@ br.m { display: none; }
 .women__cards .card--low:hover, .women__cards .card--low:focus-visible,
 .career__cards .card:hover, .career__cards .card:focus-visible { min-height: calc(250px * var(--wr, 1)); }
 .women__cards .card, .career__cards .card { justify-content: flex-end; padding-right: 72px; }
-.women__cards .abox { top: auto; bottom: 16px; }
+.women__cards .abox, .career__cards .abox { top: auto; bottom: 16px; }
 .card--glass::after, .card--white::after { /* зелёный уголок при наведении */
   content: ""; position: absolute; top: 24px; right: 22px; width: 16px; height: 16px;
   background: var(--green); clip-path: polygon(0 0, 100% 0, 100% 100%); opacity: 0; transition: opacity .25s;
 }
-.women__cards .card:hover::after, .women__cards .card:focus-visible::after { opacity: 1; }
+.women__cards .card:hover::after, .women__cards .card:focus-visible::after,
+.career__cards .card:hover::after, .career__cards .card:focus-visible::after { opacity: 1; }
 
 .video { overflow: hidden; background: #164642; }
 .video img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
@@ -554,7 +555,7 @@ br.m { display: none; }
 .career__cards { align-items: end; }
 .career__cards .card { min-height: 140px; transition: min-height .45s var(--ease), background-color .3s; }
 .career__box {
-  position: absolute; top: 0; bottom: 0; right: 0; left: calc(50% + 4px);
+  position: absolute; top: 0; bottom: 0; right: var(--pad); left: calc(50% + 4px); /* по сетке, как кнопки слева */
   display: flex; flex-direction: column; justify-content: space-between; padding: 24px;
   background: var(--green);
 }
