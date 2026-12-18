@@ -139,7 +139,7 @@ sup { font-size: 24px; vertical-align: top; line-height: 1; margin-left: 10px; p
   transition: background-color .3s;
 }
 .card .abox { position: absolute; top: 24px; right: 24px; transition: transform .3s var(--ease); }
-.card:hover .abox { transform: translateX(4px); }
+.card:hover .abox { transform: none; } /* стрелка на месте при наведении */
 .card--white { background: var(--white); color: var(--dk); }
 .card--glass { background: rgba(255, 255, 255, .1); color: var(--white); backdrop-filter: blur(112px); -webkit-backdrop-filter: blur(112px); }
 .card--glass:hover { background: rgba(255, 255, 255, .16); }
@@ -618,7 +618,7 @@ br.m { display: none; }
   .btn--tag { font-size: 15px; letter-spacing: 0; }
   .card { min-height: 72px; padding: 0 16px; justify-content: center; font-size: 14px; }
   .card .abox { top: 50%; right: 16px; transform: translateY(-50%); }
-  .card:hover .abox { transform: translate(4px, -50%); }
+  .card:hover .abox { transform: translateY(-50%); }
   .cards2 { grid-template-columns: 1fr; gap: 0; }
 
   /* шапка */
