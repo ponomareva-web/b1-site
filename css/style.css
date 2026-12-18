@@ -1000,3 +1000,8 @@ html { scrollbar-gutter: stable; }
   .menu__panel:not([data-panel="services"]) .menu__subscribe:hover { background: #3f964a; }
   .menu__panel:not([data-panel="services"]) .menu__subscribe .abox { --bg: rgba(255, 255, 255, .2); --fg: var(--white); }
 }
+
+/* «Карьера» — одна колонка */
+@media (min-width: 1024px) { .menu__panel:not([data-panel="services"]) .mgroup__list--col { grid-template-columns: 452px; } }
+/* Медиацентр: без кнопки подписки в меню */
+.menu__subscribe { display: none !important; }
