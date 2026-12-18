@@ -48,7 +48,7 @@
   /* ---------- Первый экран: смена фото по клику на заголовок (варианты из макета) ---------- */
   const heroSwitch = $('.hero__switch');
   if (heroSwitch) {
-    const heroEl = $('#hero'), total = 4;
+    const heroEl = $('#hero'), total = 3;
     $$('.hero__alt', heroEl).forEach(i => { i.loading = 'eager'; }); // подгружаем заранее, чтобы смена была мгновенной
     const next = () => { heroEl.dataset.hv = String(((+heroEl.dataset.hv || 0) + 1) % total); };
     heroSwitch.addEventListener('click', next);
