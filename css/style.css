@@ -940,3 +940,9 @@ br.m { display: none; }
   .hero__focus[data-fv="1"] .hero__tags.is-drag a { pointer-events: none; }
   .hero__focus[data-fv="1"] .hero__tags a { -webkit-user-drag: none; }
 }
+/* стрелки «В фокусе»: стеклянные, белые — только по ховеру */
+@media (min-width: 1024px) {
+  .hero__arrow.so__arrow, .hero__arrow.so__arrow:disabled { background: rgba(255, 255, 255, .1); color: var(--white); backdrop-filter: blur(104px); -webkit-backdrop-filter: blur(104px); transition: background-color .25s, color .25s, opacity .25s; }
+  .hero__arrow.so__arrow:hover, .hero__arrow.so__arrow:focus-visible { background: var(--white); color: var(--dk); }
+  .hero__arrow.so__arrow:disabled { opacity: .5; }
+}
