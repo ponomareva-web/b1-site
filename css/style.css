@@ -1013,3 +1013,8 @@ html { scrollbar-gutter: stable; }
   .women[data-wv="1"] .women__in { height: clamp(640px, var(--screen, 800px), 800px); }
   .women[data-wv="1"] .women__video { top: auto; height: min(360px, calc(clamp(640px, var(--screen, 800px), 800px) - 440px)); }
 }
+/* «Деловые женщины», вариант 3 — тоже в один экран, видео ближе к тексту */
+@media (min-width: 1024px) {
+  .women[data-wv="2"] .women__in { height: clamp(640px, var(--screen, 800px), 800px); }
+  .women[data-wv="2"] .women__video { top: 400px; height: auto; }
+}
