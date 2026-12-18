@@ -487,14 +487,14 @@ br.m { display: none; }
 /* фон — анимируемые пятна (макет 204:12, «bg-gradient · анимируемые шейпы»), рисуются на canvas в main.js */
 .women__bg { position: absolute; inset: 0; overflow: hidden; }
 .women__bg canvas { position: absolute; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); display: block; filter: blur(40px); } /* дополнительное размытие — края пятен не читаются */
-.women__in { position: relative; height: calc(850px * var(--wr, 1)); }
+.women__in { position: relative; height: var(--wh, 850px); } /* логотип, заголовок и текст — как в макете; на низких окнах сокращается только воздух над видео и кнопками */
 .women__title { position: absolute; top: 48px; left: var(--pad); font-size: 32px; line-height: 1; letter-spacing: -.03em; max-width: 460px; }
 .women__year { position: absolute; top: 48px; right: var(--pad); font-size: 32px; line-height: .9; letter-spacing: -.03em; font-weight: 500; }
-.women__logo { position: absolute; top: calc(138px * var(--wr, 1)); left: var(--pad); width: calc((100% - 2 * var(--pad)) * var(--wr, 1)); }
+.women__logo { position: absolute; top: 138px; left: var(--pad); right: var(--pad); }
 .women__logo img { width: 100%; height: auto; }
-.women__text { position: absolute; top: calc(447px * var(--wr, 1)); left: var(--pad); width: 520px; line-height: 1.4; }
+.women__text { position: absolute; top: 447px; left: var(--pad); width: 520px; line-height: 1.4; }
 /* нижний ряд прижат к краям секции с отступом 8, как в макете */
-.women__video { position: absolute; top: calc(482px * var(--wr, 1)); bottom: 8px; left: calc(50% + 4px); right: var(--pad); }
+.women__video { position: absolute; top: max(432px, calc(var(--wh, 850px) - 368px)); bottom: 8px; left: calc(50% + 4px); right: var(--pad); }
 .women__cards {
   position: absolute; left: var(--pad); bottom: 8px; width: calc(50% - 4px - var(--pad)); /* по сетке, как текст и заголовки */
   display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end;
