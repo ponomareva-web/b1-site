@@ -60,7 +60,10 @@
       { x: 260, y: 400, w: 720, h: 500, c: '13,82,70', a: .9, d: [0.27, -0.24, -0.21, -0.36, 0.15, 0.18, 32, -18] },  // бирюза
       { x: 120, y: -260, w: 620, h: 460, c: '3,44,36', a: .9, d: [0.3, 0.21, -0.18, 0.33, 0.24, -0.12, 28, -9] },   // тень сверху слева
       { x: 880, y: 600, w: 760, h: 460, c: '3,30,23', a: .95, d: [-0.21, -0.27, 0.18, -0.15, -0.09, 0.12, 36, -21] }, // тень снизу справа
-    ].map(b => ({ x: b.x / CW, y: b.y / CH, w: b.w / CW, h: b.h / CH, c: b.c, a: b.a, d: b.d }));
+    ].map(b => { // в макете пятна размыты слоем blur — их видимый размер больше эллипса: расширяем в 1,6 раза от центра
+      const k = 1.6, w = b.w * k, h = b.h * k, x = b.x - (w - b.w) / 2, y = b.y - (h - b.h) / 2;
+      return { x: x / CW, y: y / CH, w: w / CW, h: h / CH, c: b.c, a: b.a, d: b.d };
+    });
     const eio = u => .5 - .5 * Math.cos(Math.PI * u);
     const KF = [[1, 0], [1.3, 16], [.78, -13], [1.2, 10]]; // масштаб и поворот в ключевых точках
     const cv = document.createElement('canvas'); blobBox.appendChild(cv);
@@ -80,7 +83,7 @@
         const bw = b.w * W, bh = b.h * H;
         g.save(); g.translate(b.x * W + bw / 2 + tx * bw, b.y * H + bh / 2 + ty * bh); g.rotate(rot); g.scale(sc * bw / 2, sc * bh / 2);
         const gr = g.createRadialGradient(0, 0, 0, 0, 0, 1);
-        gr.addColorStop(0, `rgba(${b.c},${b.a})`); gr.addColorStop(.3, `rgba(${b.c},${b.a * .85})`); gr.addColorStop(.6, `rgba(${b.c},${b.a * .45})`); gr.addColorStop(1, `rgba(${b.c},0)`);
+        gr.addColorStop(0, `rgba(${b.c},${b.a})`); gr.addColorStop(.25, `rgba(${b.c},${b.a * .85})`); gr.addColorStop(.5, `rgba(${b.c},${b.a * .5})`); gr.addColorStop(.75, `rgba(${b.c},${b.a * .18})`); gr.addColorStop(1, `rgba(${b.c},0)`); // мягкий край, без видимой границы
         g.fillStyle = gr; g.fillRect(-1, -1, 2, 2); g.restore();
       });
     };
@@ -105,8 +108,8 @@
       const tr = track.getBoundingClientRect();
       const cards = $$('.acard', track).filter(c => { const r = c.getBoundingClientRect(); return r.left < tr.right - 10 && r.right > tr.left + 10; });
       cards.forEach((c, i) => {
-        setTimeout(() => c.classList.add('is-peek'), 700 + i * 260);
-        setTimeout(() => c.classList.remove('is-peek'), 700 + i * 260 + 1100);
+        setTimeout(() => c.classList.add('is-peek'), 450 + i * 150);   // быстрая волна слева направо
+        setTimeout(() => c.classList.remove('is-peek'), 450 + i * 150 + 450);
       });
     }, { threshold: 0.55 });
     wave.observe(actual);
