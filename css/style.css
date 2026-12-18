@@ -991,3 +991,12 @@ br.m { display: none; }
 /* при открытии меню полоса прокрутки не пропадает — ширина страницы и масштаб не меняются, кнопки не скачут */
 html { scrollbar-gutter: stable; }
 @media (min-width: 1024px) { .menu__panel:not([data-panel="services"]) .mgroup__h { background: none; } }
+/* кнопка в разделах меню — по ширине содержимого, размеры как у «Все услуги» */
+@media (min-width: 1024px) {
+  .menu__panel:not([data-panel="services"]) .menu__subscribe { justify-self: start; width: auto; height: 48px; gap: 36px; padding: 0 8px 0 24px; }
+}
+@media (min-width: 1024px) {
+  .menu__panel:not([data-panel="services"]) .menu__subscribe { background: var(--green); color: var(--white); }
+  .menu__panel:not([data-panel="services"]) .menu__subscribe:hover { background: #3f964a; }
+  .menu__panel:not([data-panel="services"]) .menu__subscribe .abox { --bg: rgba(255, 255, 255, .2); --fg: var(--white); }
+}
