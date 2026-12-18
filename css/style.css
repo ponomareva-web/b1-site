@@ -879,3 +879,25 @@ br.m { display: none; }
   .hero__focus[data-fv="2"] .hero__tags .tag--glass { background: var(--lg); color: var(--dk); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .hero__focus[data-fv="2"] .hero__tags .tag--glass:hover { background: var(--white); }
 }
+
+/* «Деловые женщины»: ещё две композиции (макеты «вариант 2» и «вариант 3»), смена по клику на заголовок; фон тот же */
+.women__title { cursor: pointer; }
+.women__pre { display: none; }
+@media (min-width: 1024px) {
+  .women[data-wv] .women__in { height: 800px; }
+  .women[data-wv] .women__video { top: 432px; }
+  /* вариант 2: крупный заголовок слева, маленький логотип справа */
+  .women[data-wv="1"] .women__pre { display: inline; }
+  .women[data-wv="1"] .women__cap { display: none; }
+  .women[data-wv="1"] .women__title { top: 40px; font-size: 64px; line-height: .9; letter-spacing: -.03em; max-width: 890px; }
+  .women[data-wv="1"] .women__title br { display: none; }
+  .women[data-wv="1"] .women__year { display: none; }
+  .women[data-wv="1"] .women__logo { top: 58px; left: auto; right: var(--pad); width: 225px; }
+  .women[data-wv="1"] .women__text { top: 332px; }
+  /* вариант 3: год слева сверху, логотип справа на полблока, заголовок и текст в две колонки */
+  .women[data-wv="2"] .women__year { top: 42px; left: var(--pad); right: auto; font-size: 24px; }
+  .women[data-wv="2"] .women__logo { top: 32px; left: 50%; right: var(--pad); width: auto; }
+  .women[data-wv="2"] .women__title { top: 260px; font-size: 48px; line-height: .9; letter-spacing: -.03em; max-width: 660px; }
+  .women[data-wv="2"] .women__title br { display: none; }
+  .women[data-wv="2"] .women__text { top: 270px; left: calc(50% + 4px); width: 502px; font-size: 13px; }
+}
