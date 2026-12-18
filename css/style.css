@@ -852,7 +852,12 @@ br.m { display: none; }
 /* Первый экран: варианты фото из макета («2 вариант»), смена по клику на заголовок.
    Кадры уже с корректирующим слоем — поверх них свой слой не кладём. */
 .hero__switch { cursor: pointer; }
-.hero__bg .hero__alt { top: 0; height: 100%; min-height: 0; aspect-ratio: auto; object-fit: cover; object-position: 50% 0; opacity: 0; transition: opacity .8s var(--ease); }
+.hero__bg .hero__alt { opacity: 0; transition: opacity .8s var(--ease); object-fit: cover; object-position: 50% 0; }
+@media (min-width: 1024px) {
+  /* кадр макета 1440×1245: на низких окнах первый экран сжат (--hs), поэтому кадр сдвигаем так,
+     чтобы строка «В фокусе» (y 622 макета) оставалась на своём месте фото, как в макете */
+  .hero__bg .hero__alt { top: calc(622px * var(--hs, 1) - 0.432 * var(--lw, 1440px)); width: 100%; height: auto; aspect-ratio: 1440 / 1245; min-height: calc(100% - 622px * var(--hs, 1) + 0.432 * var(--lw, 1440px)); }
+}
 .hero[data-hv="1"] .hero__alt[data-hv="1"], .hero[data-hv="2"] .hero__alt[data-hv="2"], .hero[data-hv="3"] .hero__alt[data-hv="3"] { opacity: 1; }
 .hero__shade { transition: opacity .8s var(--ease); }
 .hero[data-hv]:not([data-hv="0"]) .hero__shade { opacity: 0; }
