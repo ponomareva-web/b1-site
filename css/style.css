@@ -951,9 +951,16 @@ br.m { display: none; }
 @media (min-width: 1024px) {
   .msvc__list { grid-auto-flow: column; }
   .msvc__list ul { display: contents; }
-  .msvc__list li { align-items: center; padding: 8px 48px 8px 0; }
+  .msvc__list li { align-items: center; padding: 8px 16px 8px 0; }
 }
 
 /* копии тегов для бесконечной строки — только в виде «в одну строку» */
 .hero__tags .is-clone { display: none; }
 @media (min-width: 1024px) { .hero__focus[data-fv="1"] .hero__tags .is-clone { display: list-item; list-style: none; } }
+/* меню: отступ от шапки до вкладок меньше в полтора раза (69 → 46) */
+@media (min-width: 1024px) { .menu__in { padding-top: 118px; } }
+/* направления меню — точно по макету 150:3815 */
+@media (min-width: 1024px) {
+  .msvc__dir { border-radius: 0; font-weight: 600; line-height: 1.2; letter-spacing: 0; color: rgba(18, 18, 20, .5); }
+  .msvc__dir::after { top: 8px; right: 9px; }
+}
