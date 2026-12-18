@@ -64,6 +64,15 @@
     focusTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
   }
 
+  /* ---------- «Деловые женщины»: смена композиции по клику на заголовок ---------- */
+  const wTitle = $('.women__title');
+  if (wTitle) {
+    const wSec = $('#women');
+    const next = () => { const v = ((+wSec.dataset.wv || 0) + 1) % 3; if (v) wSec.dataset.wv = String(v); else delete wSec.dataset.wv; };
+    wTitle.addEventListener('click', next);
+    wTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
+  }
+
   /* ---------- «Деловые женщины»: живой фон из пятен (как на РЕД СОФТ) ----------
      Семь пятен из макета (204:12) медленно дрейфуют, растут и поворачиваются. Рисуются на маленьком canvas
      (1/5 размера блока) и растягиваются браузером — размытым градиентам это не вредит, а прокрутка не дёргается. */
