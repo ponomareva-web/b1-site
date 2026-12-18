@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Montserrat-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=56">
+<link rel="stylesheet" href="css/style.css?v=57">
 <script>document.documentElement.classList.add('js');
 (function () { // масштаб: до 1023 — мобильная версия; 1024–1439 — макет 1440 уменьшается; 1440 — как есть; шире — макет 1440 пропорционально увеличивается.
   // На широких экранах (шире 1920) боковые поля растут быстрее содержимого (как на РЕД СОФТ):
@@ -48,13 +48,7 @@
   addEventListener('resize', fit);
   addEventListener('DOMContentLoaded', fit);
 })();
-(function () { // варианты экранов: ?hero=2&so=2 или выбор в переключателе (запоминается)
-  var d = document.documentElement, q = new URLSearchParams(location.search);
-  ['hero', 'so'].forEach(function (k) {
-    var v = q.get(k); try { if (v) localStorage.setItem('b1-' + k, v); else v = localStorage.getItem('b1-' + k); } catch (e) {}
-    d.setAttribute('data-v-' + k, v === '2' ? '2' : '1');
-  });
-})();</script>
+</script>
 </head>
 <body>
 
@@ -76,11 +70,9 @@
 <header class="header" id="header">
   <div class="header__in">
     <a class="header__logo" href="#" aria-label="Б1 — на главную">
-      <img class="logo-light" src="assets/icons/logo-white.svg" width="99" height="77" alt="Б1. Новые вызовы — новые решения">
-      <img class="logo-dark" src="assets/icons/logo-dark.svg" width="99" height="77" alt="">
-      <img class="logo-mark" src="assets/icons/logo-mark.svg" width="51" height="48" alt="">
+      <img class="logo-light" src="assets/icons/logo-mark-white.svg" width="51" height="48" alt="Б1">
+      <img class="logo-dark" src="assets/icons/logo-mark.svg" width="51" height="48" alt="">
     </a>
-    <a class="header__by link-slide" href="#">Б1 в Беларуси</a>
     <div class="header__main">
       <button class="btn btn--menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
         <span>Меню</span>
@@ -90,6 +82,7 @@
       <a class="btn btn--green header__cta" href="#">Связаться с нами</a>
     </div>
     <div class="header__tools">
+      <a class="btn btn--glass header__by" href="#">Б1 в Беларуси</a>
       <button class="btn btn--lang" type="button" aria-label="Язык: English">En <svg class="i"><use href="#i-caret"/></svg></button>
       <button class="btn btn--icon" type="button" aria-label="Поиск"><svg class="i"><use href="#i-search"/></svg></button>
       <button class="btn btn--icon btn--burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню" data-menu-toggle>
@@ -255,16 +248,14 @@
 
 <!-- ============ Первый экран ============ -->
 <section class="hero" id="hero">
-  <div class="hero__bg hero__bg--v1" aria-hidden="true"><img src="assets/img/hero-1440.jpg" srcset="assets/img/hero-720.jpg 720w, assets/img/hero-1440.jpg 1440w, assets/img/hero-2880.jpg 2880w" sizes="100vw" alt="" fetchpriority="high"></div>
-  <div class="hero__bg hero__bg--v2" aria-hidden="true"><img src="assets/img/hero-v2-1440.jpg" srcset="assets/img/hero-v2-720.jpg 720w, assets/img/hero-v2-1440.jpg 1440w, assets/img/hero-v2-2880.jpg 2880w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="hero__bg" aria-hidden="true"><img src="assets/img/hero-1440.jpg" srcset="assets/img/hero-720.jpg 720w, assets/img/hero-1440.jpg 1440w, assets/img/hero-2880.jpg 2880w" sizes="100vw" alt="" fetchpriority="high"></div>
   <div class="hero__shade" aria-hidden="true"></div>
-  <div class="hero__shade hero__shade--v2" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
   <div class="hero__screen container">
     <div class="hero__title grid">
       <div class="hero__lead">
-        <h1 class="h-hero" data-anim="blur">Экспертный<br class="d"> фокус на том, что важно бизнесу</h1>
-        <p class="hero__sub" data-anim="fade" style="--d:.25s">Группа компаний Б1 – лидер<br class="d"> в сфере аудита и консалтинга<br class="d"> с международной экспертизой <span class="tip"><button class="qmark" type="button" aria-label="Подробнее" aria-describedby="tip-lead" aria-expanded="false"><svg><use href="#i-question"/></svg></button><span class="tip__box" id="tip-lead" role="tooltip">По версии агентства RAEX, подробная информация — в разделе <a href="#">«Победы и награды»</a></span></span></p>
+        <h1 class="h-hero" data-anim="blur">Экспертный фокус<br class="d"> на том, что важно<br class="d"> для бизнеса</h1>
+        <p class="hero__sub" data-anim="fade" style="--d:.25s">Группа компаний Б1 – лидер<br class="d"> в сфере аудита и консалтинга<br class="d"> с международной экспертизой<sup class="ast">*</sup></p>
       </div>
       <a class="btn btn--green btn--block hero__cta" href="#" data-anim="fade" style="--d:.4s">Связаться с нами</a>
     </div>
@@ -274,37 +265,33 @@
     <div class="container grid hero__about-row">
       <div class="hero__about">
         <div class="stat-inline" data-anim="blur"><span class="stat-inline__num">35</span><span class="stat-inline__side"><span>+</span><span>лет</span></span></div>
-        <p data-anim="fade" style="--d:.15s">Наши эксперты помогают клиентам находить новые решения, оптими&shy;зировать бизнес-процессы и расходы, управлять рисками и активами</p>
+        <p data-anim="fade" style="--d:.15s">Наши эксперты помогают клиентам находить новые решения, оптимизировать бизнес-процессы и расходы, управлять рисками и активами</p>
       </div>
     </div>
 
-    <div class="hero__focus">
-      <h2 class="h-small container" data-anim="blur">В фокусе</h2>
-      <div class="marquee" data-anim="fade">
-        <div class="marquee__track">
-          <ul class="marquee__list">
-            <li><a class="tag tag--glass" href="#">Аудит отчетности</a></li>
-            <li><a class="tag tag--glass" href="#">ИИ и цифровизация</a></li>
-            <li><a class="tag tag--glass" href="#">ESG</a></li>
-            <li><a class="tag tag--glass" href="#">Корпоративное обучение</a></li>
-            <li><a class="tag tag--glass" href="#">Обзоры заработных плат</a></li>
-            <li><a class="tag tag--glass" href="#">IPO</a></li>
-            <li><a class="tag tag--glass" href="#">Внутренний аудит</a></li>
-            <li><a class="tag tag--glass" href="#">Налоговый мониторинг</a></li>
-            <li><a class="tag tag--glass" href="#">Бухгалтерский аутсорсинг</a></li>
-            <li><a class="tag tag--glass" href="#">Форензик</a></li>
-          </ul>
-        </div>
-      </div>
+    <div class="hero__focus container">
+      <h2 class="hero__focus-title" data-anim="fade">В фокусе</h2>
+      <ul class="hero__tags" data-stagger>
+        <li><a class="tag tag--glass" href="#" data-anim="fade">Аудит отчетности</a></li>
+        <li><a class="tag tag--glass" href="#" data-anim="fade">ИИ и цифровизация</a></li>
+        <li><a class="tag tag--glass" href="#" data-anim="fade">IPO</a></li>
+        <li><a class="tag tag--glass" href="#" data-anim="fade">Корпоративное обучение</a></li>
+        <li><a class="tag tag--glass" href="#" data-anim="fade">Обзоры заработных плат</a></li>
+        <li><a class="tag tag--glass" href="#" data-anim="fade">Внутренний аудит</a></li>
+        <li><a class="tag tag--glass" href="#" data-anim="fade">ESG</a></li>
+        <li><a class="tag tag--glass" href="#" data-anim="fade">Налоговый мониторинг</a></li>
+        <li><a class="tag tag--glass" href="#" data-anim="fade">Бухгалтерский аутсорсинг</a></li>
+        <li><a class="tag tag--glass" href="#" data-anim="fade">Форензик</a></li>
+      </ul>
     </div>
 
     <div class="hero__figures container grid">
       <h2 class="h-small hero__figures-title" data-anim="blur">Цифры о Группе</h2>
-      <div class="figure figure--1"><div class="figure__num" data-anim="blur">~4000</div><p data-anim="fade">специалистов</p></div>
-      <div class="figure figure--2"><div class="figure__num" data-anim="blur" style="--d:.1s">№1<span class="tip"><button class="qmark qmark--sup" type="button" aria-label="Подробнее" aria-describedby="tip-rank" aria-expanded="false"><svg><use href="#i-question"/></svg></button><span class="tip__box" id="tip-rank" role="tooltip">По версии агентства RAEX, подробная информация — в разделе <a href="#">«Победы и награды»</a></span></span></div><p data-anim="fade" style="--d:.1s">среди крупнейших<br> аудиторских групп</p></div>
-      <div class="figure figure--3"><div class="figure__num" data-anim="blur" style="--d:.2s">12</div><p data-anim="fade" style="--d:.2s">офисов в России<br> и Беларуси</p></div>
-      <div class="figure figure--4"><div class="figure__num" data-anim="blur" style="--d:.3s">35<sup>+</sup></div><p data-anim="fade" style="--d:.3s">лет в России и 25+ лет<br> в Беларуси</p></div>
-      <a class="card card--white hero__card" href="#" data-anim="fade"><span class="abox"><svg><use href="#i-arrow"/></svg></span><span>Начало карьеры</span></a>
+      <div class="figure figure--1"><div class="figure__num" data-anim="blur">35<sup>+</sup></div><p data-anim="fade">лет в России и 25+ лет<br> в Беларуси</p></div>
+      <div class="figure figure--2"><div class="figure__num" data-anim="blur" style="--d:.1s">12</div><p data-anim="fade" style="--d:.1s">офисов в России<br> и Беларуси</p></div>
+      <div class="figure figure--3"><div class="figure__num" data-anim="blur" style="--d:.2s">~4000</div><p data-anim="fade" style="--d:.2s">специалистов</p></div>
+      <div class="figure figure--4"><div class="figure__num" data-anim="blur" style="--d:.3s">№1</div><p data-anim="fade" style="--d:.3s">среди крупнейших<br> аудиторских групп<sup class="ast">*</sup></p></div>
+      <p class="hero__note" data-anim="fade" style="--d:.4s"><span class="hero__note-ast">*</span>По версии агентства RAEX,<br class="d"> подробная информация —<br class="d"> в разделе <a href="#">«Победы и награды»</a></p>
     </div>
   </div>
 </section>
@@ -326,48 +313,35 @@
   <div class="track" id="actual-track" data-stagger>
     <article class="acard" data-anim="fade"><a href="#" class="acard__link">
       <h3 class="acard__title">Итоги развития российского ИТ-рынка в 2025 году и сценарии развития</h3>
+      <div class="acard__media" aria-hidden="true"><img src="assets/img/news-2.jpg" alt="" loading="lazy"></div>
       <div class="tags"><span class="tag tag--s">Исследование</span><span class="tag tag--s">Информационные технологии</span></div>
     </a></article>
-    <article class="acard acard--img" data-anim="fade"><a href="#" class="acard__link">
+    <article class="acard" data-anim="fade"><a href="#" class="acard__link">
       <h3 class="acard__title">Серия вебинаров<br>«Налоговая ИТ-среда»</h3>
-      <div class="acard__media"><img src="assets/img/news-roads.jpg" alt="" loading="lazy">
-        <div class="tags"><span class="tag tag--s">Мероприятие</span><span class="tag tag--s">Информационные технологии</span></div></div>
+      <div class="acard__media" aria-hidden="true"><img src="assets/img/news-roads.jpg" alt="" loading="lazy"></div>
+      <div class="tags"><span class="tag tag--s">Мероприятие</span><span class="tag tag--s">НДС и акцизы</span></div>
     </a></article>
-    <article class="acard acard--cover" data-anim="fade"><a href="#" class="acard__link">
-      <img class="acard__bg" src="assets/img/news-keys.jpg" alt="" loading="lazy">
+    <article class="acard" data-anim="fade"><a href="#" class="acard__link">
       <h3 class="acard__title">Выдачи семейной ипотеки в октябре сократились<br>в четыре раза</h3>
-      <div class="tags"><span class="tag tag--s">Комментарий эксперта</span><span class="tag tag--s">Финансовая отрасль</span></div>
+      <div class="acard__media" aria-hidden="true"><img src="assets/img/news-keys.jpg" alt="" loading="lazy"></div>
+      <div class="tags"><span class="tag tag--s">Исследование</span><span class="tag tag--s">Информационные технологии</span></div>
     </a></article>
     <article class="acard" data-anim="fade"><a href="#" class="acard__link">
       <h3 class="acard__title">Итоги развития российского ИТ-рынка в 2025 году и сценарии развития</h3>
+      <div class="acard__media" aria-hidden="true"><img src="assets/img/news-2.jpg" alt="" loading="lazy"></div>
       <div class="tags"><span class="tag tag--s">Исследование</span><span class="tag tag--s">Информационные технологии</span></div>
-    </a></article>
-    <article class="acard acard--img" data-anim="fade"><a href="#" class="acard__link">
-      <h3 class="acard__title">Серия вебинаров<br>«Налоговая ИТ-среда»</h3>
-      <div class="acard__media"><img src="assets/img/news-roads.jpg" alt="" loading="lazy">
-        <div class="tags"><span class="tag tag--s">Мероприятие</span><span class="tag tag--s">Информационные технологии</span></div></div>
-    </a></article>
-    <article class="acard acard--cover" data-anim="fade"><a href="#" class="acard__link">
-      <img class="acard__bg" src="assets/img/news-keys.jpg" alt="" loading="lazy">
-      <h3 class="acard__title">Выдачи семейной ипотеки в октябре сократились<br>в четыре раза</h3>
-      <div class="tags"><span class="tag tag--s">Комментарий эксперта</span><span class="tag tag--s">Финансовая отрасль</span></div>
     </a></article>
     <article class="acard" data-anim="fade"><a href="#" class="acard__link">
-      <h3 class="acard__title">Итоги развития российского ИТ-рынка в 2025 году и сценарии развития</h3>
-      <div class="tags"><span class="tag tag--s">Исследование</span><span class="tag tag--s">Информационные технологии</span></div>
-    </a></article>
-    <article class="acard acard--img" data-anim="fade"><a href="#" class="acard__link">
       <h3 class="acard__title">Серия вебинаров<br>«Налоговая ИТ-среда»</h3>
-      <div class="acard__media"><img src="assets/img/news-roads.jpg" alt="" loading="lazy">
-        <div class="tags"><span class="tag tag--s">Мероприятие</span><span class="tag tag--s">Информационные технологии</span></div></div>
+      <div class="acard__media" aria-hidden="true"><img src="assets/img/news-roads.jpg" alt="" loading="lazy"></div>
+      <div class="tags"><span class="tag tag--s">Мероприятие</span><span class="tag tag--s">НДС и акцизы</span></div>
     </a></article>
-    <article class="acard acard--cover" data-anim="fade"><a href="#" class="acard__link">
-      <img class="acard__bg" src="assets/img/news-keys.jpg" alt="" loading="lazy">
+    <article class="acard" data-anim="fade"><a href="#" class="acard__link">
       <h3 class="acard__title">Выдачи семейной ипотеки в октябре сократились<br>в четыре раза</h3>
-      <div class="tags"><span class="tag tag--s">Комментарий эксперта</span><span class="tag tag--s">Финансовая отрасль</span></div>
+      <div class="acard__media" aria-hidden="true"><img src="assets/img/news-keys.jpg" alt="" loading="lazy"></div>
+      <div class="tags"><span class="tag tag--s">Исследование</span><span class="tag tag--s">Информационные технологии</span></div>
     </a></article>
   </div>
-  <div class="container section__more"><a class="btn btn--tag btn--block" href="#"><span>Смотреть все</span><span class="abox abox--light"><svg><use href="#i-arrow"/></svg></span></a></div>
 </section>
 
 <!-- ============ Услуги и отрасли ============ -->
@@ -440,64 +414,6 @@
 </section>
 
 <!-- ============ Услуги и отрасли — вариант 2 (только десктоп) ============ -->
-<section class="so2" id="so2" data-state="industries" data-bg="agro" aria-label="Услуги и отрасли">
-  <div class="so2__bg" aria-hidden="true">
-    <picture><source media="(max-width: 1023px)" srcset="assets/img/wheat-v2-m-720.jpg 720w, assets/img/wheat-v2-m-1080.jpg 1080w" sizes="100vw"><img class="so2__img so2__img--industries" src="assets/img/wheat-v2-1440.jpg" srcset="assets/img/wheat-v2-1440.jpg 1440w, assets/img/wheat-v2-2448.jpg 2448w" sizes="100vw" alt="" loading="lazy"></picture>
-    <img class="so2__img so2__img--mining" src="assets/img/mining-1440.jpg" srcset="assets/img/mining-720.jpg 720w, assets/img/mining-1440.jpg 1440w" sizes="100vw" alt="" loading="lazy">
-    <picture><source media="(max-width: 1023px)" srcset="assets/img/folder-v2-m-720.jpg 720w, assets/img/folder-v2-m-1080.jpg 1080w" sizes="100vw"><img class="so2__img so2__img--services" src="assets/img/folder-v2-1440.jpg" srcset="assets/img/folder-v2-1440.jpg 1440w, assets/img/folder-v2-2448.jpg 2448w" sizes="100vw" alt="" loading="lazy"></picture>
-    <i class="so2__spot so2__spot--i1"></i><i class="so2__spot so2__spot--i2"></i>
-    <i class="so2__spot so2__spot--s1"></i>
-  </div>
-  <h2 class="h-section so2__title" data-anim="blur">Услуги<br class="d"> и отрасли</h2>
-  <i class="so2__spot so2__spot--s2" aria-hidden="true"></i>
-  <ul class="tags tags--wrap so2__tags" data-stagger>
-    <li><a class="tag tag--glass" href="#" data-anim="fade">Академия бизнеса Б1</a></li>
-    <li><a class="tag tag--glass" href="#" data-anim="fade">Сопровождение бизнеса за рубежом</a></li>
-    <li><a class="tag tag--glass" href="#" data-anim="fade">Подготовка к IPO</a></li>
-    <li><a class="tag tag--glass" href="#" data-anim="fade">Центр по работе с иностранными компаниями в России</a></li>
-    <li><a class="tag tag--glass" href="#" data-anim="fade">Мультисемейный офис</a></li>
-  </ul>
-  <div class="so2__bar">
-    <div class="so2__tabs" role="tablist" aria-label="Услуги и отрасли">
-      <button class="btn so2__tab" data-anim="fade" role="tab" aria-selected="false" data-so2-tab="services">Услуги</button>
-      <button class="btn so2__tab is-active" data-anim="fade" role="tab" aria-selected="true" data-so2-tab="industries">Отрасли</button>
-    </div>
-    <a class="btn btn--tag so2__all" href="#" data-anim="fade"><span data-so2="all">Все отрасли</span><span class="abox abox--light"><svg><use href="#i-arrow"/></svg></span></a>
-  </div>
-  <div class="so2__glass">
-    <div class="so2__panel" data-so2-panel="industries">
-      <div class="so2__scroll">
-        <ul class="so2__list so2__list--industries" data-stagger>
-          <li><a href="#" data-anim="fade"><span>Автомобильная промышленность</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="#" class="is-active" data-bg="agro" aria-current="true" data-anim="fade"><span>АПК и агротех</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="#" data-bg="mining" data-anim="fade"><span>Горнодобывающая<br> и металлургическая отрасль</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="#" data-anim="fade"><span>Государственные организации</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="#" data-anim="fade"><span>Медико-биологическая<br> и фармацевтическая отрасли</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="#" data-anim="fade"><span>Недвижимость, гостиничный<br> бизнес и строительство</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="#" data-anim="fade"><span>Промышленное производство</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="#" data-anim="fade"><span>Розничная торговля<br> и потребительские товары</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="#" data-anim="fade"><span>Технологии, медиа<br> и телекоммуникации</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="#" data-anim="fade"><span>Топливно-энергетический комплекс</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="#" data-anim="fade"><span>Транспорт и логистика</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="#" data-anim="fade"><span>Финансовая отрасль</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        </ul>
-      </div>
-      <span class="so2__thumb" aria-hidden="true"></span>
-    </div>
-    <div class="so2__panel" data-so2-panel="services" hidden>
-      <div class="so2__scroll so2__scroll--services">
-      <ul class="so2__list so2__list--services" data-stagger>
-          <li><a href="#" data-anim="fade"><span>Аудиторские и сопутствующие услуги</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="#" data-anim="fade"><span>Налоги, право и сопровождение бизнеса</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="#" data-anim="fade"><span>Консалтинг и транзакции</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="#" data-anim="fade"><span>Цифровые технологии</span><svg class="so2__arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      </ul>
-      </div>
-      <div class="so2__counter" data-anim="blur"><span class="so2__num">40</span><span class="so2__side"><span class="so2__sup">+</span><span class="so2__cap">услуг</span></span></div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ Реализованные проекты ============ -->
 <section class="section section--gray projects" id="projects">
   <div class="container">
@@ -510,25 +426,29 @@
   </div>
   <div class="track track--grid" data-stagger>
     <article class="pcard" data-anim="fade"><a class="pcard__link" href="#">
-      <span class="tag tag--s">Нефтесервис</span>
+      <span class="pcard__tags"><span class="tag tag--s">Нефтесервис</span><span class="tag tag--s">Операционная эффективность</span></span>
+      <img class="pcard__icon" src="assets/icons/proj-ebitda.svg" width="40" height="40" alt="">
       <h3 class="pcard__title">Разработка комплекса мероприятий по увеличению EBITDA</h3>
       <p class="pcard__desc">Провели диагностику бизнесов<br> группы компаний и разработали дорожную карту инициатив<br> повышения рентабельности<br> на 4–5% в течение 3 лет</p>
       <p class="pcard__client">Независимый поставщик нефтесервисных услуг</p>
     </a></article>
     <article class="pcard" data-anim="fade"><a class="pcard__link" href="#">
-      <span class="tag tag--s">ГМК</span>
+      <span class="pcard__tags"><span class="tag tag--s">ГМК</span><span class="tag tag--s">Технологии ИИ</span></span>
+      <img class="pcard__icon" src="assets/icons/proj-ai-logistics.svg" width="40" height="40" alt="">
       <h3 class="pcard__title">ИИ-оптимизация плана производства и морских перевозок</h3>
       <p class="pcard__desc">Разработали ИИ-инструмент, который автоматизирует и оптимизирует процесс планирования производства<br> и отгрузок готовой продукции<br> через порты</p>
       <p class="pcard__client">Металлургическая<br class="m"> компания</p>
     </a></article>
     <article class="pcard" data-anim="fade"><a class="pcard__link" href="#">
-      <span class="tag tag--s">Ритейл</span>
+      <span class="pcard__tags"><span class="tag tag--s">Ритейл</span><span class="tag tag--s">Маркетинг и продажи</span></span>
+      <img class="pcard__icon" src="assets/icons/proj-pricing.svg" width="40" height="40" alt="">
       <h3 class="pcard__title">Внедрение системы оптимизационного ценообразования для крупного FMCG-ритейлера</h3>
       <p class="pcard__desc">Разработали и внедрили систему ценообразования на базе методов машинного обучения (ML), которая обеспечила рост ключевых метрик (маржа, PTO)</p>
       <p class="pcard__client">Независимый поставщик нефтесервисных услуг</p>
     </a></article>
     <article class="pcard" data-anim="fade"><a class="pcard__link" href="#">
-      <span class="tag tag--s">Промышленное производство</span>
+      <span class="pcard__tags"><span class="tag tag--s">Промышленное производство</span><span class="tag tag--s">Цифровые продукты</span></span>
+      <img class="pcard__icon" src="assets/icons/proj-processes.svg" width="40" height="40" alt="">
       <h3 class="pcard__title">Внедрение Б1 Discoverit<br> для повышения эффективности ОЦО</h3>
       <p class="pcard__desc">Собрали информацию о работе сотрудников ОЦО на дашбордах<br> для мониторинга загрузки.<br> Полученные данные позволили повысить эффективность процессов<br> в среднем на 20%</p>
       <p class="pcard__client">Лесопромышленный<br> холдинг</p>
@@ -539,21 +459,23 @@
 
 <!-- ============ Деловые женщины ============ -->
 <section class="women" id="women">
+  <div class="women__bg" id="womenBlobs" aria-hidden="true"></div>
   <div class="container women__in">
+    <h2 class="h-section women__title" data-anim="blur">Открываем новые<br class="d"> возможности для женщин<br class="d"> в бизнесе</h2>
+    <p class="women__year" data-anim="blur" aria-hidden="true">2027</p>
     <div class="women__logo" data-anim="blur" aria-hidden="true">
-      <img class="d-only" src="assets/icons/eww-2027.svg" alt="" width="1392" height="454">
+      <img class="d-only" src="assets/icons/eww.svg" alt="" width="1393" height="280">
       <img class="m-only" src="assets/icons/eww-2027-mobile.svg" alt="" width="328" height="107">
     </div>
-    <h2 class="h-section women__title" data-anim="blur">Открываем новые<br class="d"> возможности для женщин<br class="d"> в бизнесе</h2>
     <p class="women__text" data-anim="fade">Программа «Деловые женщины» —<br class="m"> это ежегодный конкурс<br class="d"> и серия образовательных проектов компании<br class="m"> Б1 по поддержке женского предпринимательства и расширению возможностей карьерного роста среди женщин. Прием заявок на конкурс «Деловые женщины 2027» уже открыт!</p>
     <div class="video women__video" data-anim="fade">
       <img src="assets/img/women.jpg" alt="Участницы программы «Деловые женщины»" loading="lazy">
       <button class="video__play" type="button" aria-label="Посмотреть видео"><svg><use href="#i-play"/></svg></button>
       <div class="video__meta"><span>Посмотреть<br>видео</span><span>3:34</span></div>
     </div>
-    <div class="cards2 women__cards" data-stagger>
-      <a class="card card--white" href="#" data-anim="fade"><span class="abox"><svg><use href="#i-arrow"/></svg></span><span>Подробнее о программе</span></a>
-      <a class="card card--glass" href="#" data-anim="fade"><span class="abox abox--light"><svg><use href="#i-arrow"/></svg></span><span>Отправить заявку</span></a>
+    <div class="women__cards" data-stagger>
+      <a class="card card--white card--low" href="#" data-anim="fade"><span class="abox"><svg><use href="#i-arrow"/></svg></span><span>Отправить заявку</span></a>
+      <a class="card card--glass card--tall" href="#" data-anim="fade"><span class="abox abox--light"><svg><use href="#i-arrow"/></svg></span><span>Подробнее о программе</span></a>
     </div>
   </div>
 </section>
@@ -632,31 +554,17 @@
       <a href="#">Услуги</a><a href="#">Отрасли</a><a href="#">Медиацентр</a><a href="#">Карьера</a><a href="#">О Группе компаний</a><a href="#">Контакты</a><a href="#">Вопросы и ответы</a>
     </nav>
     <nav class="footer__menu footer__menu--2" aria-label="Информация" data-anim="fade">
-      <a href="#">Б1 в Беларуси</a><a href="#">Политика обработки<br class="d"> персональных данных</a><a href="#">Комплаенс и корпоративная этика</a><a href="#">Условия работы с поставщиками</a>
+      <a href="#">Политика обработки<br class="d"> персональных данных</a><a href="#">Комплаенс и корпоративная этика</a><a href="#">Условия работы с поставщиками</a><a href="#">Карта сайта</a>
     </nav>
     <div class="cards2 footer__cards">
       <a class="card card--green" href="#" data-anim="fade"><span class="abox"><svg><use href="#i-arrow"/></svg></span><span>Связаться с нами</span></a>
-      <a class="card card--gray" href="#" data-anim="fade"><span class="abox"><svg><use href="#i-arrow"/></svg></span><span>Подписаться на рассылку</span></a>
+      <a class="card card--white" href="#" data-anim="fade"><span class="abox"><svg><use href="#i-arrow"/></svg></span><span>Подписаться на рассылку</span></a>
     </div>
     <p class="footer__copy">© ООО «Б1 - консалт», 2026</p>
     <p class="footer__note">Информация, опубликованная на сайте, не предназначена для потребителей</p>
   </div>
 </footer>
 
-<!-- Переключатель вариантов (для презентации) -->
-<div class="vswitch" id="vswitch" role="group" aria-label="Варианты экранов">
-  <div class="vswitch__grp" role="group" aria-label="Первый экран">
-    <span class="vswitch__lbl">Экран</span>
-    <button type="button" data-v="hero" data-val="1" data-tip="Первый экран — вариант 1" aria-label="Первый экран, вариант 1">1</button>
-    <button type="button" data-v="hero" data-val="2" data-tip="Первый экран — вариант 2" aria-label="Первый экран, вариант 2">2</button>
-  </div>
-  <div class="vswitch__grp" role="group" aria-label="Услуги и отрасли">
-    <span class="vswitch__lbl">Услуги</span>
-    <button type="button" data-v="so" data-val="1" data-tip="Услуги и отрасли — вариант 1" aria-label="Услуги и отрасли, вариант 1">1</button>
-    <button type="button" data-v="so" data-val="2" data-tip="Услуги и отрасли — вариант 2" aria-label="Услуги и отрасли, вариант 2">2</button>
-  </div>
-</div>
-
-<script src="js/main.js?v=17" defer></script>
+<script src="js/main.js?v=18" defer></script>
 </body>
 </html>
