@@ -241,6 +241,7 @@
   // аккордеон департаментов (мобильная версия)
   // «Услуги» на десктопе: направление слева → его услуги справа (по наведению и по клику)
   const dirs = $$('.msvc__dir', menu), dlists = $$('.msvc__list', menu);
+  dlists.forEach(l => { l.style.gridTemplateRows = `repeat(${Math.ceil($$('li', l).length / 2)}, auto)`; });
   const pickDir = d => {
     dirs.forEach(x => x.classList.toggle('is-active', x === d));
     dlists.forEach(l => { const on = l.dataset.dir === d.dataset.dir; l.hidden = !on; l.classList.toggle('is-active', on); });
