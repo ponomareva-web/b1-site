@@ -949,7 +949,7 @@ br.m { display: none; }
 
 /* меню «Услуги»: строки двух колонок на одной высоте, длинные названия — в две строки по центру пункта */
 @media (min-width: 1024px) {
-  .msvc__list { grid-template-rows: repeat(var(--rows, 7), auto); grid-auto-flow: column; }
+  .msvc__list { grid-auto-flow: column; }
   .msvc__list ul { display: contents; }
   .msvc__list li { align-items: center; padding: 8px 48px 8px 0; }
 }
