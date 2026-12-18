@@ -377,4 +377,30 @@
   });
   document.addEventListener('click', e => { if (!e.target.closest('.tip')) closeTips(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTips(); });
+
+  /* ---------- «В фокусе»: перетаскивание строки тегов и стрелки ---------- */
+  const row = $('.hero__tags');
+  if (row) {
+    const [prev, next] = $$('.hero__arrow');
+    const upd = () => { if (!prev) return; prev.disabled = row.scrollLeft <= 2; next.disabled = row.scrollLeft >= row.scrollWidth - row.clientWidth - 2; };
+    const step = d => row.scrollBy({ left: d * row.clientWidth * .6, behavior: 'smooth' });
+    prev && prev.addEventListener('click', () => step(-1));
+    next && next.addEventListener('click', () => step(1));
+    row.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    let x0 = 0, s0 = 0, down = false, moved = false;
+    row.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || row.scrollWidth <= row.clientWidth) return; down = true; moved = false; x0 = e.clientX; s0 = row.scrollLeft; });
+    window.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) > 4) { moved = true; row.classList.add('is-drag'); }
+      if (moved) row.scrollLeft = s0 - dx;
+    });
+    window.addEventListener('pointerup', () => { down = false; setTimeout(() => row.classList.remove('is-drag'), 0); });
+    row.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+    row.addEventListener('dragstart', e => e.preventDefault());
+    const fbox = $('.hero__focus');
+    fbox && new MutationObserver(() => requestAnimationFrame(upd)).observe(fbox, { attributes: true, attributeFilter: ['data-fv'] });
+    upd();
+  }
 })();
