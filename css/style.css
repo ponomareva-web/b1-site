@@ -953,3 +953,7 @@ br.m { display: none; }
   .msvc__list ul { display: contents; }
   .msvc__list li { align-items: center; padding: 8px 48px 8px 0; }
 }
+
+/* копии тегов для бесконечной строки — только в виде «в одну строку» */
+.hero__tags .is-clone { display: none; }
+@media (min-width: 1024px) { .hero__focus[data-fv="1"] .hero__tags .is-clone { display: list-item; list-style: none; } }
