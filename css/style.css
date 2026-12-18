@@ -949,3 +949,9 @@ br.m { display: none; }
   .hero__focus[data-fv="1"] .hero__tags.is-drag a { pointer-events: none; }
   .hero__focus[data-fv="1"] .hero__tags img, .hero__focus[data-fv="1"] .hero__tags a { -webkit-user-drag: none; }
 }
+/* стрелки: по левому краю колонки с «35+ лет», на линии заголовка, ниже по высоте */
+@media (min-width: 1024px) {
+  .hero__focus[data-fv="1"] .hero__arrows { top: -5px; right: auto; left: calc(var(--pad) + (100% - 2 * var(--pad) + var(--gut)) * 9 / 12); }
+  .hero__arrow { width: 40px; height: 32px; }
+  .hero__arrow svg { width: 24px; height: 24px; }
+}
