@@ -544,7 +544,7 @@ br.m { display: none; }
 .ncard__link:hover .ncard__img::after, .ncard__link:focus-visible .ncard__img::after { opacity: 1; }
 
 /* ---------- Зеленый свет ---------- */
-.career { position: relative; height: 780px; color: var(--white); overflow: hidden; background: #2b4b52; }
+.career { position: relative; height: 760px; color: var(--white); overflow: hidden; background: #2b4b52; }
 .career__photo { position: absolute; inset: 0; }
 /* исходник «Карьера» — уже готовый кадр секции 1440×800: ровно по секции */
 .career__photo img { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 0; } /* кадр из макета 1440×800: если секция ниже, обрезается низ, а не небо над головами */
@@ -818,7 +818,7 @@ br.m { display: none; }
    --screen — высота окна в px макета (с учетом масштаба), выставляется в <head>.
    Высота секции = высота экрана минус запас 80, но не больше макетных 800 и не меньше 620, чтобы элементы не наезжали. */
 @media (min-width: 1024px) {
-  .so__in { --sec-h: 780px; height: var(--sec-h); } /* как в макете, без сжатия — как «Карьера» */
+  .so__in { --sec-h: 760px; height: var(--sec-h); } /* как в макете, без сжатия — как «Карьера» */
   /* теги спецнаправлений — на 40 от верха секции при любой её высоте (низ блока вкладок = высота − 24, его высота 320) */
   .so__panel[data-so-panel="services"] .tags--wrap { top: calc(384px - var(--sec-h)); }
   .so__bottom { top: auto; height: 350px; } /* вкладки и плитки — от низа секции, как в макете */
