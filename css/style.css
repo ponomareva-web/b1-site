@@ -488,11 +488,11 @@ br.m { display: none; }
 .women__bg { position: absolute; inset: 0; overflow: hidden; }
 .women__bg canvas { position: absolute; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); display: block; filter: blur(40px); } /* дополнительное размытие — края пятен не читаются */
 .women__in { position: relative; height: calc(850px * var(--wr, 1)); }
-.women__title { position: absolute; top: calc(35px * var(--wr, 1)); left: var(--pad); font-size: 32px; line-height: .9; letter-spacing: -.03em; max-width: 460px; }
-.women__year { position: absolute; top: calc(39px * var(--wr, 1)); right: var(--pad); font-size: 32px; line-height: .9; letter-spacing: -.03em; font-weight: 500; }
-.women__logo { position: absolute; top: calc(130px * var(--wr, 1)); left: var(--pad); width: calc((100% - 2 * var(--pad)) * var(--wr, 1)); }
+.women__title { position: absolute; top: calc(48px * var(--wr, 1)); left: var(--pad); font-size: 32px; line-height: 1; letter-spacing: -.03em; max-width: 460px; }
+.women__year { position: absolute; top: calc(48px * var(--wr, 1)); right: var(--pad); font-size: 32px; line-height: .9; letter-spacing: -.03em; font-weight: 500; }
+.women__logo { position: absolute; top: calc(138px * var(--wr, 1)); left: var(--pad); width: calc((100% - 2 * var(--pad)) * var(--wr, 1)); }
 .women__logo img { width: 100%; height: auto; }
-.women__text { position: absolute; top: calc(439px * var(--wr, 1)); left: var(--pad); width: 520px; line-height: 1.4; }
+.women__text { position: absolute; top: calc(447px * var(--wr, 1)); left: var(--pad); width: 520px; line-height: 1.4; }
 /* нижний ряд прижат к краям секции с отступом 8, как в макете */
 .women__video { position: absolute; top: calc(482px * var(--wr, 1)); bottom: 8px; left: calc(50% + 4px); right: var(--pad); }
 .women__cards {
