@@ -485,8 +485,8 @@ br.m { display: none; }
 /* ---------- Деловые женщины ---------- */
 .women { position: relative; overflow: hidden; background: #01322b; color: var(--white); }
 /* фон — анимируемые пятна (макет 204:12, «bg-gradient · анимируемые шейпы»), рисуются на canvas в main.js */
-.women__bg { position: absolute; inset: 0; }
-.women__bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.women__bg { position: absolute; inset: 0; overflow: hidden; }
+.women__bg canvas { position: absolute; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); display: block; filter: blur(40px); } /* дополнительное размытие — края пятен не читаются */
 .women__in { position: relative; height: calc(850px * var(--wr, 1)); }
 .women__title { position: absolute; top: calc(35px * var(--wr, 1)); left: var(--pad); font-size: 32px; line-height: .9; letter-spacing: -.03em; max-width: 460px; }
 .women__year { position: absolute; top: calc(39px * var(--wr, 1)); right: var(--pad); font-size: 32px; line-height: .9; letter-spacing: -.03em; font-weight: 500; }
