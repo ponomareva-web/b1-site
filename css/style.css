@@ -373,7 +373,7 @@ body.menu-open .btn--menu .i-close, body.menu-open .btn--burger .i-close { displ
 .so__img { position: absolute; inset: 0; transition: opacity .6s ease; }
 .so__img--services { opacity: 0; }
 /* исходники «Услуг» — готовый кадр секции: ровно по секции (фон смещён на −237/−88) */
-.so__bg .so__img--services { inset: 88px 237px; width: calc(100% - 474px); height: calc(100% - 176px); }
+.so__bg .so__img--services, .so__bg .so__img--industries { inset: 88px 237px; width: calc(100% - 474px); height: calc(100% - 176px); } /* кадры из макета — ровно по секции */
 .so[data-state="services"] .so__img--services { opacity: 1; }
 .so[data-state="services"] .so__img--industries { opacity: 0; }
 /* фон отрасли: при наведении на плитку и пока она выбрана (data-bg на секции) */
@@ -488,20 +488,22 @@ br.m { display: none; }
 /* фон — анимируемые пятна (макет 204:12, «bg-gradient · анимируемые шейпы»), рисуются на canvas в main.js */
 .women__bg { position: absolute; inset: 0; }
 .women__bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.women__in { position: relative; height: 850px; }
-.women__title { position: absolute; top: 35px; left: var(--pad); font-size: 32px; line-height: .9; letter-spacing: -.03em; max-width: 460px; }
-.women__year { position: absolute; top: 39px; right: var(--pad); font-size: 32px; line-height: .9; letter-spacing: -.03em; font-weight: 500; }
-.women__logo { position: absolute; top: 130px; left: var(--pad); right: var(--pad); }
+.women__in { position: relative; height: calc(850px * var(--wr, 1)); }
+.women__title { position: absolute; top: calc(35px * var(--wr, 1)); left: var(--pad); font-size: 32px; line-height: .9; letter-spacing: -.03em; max-width: 460px; }
+.women__year { position: absolute; top: calc(39px * var(--wr, 1)); right: var(--pad); font-size: 32px; line-height: .9; letter-spacing: -.03em; font-weight: 500; }
+.women__logo { position: absolute; top: calc(130px * var(--wr, 1)); left: var(--pad); width: calc((100% - 2 * var(--pad)) * var(--wr, 1)); }
 .women__logo img { width: 100%; height: auto; }
-.women__text { position: absolute; top: 439px; left: var(--pad); width: 520px; line-height: 1.4; }
+.women__text { position: absolute; top: calc(439px * var(--wr, 1)); left: var(--pad); width: 520px; line-height: 1.4; }
 /* нижний ряд прижат к краям секции с отступом 8, как в макете */
-.women__video { position: absolute; top: 482px; bottom: 8px; left: calc(50% + 4px); right: 8px; }
+.women__video { position: absolute; top: calc(482px * var(--wr, 1)); bottom: 8px; left: calc(50% + 4px); right: 8px; }
 .women__cards {
   position: absolute; left: 8px; bottom: 8px; width: calc(50% - 12px);
   display: grid; grid-template-columns: calc((100% - 8px) / 2 + (var(--pad) - 8px) / 2) 1fr; gap: 8px; align-items: end;
 }
-.card--low { min-height: 140px; }
-.card--tall { min-height: 250px; }
+/* кнопки внизу «Деловых женщин» и «Карьеры»: по умолчанию 140, по наведению поднимаются до 250 */
+.card--low { min-height: calc(140px * var(--wr, 1)); transition: min-height .45s var(--ease), background-color .3s; }
+.women__cards .card--low:hover, .women__cards .card--low:focus-visible,
+.career__cards .card:hover, .career__cards .card:focus-visible { min-height: calc(250px * var(--wr, 1)); }
 .women__cards .card, .career__cards .card { justify-content: flex-end; padding-right: 72px; }
 .women__cards .abox { top: auto; bottom: 16px; }
 .card--glass::after, .card--white::after { /* зелёный уголок при наведении */
@@ -550,7 +552,8 @@ br.m { display: none; }
 .career__title { max-width: 640px; letter-spacing: -.04em; }
 .career__bottom { position: absolute; z-index: 2; left: 0; right: 0; bottom: 8px; height: 360px; }
 .career__cards { position: absolute; left: 8px; bottom: 0; width: calc(50% - 12px); grid-template-columns: calc((100% - 8px) / 2 + (var(--pad) - 8px) / 2) 1fr; } /* прижаты к краю секции с отступом 8, как в макете */
-.career__cards .card { min-height: 140px; }
+.career__cards { align-items: end; }
+.career__cards .card { min-height: 140px; transition: min-height .45s var(--ease), background-color .3s; }
 .career__box {
   position: absolute; top: 0; bottom: 0; right: 0; left: calc(50% + 4px);
   display: flex; flex-direction: column; justify-content: space-between; padding: 24px;
@@ -741,12 +744,13 @@ br.m { display: none; }
   .women__in { height: auto; display: flex; flex-direction: column; gap: 32px; padding-top: 48px; }
   .women__title, .women__logo, .women__text, .women__video, .women__cards { position: relative; inset: auto; width: auto; }
   .women__year { display: none; }
+  .women__logo { width: auto; }
   .women__logo { order: 2; }
   .women__title { order: 1; padding: 0; max-width: none; font-size: 32px; line-height: .9; letter-spacing: -.03em; }
   .women__text { order: 3; font-size: 14px; line-height: 1.4; letter-spacing: -.02em; }
   .women__video { order: 4; height: 184px; }
   .women__cards { order: 5; margin: 0 -16px; grid-template-columns: 1fr 1fr; align-items: stretch; }
-  .women__cards .card, .career__cards .card { min-height: 72px; padding-right: 64px; justify-content: center; }
+  .women__cards .card, .career__cards .card, .women__cards .card--low:hover, .career__cards .card:hover { min-height: 72px; padding-right: 64px; justify-content: center; }
   .career__cards { grid-template-columns: 1fr 1fr; }
   .card::after { display: none; }
   .video__play { top: 8px; right: 8px; width: 40px; height: 40px; }
