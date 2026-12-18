@@ -870,8 +870,7 @@ br.m { display: none; }
   .hero__focus[data-fv="1"] .hero__tags::-webkit-scrollbar { display: none; }
   .hero__focus[data-fv="1"] .hero__tags .tag--glass { height: 40px; padding: 0 24px; font-size: 15px; }
   /* вид 3 — светлые плашки в несколько строк */
-  .hero__focus[data-fv="2"] .hero__focus-title { font-size: 18px; line-height: 1.2; margin-bottom: 24px; }
-  .hero__focus[data-fv="2"] .hero__tags { max-width: 760px; }
-  .hero__focus[data-fv="2"] .hero__tags .tag--glass { height: 40px; padding: 0 18px; font-size: 15px; background: var(--lg); color: var(--dk); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  /* размер и положение — как у стеклянных тегов, меняется только цвет */
+  .hero__focus[data-fv="2"] .hero__tags .tag--glass { background: var(--lg); color: var(--dk); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .hero__focus[data-fv="2"] .hero__tags .tag--glass:hover { background: var(--white); }
 }
