@@ -990,3 +990,4 @@ br.m { display: none; }
 }
 /* при открытии меню полоса прокрутки не пропадает — ширина страницы и масштаб не меняются, кнопки не скачут */
 html { scrollbar-gutter: stable; }
+@media (min-width: 1024px) { .menu__panel:not([data-panel="services"]) .mgroup__h { background: none; } }
