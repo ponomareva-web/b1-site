@@ -257,13 +257,11 @@ body.menu-open .btn--menu .i-close, body.menu-open .btn--burger .i-close { displ
 .hero { position: relative; height: 1290px; color: var(--white); overflow: hidden; background: #0f302a; }
 .hero__bg { position: absolute; inset: 0; will-change: transform; }
 .hero__bg img { position: absolute; top: -40px; left: 0; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-.hero__shade {
-  position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(651px 873px at -244px -262px, rgba(8, 45, 32, .6), transparent 70%) no-repeat,
-    radial-gradient(40% 45% at 8% 8%, rgba(8, 45, 32, .5), transparent 70%),
-    radial-gradient(45% 45% at 98% 48%, rgba(8, 45, 32, .55), transparent 70%);
-}
+.hero__shade { position: absolute; inset: 0; pointer-events: none; }
+/* корректирующий слой из макета: два размытых пятна (Ellipse 16 слева, Ellipse 17 справа сверху), экспорт из Figma с прозрачностью */
+.hero__shade::before, .hero__shade::after { content: ""; position: absolute; top: 0; background: no-repeat 0 0 / 100% 100%; }
+.hero__shade::before { left: 0; width: 830px; height: 1299px; background-image: url(../assets/img/hero-shade-l.png); }
+.hero__shade::after { right: 0; width: 759px; height: 1043px; background-image: url(../assets/img/hero-shade-r.png); }
 .hero__screen { position: absolute; inset: 136px 0 auto; }
 .hero__lead { grid-column: 1 / 7; display: flex; flex-direction: column; gap: 32px; }
 .hero__lead .h-hero { max-width: 600px; }
@@ -364,6 +362,7 @@ body.menu-open .btn--menu .i-close, body.menu-open .btn--burger .i-close { displ
 .acard__link:hover::after, .acard__link:focus-visible::after { opacity: 1; }
 .acard__link:hover .acard__media, .acard__link:focus-visible .acard__media, .acard.is-peek .acard__media { clip-path: inset(0); }
 .acard__link:hover .acard__media img, .acard__link:focus-visible .acard__media img, .acard.is-peek .acard__media img { transform: none; }
+.acard.is-peek .acard__media, .acard.is-peek .acard__media img { transition-duration: .4s; }
 @media (hover: none) { .acard__media { clip-path: inset(0); } .acard__media img { transform: none; } }
 
 /* ---------- Услуги и отрасли ---------- */
@@ -473,7 +472,7 @@ br.m { display: none; }
 .pcard__icon { position: absolute; left: 24px; top: 224px; width: 40px; height: 40px; }
 .pcard__client { margin-top: auto; color: var(--gray); max-width: 282px; transition: opacity .3s; }
 .pcard__desc {
-  position: absolute; left: 24px; right: 24px; top: 291px; font-size: 14px; line-height: 1.2; color: var(--gray);
+  position: absolute; left: 24px; right: 24px; bottom: 24px; font-size: 14px; line-height: 1.2; color: var(--gray); /* низ — по линии подписи клиента */
   opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s var(--ease);
 }
 .pcard__link::after { content: ""; position: absolute; top: 24px; right: 24px; width: 16px; height: 16px; background: var(--green); clip-path: polygon(0 0, 100% 0, 100% 100%); opacity: 0; transition: opacity .25s; }
@@ -677,6 +676,7 @@ br.m { display: none; }
   .hero { height: auto; background: var(--lg); overflow: visible; }
   .hero__bg { height: 640px; bottom: auto; overflow: hidden; }
   .hero__bg img { top: 0; left: 50%; width: auto; min-width: 100%; height: 100%; object-fit: cover; transform: translateX(-50%); }
+  .hero__shade::before, .hero__shade::after { display: none; }
   .hero__shade { height: 640px; bottom: auto; background: linear-gradient(180deg, rgba(15, 48, 42, 0) 40%, rgba(15, 48, 42, .85) 100%); }
   .hero__screen { position: relative; inset: auto; height: 640px; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 24px; }
   .hero__title { display: flex; flex-direction: column; gap: 28px; }
