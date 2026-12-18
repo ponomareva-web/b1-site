@@ -42,7 +42,8 @@
         if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-    animated.forEach(el => io.observe(el));
+    // первый экран целиком виден сразу — включая нижний ряд тегов «В фокусе» у края экрана
+    animated.forEach(el => el.closest('.hero') ? requestAnimationFrame(() => show(el)) : io.observe(el));
   }
 
   /* ---------- Первый экран: смена фото по клику на заголовок (варианты из макета) ---------- */
