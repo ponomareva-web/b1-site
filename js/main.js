@@ -210,6 +210,17 @@
     if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setMenu(false);
   });
 
+  // плавная смена высоты шторки меню при смене содержимого
+  const mIn = $('.menu__in', menu);
+  const smooth = fn => {
+    if (!mIn || mqMobile.matches || reduce) return fn();
+    const h0 = mIn.offsetHeight; fn(); const h1 = mIn.offsetHeight;
+    if (h0 === h1) return;
+    mIn.style.transition = 'none'; mIn.style.height = h0 + 'px'; mIn.style.overflow = 'hidden';
+    mIn.offsetHeight;
+    mIn.style.transition = 'height .45s cubic-bezier(.22,.61,.36,1)'; mIn.style.height = h1 + 'px';
+    clearTimeout(mIn._t); mIn._t = setTimeout(() => { mIn.style.height = ''; mIn.style.overflow = ''; mIn.style.transition = ''; }, 470);
+  };
   // вкладки меню
   const tabs = $$('.menu__tab', menu);
   const panels = $$('.menu__panel', menu);
@@ -229,13 +240,13 @@
   };
   tabs.forEach((t, i) => {
     t.tabIndex = t.classList.contains('is-active') ? 0 : -1;
-    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('click', () => smooth(() => selectTab(t)));
     t.addEventListener('keydown', e => {
       const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
       if (!d) return;
       e.preventDefault();
       const next = tabs[(i + d + tabs.length) % tabs.length];
-      next.focus(); selectTab(next);
+      next.focus(); smooth(() => selectTab(next));
     });
   });
 
@@ -248,7 +259,7 @@
     dirs.forEach(x => x.classList.toggle('is-active', x === d));
     dlists.forEach(l => { const on = l.dataset.dir === d.dataset.dir; l.hidden = !on; l.classList.toggle('is-active', on); });
   };
-  dirs.forEach(d => { d.addEventListener('mouseenter', () => pickDir(d)); d.addEventListener('click', () => pickDir(d)); d.addEventListener('focus', () => pickDir(d)); });
+  dirs.forEach(d => { const go = () => { if (!d.classList.contains('is-active')) smooth(() => pickDir(d)); }; d.addEventListener('mouseenter', go); d.addEventListener('click', go); d.addEventListener('focus', go); });
   // клик по затемнению под панелью закрывает меню
   menu.addEventListener('click', e => { if (e.target === menu) setMenu(false); });
 
