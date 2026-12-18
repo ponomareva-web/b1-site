@@ -848,3 +848,30 @@ br.m { display: none; }
 .js .women__cards .card[data-anim].is-in, .js .career__cards .card[data-anim].is-in {
   transition: opacity 1s var(--ease) var(--d, 0s), min-height .5s var(--ease), background-color .3s;
 }
+
+/* Первый экран: варианты фото из макета («2 вариант»), смена по клику на заголовок.
+   Кадры уже с корректирующим слоем — поверх них свой слой не кладём. */
+.hero__switch { cursor: pointer; }
+.hero__bg .hero__alt { top: 0; height: 100%; min-height: 0; aspect-ratio: auto; object-fit: cover; object-position: 50% 0; opacity: 0; transition: opacity .8s var(--ease); }
+.hero[data-hv="1"] .hero__alt[data-hv="1"], .hero[data-hv="2"] .hero__alt[data-hv="2"], .hero[data-hv="3"] .hero__alt[data-hv="3"] { opacity: 1; }
+.hero__shade { transition: opacity .8s var(--ease); }
+.hero[data-hv]:not([data-hv="0"]) .hero__shade { opacity: 0; }
+@media (max-width: 1023px) { .hero__bg .hero__alt { left: 0; width: 100%; transform: none; } }
+
+/* «В фокусе»: три вида тегов, смена по клику на заголовок (data-fv на .hero__focus) */
+.hero__focus-title { cursor: pointer; pointer-events: auto; width: fit-content; }
+@media (min-width: 1024px) {
+  /* вид 2 — одна строка крупных стеклянных тегов до края экрана, листается вбок, без автодвижения */
+  .hero__focus[data-fv="1"] .hero__focus-title { font-size: 24px; font-weight: 600; line-height: .9; letter-spacing: -.02em; margin-bottom: 32px; }
+  .hero__focus[data-fv="1"] .hero__tags {
+    flex-wrap: nowrap; max-width: none; margin-right: calc(-1 * var(--pad)); padding-right: var(--pad);
+    overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .hero__focus[data-fv="1"] .hero__tags::-webkit-scrollbar { display: none; }
+  .hero__focus[data-fv="1"] .hero__tags .tag--glass { height: 40px; padding: 0 24px; font-size: 15px; }
+  /* вид 3 — светлые плашки в несколько строк */
+  .hero__focus[data-fv="2"] .hero__focus-title { font-size: 18px; line-height: 1.2; margin-bottom: 24px; }
+  .hero__focus[data-fv="2"] .hero__tags { max-width: 760px; }
+  .hero__focus[data-fv="2"] .hero__tags .tag--glass { height: 40px; padding: 0 18px; font-size: 15px; background: var(--lg); color: var(--dk); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .hero__focus[data-fv="2"] .hero__tags .tag--glass:hover { background: var(--white); }
+}
