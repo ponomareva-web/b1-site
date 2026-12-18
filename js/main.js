@@ -45,6 +45,25 @@
     animated.forEach(el => io.observe(el));
   }
 
+  /* ---------- Первый экран: смена фото по клику на заголовок (варианты из макета) ---------- */
+  const heroSwitch = $('.hero__switch');
+  if (heroSwitch) {
+    const heroEl = $('#hero'), total = 4;
+    $$('.hero__alt', heroEl).forEach(i => { i.loading = 'eager'; }); // подгружаем заранее, чтобы смена была мгновенной
+    const next = () => { heroEl.dataset.hv = String(((+heroEl.dataset.hv || 0) + 1) % total); };
+    heroSwitch.addEventListener('click', next);
+    heroSwitch.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
+  }
+
+  /* ---------- «В фокусе»: смена вида тегов по клику на заголовок ---------- */
+  const focusTitle = $('.hero__focus-title');
+  if (focusTitle) {
+    const box = focusTitle.closest('.hero__focus');
+    const next = () => { box.dataset.fv = String(((+box.dataset.fv || 0) + 1) % 3); };
+    focusTitle.addEventListener('click', next);
+    focusTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
+  }
+
   /* ---------- «Деловые женщины»: живой фон из пятен (как на РЕД СОФТ) ----------
      Семь пятен из макета (204:12) медленно дрейфуют, растут и поворачиваются. Рисуются на маленьком canvas
      (1/5 размера блока) и растягиваются браузером — размытым градиентам это не вредит, а прокрутка не дёргается. */
