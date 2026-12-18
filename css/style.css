@@ -547,7 +547,7 @@ br.m { display: none; }
 .career { position: relative; height: 800px; color: var(--white); overflow: hidden; background: #2b4b52; }
 .career__photo { position: absolute; inset: 0; }
 /* исходник «Карьера» — уже готовый кадр секции 1440×800: ровно по секции */
-.career__photo img { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; }
+.career__photo img { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 0; } /* кадр из макета 1440×800: если секция ниже, обрезается низ, а не небо над головами */
 .career__photo .container { position: relative; z-index: 2; padding-top: 48px; }
 .career__title { max-width: 640px; letter-spacing: -.04em; }
 .career__bottom { position: absolute; z-index: 2; left: 0; right: 0; bottom: 8px; height: 360px; }
