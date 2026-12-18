@@ -946,3 +946,10 @@ br.m { display: none; }
   .hero__arrow.so__arrow:hover, .hero__arrow.so__arrow:focus-visible { background: var(--white); color: var(--dk); }
   .hero__arrow.so__arrow:disabled { opacity: .5; }
 }
+
+/* меню «Услуги»: строки двух колонок на одной высоте, длинные названия — в две строки по центру пункта */
+@media (min-width: 1024px) {
+  .msvc__list { grid-template-rows: repeat(var(--rows, 7), auto); grid-auto-flow: column; }
+  .msvc__list ul { display: contents; }
+  .msvc__list li { align-items: center; padding: 8px 48px 8px 0; }
+}
