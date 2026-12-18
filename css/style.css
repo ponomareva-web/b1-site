@@ -1008,3 +1008,8 @@ html { scrollbar-gutter: stable; }
 
 /* вид «в одну строку» — чуть ниже */
 @media (min-width: 1024px) { .hero__focus[data-fv="1"] { top: calc(622px * var(--hs, 1) + 48px); } }
+/* «Деловые женщины», вариант 2 — в один экран: блок по высоте экрана, нижние карточки поднимаются вместе с ним */
+@media (min-width: 1024px) {
+  .women[data-wv="1"] .women__in { height: clamp(640px, var(--screen, 800px), 800px); }
+  .women[data-wv="1"] .women__video { top: auto; height: min(360px, calc(clamp(640px, var(--screen, 800px), 800px) - 440px)); }
+}
