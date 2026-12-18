@@ -45,14 +45,73 @@
     animated.forEach(el => io.observe(el));
   }
 
-  /* ---------- Лента «В фокусе»: дублируем список для бесшовной прокрутки ---------- */
-  $$('.marquee__track').forEach(track => {
-    const list = $('.marquee__list', track);
-    const copy = list.cloneNode(true);
-    copy.setAttribute('aria-hidden', 'true');
-    $$('a', copy).forEach(a => a.tabIndex = -1);
-    track.appendChild(copy);
-  });
+  /* ---------- «Деловые женщины»: живой фон из пятен (как на РЕД СОФТ) ----------
+     Семь пятен из макета (204:12) медленно дрейфуют, растут и поворачиваются. Рисуются на маленьком canvas
+     (1/5 размера блока) и растягиваются браузером — размытым градиентам это не вредит, а прокрутка не дёргается. */
+  const blobBox = $('#womenBlobs');
+  if (blobBox) {
+    const CW = 1440, CH = 850;
+    // x, y, w, h — из макета; c — цвет, a — непрозрачность; d — дрейф: 3 точки (доли размера) + длительность и задержка
+    const B = [
+      { x: -320, y: 180, w: 860, h: 760, c: '4,62,51', a: .95, d: [.14, -.10, .22, .06, .05, .14, 34, -6] },   // глубина слева
+      { x: 480, y: -180, w: 920, h: 720, c: '34,125,90', a: .9, d: [-.16, .12, .10, .20, -.08, -.06, 30, -14] }, // изумруд в центре
+      { x: 930, y: -150, w: 520, h: 420, c: '58,150,108', a: .85, d: [-.22, .26, .14, .34, -.10, .10, 26, -3] }, // мятный блик
+      { x: 1080, y: 190, w: 380, h: 320, c: '46,132,92', a: .85, d: [-.30, -.20, -.12, .24, .20, -.10, 24, -10] }, // фирменный зелёный
+      { x: 260, y: 400, w: 720, h: 500, c: '13,82,70', a: .9, d: [.18, -.16, -.14, -.24, .10, .12, 32, -18] },  // бирюза
+      { x: 120, y: -260, w: 620, h: 460, c: '3,44,36', a: .9, d: [.20, .14, -.12, .22, .16, -.08, 28, -9] },   // тень сверху слева
+      { x: 880, y: 600, w: 760, h: 460, c: '3,30,23', a: .95, d: [-.14, -.18, .12, -.10, -.06, .08, 36, -21] }, // тень снизу справа
+    ].map(b => ({ x: b.x / CW, y: b.y / CH, w: b.w / CW, h: b.h / CH, c: b.c, a: b.a, d: b.d }));
+    const eio = u => .5 - .5 * Math.cos(Math.PI * u);
+    const KF = [[1, 0], [1.18, 10], [.86, -8], [1.12, 6]]; // масштаб и поворот в ключевых точках
+    const cv = document.createElement('canvas'); blobBox.appendChild(cv);
+    const g = cv.getContext('2d');
+    let W = 0, H = 0, vis = false, raf = 0, last = 0;
+    const size = () => { const r = blobBox.getBoundingClientRect(); W = cv.width = Math.max(32, Math.round(r.width / 5)); H = cv.height = Math.max(32, Math.round(r.height / 5)); last = 0; };
+    const draw = now => {
+      const t = now / 1000;
+      g.clearRect(0, 0, W, H);
+      B.forEach(b => {
+        const [x1, y1, x2, y2, x3, y3, dur, dl] = b.d;
+        let ph = (t - dl) / dur, cyc = Math.floor(ph), f = ph - cyc; if (cyc % 2) f = 1 - f; // туда и обратно
+        const seg = Math.min(2, Math.floor(f * 3)), u = eio(f * 3 - seg);
+        const P = [[0, 0], [x1, y1], [x2, y2], [x3, y3]];
+        const tx = P[seg][0] + (P[seg + 1][0] - P[seg][0]) * u, ty = P[seg][1] + (P[seg + 1][1] - P[seg][1]) * u;
+        const sc = KF[seg][0] + (KF[seg + 1][0] - KF[seg][0]) * u, rot = (KF[seg][1] + (KF[seg + 1][1] - KF[seg][1]) * u) * Math.PI / 180;
+        const bw = b.w * W, bh = b.h * H;
+        g.save(); g.translate(b.x * W + bw / 2 + tx * bw, b.y * H + bh / 2 + ty * bh); g.rotate(rot); g.scale(sc * bw / 2, sc * bh / 2);
+        const gr = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+        gr.addColorStop(0, `rgba(${b.c},${b.a})`); gr.addColorStop(.3, `rgba(${b.c},${b.a * .85})`); gr.addColorStop(.6, `rgba(${b.c},${b.a * .45})`); gr.addColorStop(1, `rgba(${b.c},0)`);
+        g.fillStyle = gr; g.fillRect(-1, -1, 2, 2); g.restore();
+      });
+    };
+    const frame = now => {
+      raf = 0; if (!vis) return;
+      if (now - last > 33) { last = now; draw(now); } // ~30 кадров в секунду достаточно для медленного дрейфа
+      raf = requestAnimationFrame(frame);
+    };
+    size(); draw(performance.now());
+    addEventListener('resize', () => { size(); draw(performance.now()); });
+    if (!reduce) new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(frame); }).observe(blobBox);
+  }
+
+  /* ---------- «Актуальное»: волна фото при первом появлении ----------
+     Карточки по очереди приоткрывают фото на полкарточки и снова прячут — подсказка, что их можно нажать. */
+  const actual = $('#actual');
+  if (actual && !reduce && 'IntersectionObserver' in window && matchMedia('(hover: hover)').matches) {
+    const wave = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return;
+      wave.disconnect();
+      const track = $('#actual-track', actual);
+      const tr = track.getBoundingClientRect();
+      const cards = $$('.acard', track).filter(c => { const r = c.getBoundingClientRect(); return r.left < tr.right - 10 && r.right > tr.left + 10; });
+      cards.forEach((c, i) => {
+        setTimeout(() => c.classList.add('is-peek'), 700 + i * 260);
+        setTimeout(() => c.classList.remove('is-peek'), 700 + i * 260 + 1100);
+      });
+    }, { threshold: 0.55 });
+    wave.observe(actual);
+  }
+
 
   /* ---------- Параллакс первого экрана: фон отстаёт, контент обгоняет прокрутку ---------- */
   // фон: смещается вниз → движется медленнее страницы (скорость 1 − kBg);
@@ -194,53 +253,12 @@
     setTimeout(() => { swap(); counter.classList.add('is-in'); }, 350);
   }));
 
-  /* ---------- Услуги и отрасли, вариант 2: вкладки и полоса прокрутки списка ---------- */
-  const so2 = $('#so2');
-  if (so2) {
-    const allText = { industries: 'Все отрасли', services: 'Все услуги' };
-    const scroller = $('.so2__scroll', so2);
-    const thumb = $('.so2__thumb', so2);
-    const updateThumb = () => {
-      const view = scroller.clientHeight, full = scroller.scrollHeight;
-      if (!view || full <= view + 1) { thumb.style.opacity = '0'; return; }
-      const pad = thumb.offsetTop, track = view - pad * 2;
-      const h = Math.max(40, track * view / full);
-      const top = (track - h) * scroller.scrollTop / (full - view);
-      thumb.style.opacity = '';
-      thumb.style.height = `${h}px`;
-      thumb.style.transform = `translateY(${top}px)`;
-    };
-    $$('[data-so2-tab]', so2).forEach(btn => btn.addEventListener('click', () => {
-      const key = btn.dataset.so2Tab;
-      if (so2.dataset.state === key) return;
-      so2.dataset.state = key;
-      $$('[data-so2-tab]', so2).forEach(b => {
-        const on = b === btn;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', String(on));
-      });
-      $$('[data-so2-panel]', so2).forEach(p => {
-        const on = p.dataset.so2Panel === key;
-        p.hidden = !on;
-        p.classList.toggle('is-in', on);
-        if (on) $$('[data-anim]', p).forEach(show);
-      });
-      $('[data-so2="all"]', so2).textContent = allText[key];
-      updateThumb();
-    }));
-    scroller.addEventListener('scroll', updateThumb, { passive: true });
-    window.addEventListener('resize', updateThumb);
-    window.addEventListener('load', updateThumb);
-    updateThumb();
-    so2.updateThumb = updateThumb;
-  }
-
   /* ---------- Выбранная отрасль / услуга остаётся активной ---------- */
-  $$('.tiles, .so2__list').forEach(list => list.addEventListener('click', e => {
-    const item = e.target.closest('.tile, .so2__list a');
+  $$('.tiles').forEach(list => list.addEventListener('click', e => {
+    const item = e.target.closest('.tile');
     if (!item || !list.contains(item)) return;
     if (item.getAttribute('href') === '#') e.preventDefault();
-    $$('.tile.is-active, .so2__list a.is-active', list).forEach(a => { if (a !== item) { a.classList.remove('is-active'); a.removeAttribute('aria-current'); } });
+    $$('.tile.is-active', list).forEach(a => { if (a !== item) { a.classList.remove('is-active'); a.removeAttribute('aria-current'); } });
     item.classList.add('is-active');
     item.setAttribute('aria-current', 'true');
   }));
@@ -248,7 +266,7 @@
   /* ---------- Фон «Услуг и отраслей» под отрасль ----------
      У плиток с data-bg есть свой фон: «АПК и агротех» — колосья (по умолчанию), «Горнодобывающая» — камни.
      Фон показывает наведённую плитку, иначе выбранную; плитка, чей фон на экране, подсвечена. */
-  [[so, '.tile'], [so2, '.so2__list--industries a']].forEach(([sec, sel]) => {
+  [[so, '.tile']].forEach(([sec, sel]) => {
     if (!sec) return;
     const setBg = () => {
       const hov = $(sel + '[data-bg]:hover, ' + sel + '[data-bg]:focus-visible', sec);
@@ -260,29 +278,6 @@
       ['mouseenter', 'mouseleave', 'focus', 'blur', 'click'].forEach(ev => t.addEventListener(ev, () => requestAnimationFrame(setBg)));
     });
   });
-
-  /* ---------- Переключатель вариантов (для показа клиенту) ---------- */
-  const vs = $('#vswitch');
-  if (vs) {
-    const root = document.documentElement;
-    const sync = () => $$('[data-v]', vs).forEach(b => {
-      const on = root.getAttribute(`data-v-${b.dataset.v}`) === b.dataset.val;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', String(on));
-    });
-    $$('[data-v]', vs).forEach(b => b.addEventListener('click', () => {
-      const k = b.dataset.v, v = b.dataset.val;
-      root.setAttribute(`data-v-${k}`, v);
-      try { localStorage.setItem(`b1-${k}`, v); } catch (e) {}
-      const url = new URL(location.href);
-      url.searchParams.set(k, v);
-      history.replaceState(null, '', url);
-      sync();
-      if (k === 'so' && so2) requestAnimationFrame(so2.updateThumb);
-      if (k === 'hero') parallax();
-    }));
-    sync();
-  }
 
   /* ---------- Стрелки лент ---------- */
   const updateArrows = track => {
