@@ -901,3 +901,32 @@ br.m { display: none; }
   .women[data-wv="2"] .women__title br { display: none; }
   .women[data-wv="2"] .women__text { top: 270px; left: calc(50% + 4px); width: 502px; font-size: 13px; }
 }
+
+/* Меню: выпадающая панель по макету (150:3636); «Услуги» — направления слева, услуги в две колонки */
+.msvc { display: none; }
+@media (min-width: 1024px) {
+  .menu { background: rgba(18, 18, 20, .28); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+  .menu__in { background: var(--white); padding-bottom: 40px; }
+  .menu__aside { min-height: 0; gap: 24px; }
+  .menu__aside .menu__counter, .menu__aside .menu__promo { position: static; }
+  .menu__panel[data-panel="services"] .menu__aside, .menu__panel[data-panel="services"] .menu__body { display: none; }
+  .menu__panel[data-panel="services"] { margin-top: 32px; }
+  .msvc { grid-column: 1 / 13; display: grid; grid-template-columns: 334px 1fr; grid-template-rows: auto 1fr; column-gap: 0; }
+  .msvc__dirs { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: 4px; }
+  .msvc__dir {
+    position: relative; display: block; width: 100%; padding: 16px 24px; border-radius: var(--r); text-align: left;
+    font-size: 18px; line-height: 22px; letter-spacing: -.01em; color: #8a8a8c; transition: color .2s, background-color .2s;
+  }
+  .msvc__dir:hover { color: var(--dk); }
+  .msvc__dir.is-active { background: var(--lg); color: var(--dk); }
+  .msvc__dir::after { content: ""; position: absolute; top: 20px; right: 9px; width: 12px; height: 12px; background: var(--green); clip-path: polygon(0 0, 100% 0, 100% 100%); opacity: 0; transition: opacity .2s; }
+  .msvc__dir.is-active::after { opacity: 1; }
+  .msvc__all { grid-column: 1; grid-row: 2; align-self: start; justify-self: start; margin-top: 32px; height: 48px; gap: 36px; padding: 0 8px 0 24px; }
+  .msvc__lists { grid-column: 2; grid-row: 1 / 3; padding-left: 40px; }
+  .msvc__list { display: grid; grid-template-columns: repeat(2, 452px); column-gap: 40px; animation: panelIn .3s var(--ease); }
+  .msvc__list[hidden] { display: none; }
+  .msvc__list li { position: relative; display: flex; align-items: flex-start; min-height: 55px; margin-bottom: 4px; padding: 18px 0 8px; border-bottom: 1px solid var(--line-menu); }
+  .msvc__list a { font-size: 15px; line-height: 18px; transition: color .2s; }
+  .msvc__list a:hover, .msvc__list a:focus-visible { color: var(--green); }
+}
+@media (min-width: 1024px) { .msvc__all .abox { --bg: rgba(255, 255, 255, .2); --fg: var(--white); } }
