@@ -60,7 +60,8 @@
   const focusTitle = $('.hero__focus-title');
   if (focusTitle) {
     const box = focusTitle.closest('.hero__focus');
-    const next = () => { box.dataset.fv = String(((+box.dataset.fv || 0) + 1) % 3); };
+    const order = ['0', '2', '1']; // стеклянные → белые → в одну строку
+    const next = () => { box.dataset.fv = order[(order.indexOf(box.dataset.fv || '0') + 1) % 3]; };
     focusTitle.addEventListener('click', next);
     focusTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
   }
