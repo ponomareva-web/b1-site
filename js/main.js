@@ -239,6 +239,16 @@
   });
 
   // аккордеон департаментов (мобильная версия)
+  // «Услуги» на десктопе: направление слева → его услуги справа (по наведению и по клику)
+  const dirs = $$('.msvc__dir', menu), dlists = $$('.msvc__list', menu);
+  const pickDir = d => {
+    dirs.forEach(x => x.classList.toggle('is-active', x === d));
+    dlists.forEach(l => { const on = l.dataset.dir === d.dataset.dir; l.hidden = !on; l.classList.toggle('is-active', on); });
+  };
+  dirs.forEach(d => { d.addEventListener('mouseenter', () => pickDir(d)); d.addEventListener('click', () => pickDir(d)); d.addEventListener('focus', () => pickDir(d)); });
+  // клик по затемнению под панелью закрывает меню
+  menu.addEventListener('click', e => { if (e.target === menu) setMenu(false); });
+
   $$('.mgroup.is-acc', menu).forEach(g => {
     const btn = $('.mgroup__h', g);
     btn.addEventListener('click', () => {
