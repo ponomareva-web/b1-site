@@ -964,3 +964,29 @@ br.m { display: none; }
   .msvc__dir { border-radius: 0; font-weight: 600; line-height: 1.2; letter-spacing: 0; color: rgba(18, 18, 20, .5); }
   .msvc__dir::after { top: 8px; right: 9px; }
 }
+
+/* остальные разделы меню — как «Услуги»: слева заголовок, справа пункты в две колонки на том же месте */
+@media (min-width: 1024px) {
+  .menu__panel:not([data-panel="services"]) { margin-top: 32px; }
+  .menu__panel:not([data-panel="services"]) .menu__aside { display: none; }
+  .menu__panel:not([data-panel="services"]) .menu__body { grid-column: 1 / 13; display: grid; grid-template-columns: 334px 1fr; grid-template-rows: auto 1fr; gap: 0; }
+  .menu__panel:not([data-panel="services"]) .mgroup { display: contents; }
+  .menu__panel:not([data-panel="services"]) .mgroup__h {
+    grid-column: 1; grid-row: 1; padding: 16px 24px; background: var(--lg);
+    font-size: 18px; font-weight: 600; line-height: 1.2; letter-spacing: 0; color: var(--dk);
+  }
+  .menu__panel:not([data-panel="services"]) .mgroup__h br { display: none; }
+  .menu__panel:not([data-panel="services"]) .menu__subscribe { grid-column: 1; grid-row: 2; align-self: start; margin: 32px 0 0; }
+  .menu__panel:not([data-panel="services"]) .mgroup__list {
+    grid-column: 2; grid-row: 1 / 3; padding: 0 0 0 40px; align-self: start;
+    display: grid; grid-template-columns: repeat(2, 452px); column-gap: 40px; grid-auto-flow: column;
+  }
+  .menu__panel:not([data-panel="services"]) .mgroup__list li,
+  .menu__panel:not([data-panel="services"]) .mgroup__list li:nth-child(n) {
+    display: flex; align-items: center; min-height: 55px; margin-bottom: 4px; padding: 8px 16px 8px 0;
+    border-bottom: 1px solid var(--line-menu);
+  }
+  .menu__panel:not([data-panel="services"]) .mgroup__list a { font-size: 15px; line-height: 18px; }
+}
+/* при открытии меню полоса прокрутки не пропадает — ширина страницы и масштаб не меняются, кнопки не скачут */
+html { scrollbar-gutter: stable; }
