@@ -930,3 +930,22 @@ br.m { display: none; }
   .msvc__list a:hover, .msvc__list a:focus-visible { color: var(--green); }
 }
 @media (min-width: 1024px) { .msvc__all .abox { --bg: rgba(255, 255, 255, .2); --fg: var(--white); } }
+
+/* «В фокусе», вид в одну строку: строку можно таскать мышью, стрелки над строкой справа */
+.hero__arrows { display: none; }
+@media (min-width: 1024px) {
+  .hero__focus[data-fv="1"] .hero__arrows { position: absolute; top: -8px; right: var(--pad); display: flex; gap: 8px; pointer-events: auto; }
+  .hero__arrow {
+    width: 40px; height: 40px; border-radius: var(--r); display: grid; place-items: center; color: var(--white);
+    background: rgba(255, 255, 255, .2); backdrop-filter: blur(44px); -webkit-backdrop-filter: blur(44px);
+    transition: background-color .25s, color .25s, opacity .25s;
+  }
+  .hero__arrow svg { width: 32px; height: 32px; }
+  .hero__arrow--prev svg { transform: scaleX(-1); }
+  .hero__arrow:hover, .hero__arrow:focus-visible { background: var(--white); color: var(--dk); }
+  .hero__arrow:disabled { opacity: .4; pointer-events: none; }
+  .hero__focus[data-fv="1"] .hero__tags { cursor: grab; user-select: none; -webkit-user-select: none; }
+  .hero__focus[data-fv="1"] .hero__tags.is-drag { cursor: grabbing; }
+  .hero__focus[data-fv="1"] .hero__tags.is-drag a { pointer-events: none; }
+  .hero__focus[data-fv="1"] .hero__tags img, .hero__focus[data-fv="1"] .hero__tags a { -webkit-user-drag: none; }
+}
