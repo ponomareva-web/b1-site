@@ -1018,3 +1018,12 @@ html { scrollbar-gutter: stable; }
   .women[data-wv="2"] .women__in { height: clamp(640px, var(--screen, 800px), 800px); }
   .women[data-wv="2"] .women__video { top: 400px; height: auto; }
 }
+/* «Деловые женщины» — единственная композиция по макету «вариант 4» (282:30), в один экран */
+@media (min-width: 1024px) {
+  .women .women__in { --wh4: clamp(640px, var(--screen, 800px), 800px); height: var(--wh4); }
+  .women .women__title { top: 48px; font-size: 64px; line-height: .9; letter-spacing: -.03em; max-width: 880px; }
+  .women .women__logo { top: 54px; left: auto; right: var(--pad); width: 417px; }
+  .women .women__logo img { width: 100%; height: auto; }
+  .women .women__text { top: 340px; left: var(--pad); width: 520px; max-width: none; font-size: 15px; line-height: 1.4; }
+  .women .women__video { top: auto; height: min(360px, calc(var(--wh4) - 440px)); }
+}
