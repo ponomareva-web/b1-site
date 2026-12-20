@@ -1041,3 +1041,8 @@ html { scrollbar-gutter: stable; }
   .women__cards .card--low:hover, .women__cards .card--low:focus-visible,
   .career__cards .card:hover, .career__cards .card:focus-visible { min-height: 222px; }
 }
+
+/* проекты: по умолчанию без иконок; клик по заголовку — вариант с иконками */
+.projects__title { cursor: pointer; }
+.pcard__icon { opacity: 0; transition: opacity .3s; }
+.projects.is-icons .pcard__icon { opacity: 1; }
