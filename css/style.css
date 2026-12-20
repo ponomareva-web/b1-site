@@ -1029,3 +1029,11 @@ html { scrollbar-gutter: stable; }
 }
 /* «Услуги и отрасли»: снизу такой же отступ, как между карточками (8px) */
 @media (min-width: 1024px) { .so__bottom { bottom: 8px; } }
+/* проекты: по ховеру только зелёный заголовок */
+.pcard__title { transition: color .25s; }
+.pcard__link:hover, .pcard__link:focus-visible { background: var(--white); }
+.pcard__link:hover .tag, .pcard__link:focus-visible .tag { background: var(--lg); }
+.pcard__link:hover::after, .pcard__link:focus-visible::after { opacity: 0; }
+.pcard__link:hover .pcard__client, .pcard__link:focus-visible .pcard__client { opacity: 1; }
+.pcard__link:hover .pcard__desc, .pcard__link:focus-visible .pcard__desc { opacity: 0; transform: translateY(8px); }
+.pcard__link:hover .pcard__title, .pcard__link:focus-visible .pcard__title { color: var(--green); }
