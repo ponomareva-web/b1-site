@@ -1034,3 +1034,10 @@ html { scrollbar-gutter: stable; }
 .pcard__link:hover, .pcard__link:focus-visible { background: var(--white); }
 .pcard__link:hover .tag, .pcard__link:focus-visible .tag { background: var(--lg); }
 .pcard__link:hover .pcard__title, .pcard__link:focus-visible .pcard__title { color: var(--green); }
+/* вырастание карточек по ховеру — на 25% меньше: 140 → 222 вместо 140 → 250 */
+@media (min-width: 1024px) {
+  .tiles { height: 222px; }
+  .tile:hover, .tile:focus-visible, .tile.is-active { height: 222px; }
+  .women__cards .card--low:hover, .women__cards .card--low:focus-visible,
+  .career__cards .card:hover, .career__cards .card:focus-visible { min-height: 222px; }
+}
