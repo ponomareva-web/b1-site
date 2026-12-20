@@ -1027,3 +1027,5 @@ html { scrollbar-gutter: stable; }
   .women .women__text { top: 340px; left: var(--pad); width: 520px; max-width: none; font-size: 15px; line-height: 1.4; }
   .women .women__video { top: auto; height: min(360px, calc(var(--wh4) - 440px)); }
 }
+/* «Услуги и отрасли»: снизу такой же отступ, как между карточками (8px) */
+@media (min-width: 1024px) { .so__bottom { bottom: 8px; } }
