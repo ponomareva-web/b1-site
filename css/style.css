@@ -1046,3 +1046,34 @@ html { scrollbar-gutter: stable; }
 .projects__title { cursor: pointer; }
 .pcard__icon { opacity: 0; transition: opacity .3s; }
 .projects.is-icons .pcard__icon { opacity: 1; }
+/* меню по макету 292:1016: серая шапка, белые кнопки, направления без плашки, колонки от 374 с шагом 56 */
+@media (min-width: 1024px) {
+  body.menu-open .header { background: var(--lg); }
+  body.menu-open .header__by, body.menu-open .btn--menu, body.menu-open .btn--icon, body.menu-open .btn--lang { background: var(--white); color: var(--dk); }
+  .menu__in { padding-top: 136px; }
+  .msvc { grid-template-columns: 350px 1fr; }
+  .msvc__dir { padding: 16px 24px 16px 0; background: none !important; }
+  .msvc__dir::after { display: none; }
+  .msvc__lists { padding-left: 0; }
+  .msvc__list, .menu__panel:not([data-panel="services"]) .mgroup__list { column-gap: 56px; }
+  .menu__panel:not([data-panel="services"]) .menu__body { grid-template-columns: 350px 1fr; }
+  .menu__panel:not([data-panel="services"]) .mgroup__h { padding: 16px 24px 16px 0; }
+  .menu__panel:not([data-panel="services"]) .mgroup__list { padding-left: 0; }
+  .msvc__list li, .menu__panel:not([data-panel="services"]) .mgroup__list li, .menu__panel:not([data-panel="services"]) .mgroup__list li:nth-child(n) {
+    position: relative; align-items: flex-start; min-height: 0; padding: 18px 24px 18px 0; margin-bottom: 4px; border-bottom: 1px solid var(--lg);
+  }
+  .msvc__list a, .menu__panel:not([data-panel="services"]) .mgroup__list a { line-height: 1.2; }
+  .msvc__list li::after, .menu__panel:not([data-panel="services"]) .mgroup__list li::after {
+    content: ""; position: absolute; top: 19px; right: -37px; width: 12px; height: 12px; background: var(--green);
+    clip-path: polygon(0 0, 100% 0, 100% 100%); opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .msvc__list li:hover::after, .menu__panel:not([data-panel="services"]) .mgroup__list li:hover::after { opacity: 1; }
+  .menu__panel:not([data-panel="services"]) .mgroup__list a:hover { color: var(--green); }
+}
+@media (min-width: 1024px) { .menu { background: rgba(255, 255, 255, .2); backdrop-filter: blur(44px); -webkit-backdrop-filter: blur(44px); } }
+/* шапка: курсор в зоне интерфейса — проявляется полоса #EFEFEF 20% высотой 96 (макет 292:217) */
+@media (hover: hover) and (min-width: 1024px) {
+  .header::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 96px; background: rgba(239, 239, 239, .2); opacity: 0; transition: opacity .3s; pointer-events: none; z-index: -1; }
+  .header:hover::before { opacity: 1; }
+  .header.is-solid::before, body.menu-open .header::before { display: none; }
+}
