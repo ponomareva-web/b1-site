@@ -261,6 +261,8 @@
     dlists.forEach(l => { const on = l.dataset.dir === d.dataset.dir; l.hidden = !on; l.classList.toggle('is-active', on); });
   };
   dirs.forEach(d => { const go = () => { if (!d.classList.contains('is-active')) smooth(() => pickDir(d)); }; d.addEventListener('mouseenter', go); d.addEventListener('click', go); d.addEventListener('focus', go); });
+  // номера пунктов для появления «лесенкой»
+  $$('.msvc__list, .mgroup__list', menu).forEach(l => $$('li', l).forEach((li, i) => li.style.setProperty('--i', i)));
   // одна высота шторки — под самый большой раздел/направление, чтобы не скакала
   window.fixMenuH = () => {
     if (!mIn || mqMobile.matches) { if (mIn) mIn.style.minHeight = ''; return; }
