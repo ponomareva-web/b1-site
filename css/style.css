@@ -1132,3 +1132,5 @@ html { scrollbar-gutter: stable; }
   .women__cards .card--low:hover, .women__cards .card--low:focus-visible { min-height: calc(70px + min(360px, calc(clamp(640px, var(--screen, 800px), 800px) - 440px)) / 2); }
   .career__cards .card:hover, .career__cards .card:focus-visible { min-height: calc(70px + var(--vh4) / 2); }
 }
+/* «Перейти в раздел» — зелёным */
+@media (min-width: 1024px) { .msvc__go { color: var(--green); } .msvc__go:hover { color: #3f964a; } }
