@@ -1269,3 +1269,9 @@ body.menu-open .aiw { display: none; }
   .so.is-grid .tile:hover, .so.is-grid .tile:focus-visible { height: 140px; background: var(--white); color: var(--dk); }
   .so.is-grid .tile .abox, .so.is-grid .tile::after { display: none; }
 }
+
+/* Меню, вариант 2: «Контакты» шестым пунктом в строке разделов */
+.menu__tab--contacts { display: none; }
+.menu.is-v2 .menu__tab--contacts { display: flex; align-items: center; justify-content: center; }
+.menu.is-v2 .mgroup__contacts { display: none !important; }
+@media (min-width: 1024px) { .menu.is-v2 .menu__tabs { grid-template-columns: repeat(6, 1fr); } }
