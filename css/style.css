@@ -1255,3 +1255,17 @@ body.menu-open .aiw { display: none; }
 /* «Актуальное», вариант с фото: открываются лесенкой и остаются; по ховеру — зелёный заголовок и уголок */
 .acard.is-shown .acard__media { clip-path: inset(0); transition-duration: .5s; }
 .acard.is-shown .acard__media img { transform: none; transition-duration: .5s; }
+
+/* Услуги и отрасли, вариант «сетка»: все 12 отраслей в две строки, без кнопок и цифры; по ховеру просто белая плашка */
+.so__title { cursor: pointer; }
+@media (min-width: 1024px) {
+  .so.is-grid .so__counter, .so.is-grid .so__bar { visibility: hidden; }
+  .so.is-grid .so__bar { height: 0; overflow: hidden; margin: 0; }
+  .so.is-grid .tiles { height: auto; flex-wrap: wrap; overflow: visible; align-items: stretch; }
+  .so.is-grid .tiles > li { display: block; }
+  .so.is-grid .tiles > li.only-m { display: none; }
+  .so.is-grid .tile, .so.is-grid .tile.is-active,
+  .so.is-grid .tiles:has(.tile:hover) .tile.is-active:not(:hover) { height: 140px; background: rgba(255, 255, 255, .1); color: inherit; }
+  .so.is-grid .tile:hover, .so.is-grid .tile:focus-visible { height: 140px; background: var(--white); color: var(--dk); }
+  .so.is-grid .tile .abox, .so.is-grid .tile::after { display: none; }
+}
