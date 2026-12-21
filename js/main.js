@@ -78,12 +78,8 @@
   }
 
   /* ---------- Актуальное: второй вариант по клику на заголовок ---------- */
-  const aTitle = $('.actual__title');
-  if (aTitle) {
-    const t = () => $('#actual').classList.toggle('is-v2');
-    aTitle.addEventListener('click', t);
-    aTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
-  }
+  /* «Актуальное»: только вариант с серым фоном и белыми карточками */
+
 
   /* Проекты: иконки клиентов всегда видны (вариант без иконок убран) */
 
