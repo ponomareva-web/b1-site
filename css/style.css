@@ -1249,3 +1249,5 @@ body.menu-open .aiw { display: none; }
 @media (min-width: 1024px) { .acard { height: 410px; } .acard__media { height: 205px; } }
 /* новости: без уголка на фото */
 .ncard__img::after { display: none !important; }
+/* Актуальное: уголок на равных отступах сверху и справа */
+.acard__link::after { top: 24px; right: 24px; }
