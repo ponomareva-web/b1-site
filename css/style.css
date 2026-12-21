@@ -1245,3 +1245,5 @@ body.menu-open .aiw { display: none; }
 }
 /* вариант с плашкой: подменю отодвинуто от плашки на 40, как в исходном макете */
 @media (min-width: 1024px) { .msvc.is-plate .msvc__lists { padding-left: 24px; } }
+/* Актуальное: основной вариант той же высоты, что второй — 410, фото 205 */
+@media (min-width: 1024px) { .acard { height: 410px; } .acard__media { height: 205px; } }
