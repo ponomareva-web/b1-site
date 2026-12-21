@@ -1112,3 +1112,11 @@ html { scrollbar-gutter: stable; }
 @media (min-width: 1024px) {
   .msvc__list li::after, .menu__panel:not([data-panel="services"]) .mgroup__list li::after { right: 0; top: 50%; margin-top: -6px; }
 }
+/* «Деловые женщины»: карточка по ховеру вырастает ровно до верха видео */
+@media (min-width: 1024px) {
+  .women__cards .card--low:hover, .women__cards .card--low:focus-visible { min-height: min(360px, calc(clamp(640px, var(--screen, 800px), 800px) - 440px)); }
+}
+/* «Карьера»: карточка по ховеру вырастает до верха зелёной плашки */
+@media (min-width: 1024px) {
+  .career__cards .card:hover, .career__cards .card:focus-visible { min-height: 360px; }
+}
