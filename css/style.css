@@ -1120,3 +1120,10 @@ html { scrollbar-gutter: stable; }
 @media (min-width: 1024px) {
   .career__cards .card:hover, .career__cards .card:focus-visible { min-height: 360px; }
 }
+/* «Карьера»: зелёная плашка той же высоты, что видео в «Деловых женщинах»; карточки по ховеру — до её верха */
+@media (min-width: 1024px) {
+  .career { --vh4: min(360px, calc(clamp(640px, var(--screen, 800px), 800px) - 440px)); }
+  .career__bottom { height: var(--vh4); }
+  .career__box { height: var(--vh4); }
+  .career__cards .card:hover, .career__cards .card:focus-visible { min-height: var(--vh4); }
+}
