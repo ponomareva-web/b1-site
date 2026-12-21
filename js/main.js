@@ -66,6 +66,17 @@
     focusTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
   }
 
+  /* ---------- ИИ-помощник ---------- */
+  const aiw = $('#aiw');
+  if (aiw) {
+    const btn = $('.aiw__btn', aiw), inp = $('input', aiw);
+    const setAi = on => { aiw.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', String(on)); if (on) setTimeout(() => inp.focus(), 250); };
+    btn.addEventListener('click', () => setAi(true));
+    $('.aiw__close', aiw).addEventListener('click', () => setAi(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && aiw.classList.contains('is-open')) setAi(false); });
+    document.addEventListener('click', e => { if (aiw.classList.contains('is-open') && !aiw.contains(e.target)) setAi(false); });
+  }
+
   /* ---------- Актуальное: второй вариант по клику на заголовок ---------- */
   const aTitle = $('.actual__title');
   if (aTitle) {
