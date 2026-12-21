@@ -1108,3 +1108,7 @@ html { scrollbar-gutter: stable; }
   .msvc__go { margin-top: 12px; }
 }
 @media (min-width: 1024px) { .msvc__list { margin-bottom: 0; } .msvc__go { margin-top: 8px; } }
+/* уголок при наведении на пункт меню — внутри пункта, у правого края, по центру строки */
+@media (min-width: 1024px) {
+  .msvc__list li::after, .menu__panel:not([data-panel="services"]) .mgroup__list li::after { right: 0; top: 50%; margin-top: -6px; }
+}
