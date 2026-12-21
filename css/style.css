@@ -1184,7 +1184,7 @@ html { scrollbar-gutter: stable; }
   .acard__title { font-size: 22px; font-weight: 600; line-height: 1.1; }
   .acard__media { height: 192px; }
 }
-.actual__title { cursor: default; }
+.actual__title { cursor: pointer; }
 /* вариант 2 (391:11161): серый фон блока, белые карточки 410, фото 205; кнопки белые */
 .actual { transition: background-color .4s; }
 .actual.is-v2 { background: var(--lg); }
@@ -1251,3 +1251,7 @@ body.menu-open .aiw { display: none; }
 .ncard__img::after { display: none !important; }
 /* Актуальное: уголок на равных отступах сверху и справа */
 .acard__link::after { top: 24px; right: 24px; }
+
+/* «Актуальное», вариант с фото: открываются лесенкой и остаются; по ховеру — зелёный заголовок и уголок */
+.acard.is-shown .acard__media { clip-path: inset(0); transition-duration: .5s; }
+.acard.is-shown .acard__media img { transform: none; transition-duration: .5s; }
