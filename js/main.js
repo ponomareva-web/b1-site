@@ -292,7 +292,7 @@
   window.addEventListener('resize', () => { if (document.body.classList.contains('menu-open')) window.fixMenuH(); });
   // п.8: «Все услуги» переключает вид активного направления (без плашки / серая плашка с уголком)
   const svcAll = $('.msvc > .msvc__all', menu);
-  svcAll && svcAll.addEventListener('click', e => { e.preventDefault(); svcAll.parentElement.classList.toggle('is-plate'); });
+  /* вариант меню с серыми плашками убран */
   // клик по затемнению под панелью закрывает меню
   menu.addEventListener('click', e => { if (e.target === menu) setMenu(false); });
 
