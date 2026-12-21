@@ -244,7 +244,7 @@
     clearTimeout(mIn._t); mIn._t = setTimeout(() => { mIn.style.height = ''; mIn.style.overflow = ''; mIn.style.transition = ''; }, 470);
   };
   // вкладки меню
-  const tabs = $$('.menu__tab', menu);
+  const tabs = $$('.menu__tab[data-tab]', menu);
   const panels = $$('.menu__panel', menu);
   const selectTab = tab => {
     tabs.forEach(t => {
@@ -289,7 +289,7 @@
     if (!mIn || mqMobile.matches) { if (mIn) mIn.style.minHeight = ''; return; }
     const tab0 = $('.menu__tab[aria-selected="true"]', menu) || $('.menu__tab', menu), dir0 = $('.msvc__dir.is-active', menu);
     mIn.style.minHeight = ''; let max = 0;
-    $$('.menu__tab', menu).forEach(t => {
+    $$('.menu__tab[data-tab]', menu).forEach(t => {
       selectTab(t);
       if (t.dataset.tab === 'services') dirs.forEach(d => { pickDir(d); max = Math.max(max, mIn.offsetHeight); });
       else max = Math.max(max, mIn.offsetHeight);
@@ -301,6 +301,9 @@
   // п.8: «Все услуги» переключает вид активного направления (без плашки / серая плашка с уголком)
   const svcAll = $('.msvc > .msvc__all', menu);
   /* вариант меню с серыми плашками убран */
+  // второй вариант меню: «Контакты» шестым пунктом — переключается кликом по логотипу при открытом меню
+  const logo = $('.header__logo');
+  logo && logo.addEventListener('click', e => { if (!document.body.classList.contains('menu-open')) return; e.preventDefault(); menu.classList.toggle('is-v2'); });
   // клик по затемнению под панелью закрывает меню
   menu.addEventListener('click', e => { if (e.target === menu) setMenu(false); });
 
