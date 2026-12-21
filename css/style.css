@@ -1251,3 +1251,5 @@ body.menu-open .aiw { display: none; }
 .ncard__img::after { display: none !important; }
 /* Актуальное: уголок на равных отступах сверху и справа */
 .acard__link::after { top: 24px; right: 24px; }
+/* соцсети в подвале — квадраты со скруглением 8, как остальные кнопки */
+.footer__soc a { border-radius: var(--r); }
