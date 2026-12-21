@@ -1256,20 +1256,19 @@ body.menu-open .aiw { display: none; }
 .acard.is-shown .acard__media { clip-path: inset(0); transition-duration: .5s; }
 .acard.is-shown .acard__media img { transform: none; transition-duration: .5s; }
 
-/* Услуги и отрасли, вариант «сетка»: все 12 отраслей в две строки, без кнопок и цифры; по ховеру просто белая плашка */
+/* Услуги и отрасли, вариант «сетка»: все 12 отраслей в две строки; без цифры и стрелок; вкладки и «Все отрасли» остаются; по ховеру белая плашка с зелёным уголком */
 .so__title { cursor: pointer; }
 @media (min-width: 1024px) {
-  .so.is-grid .so__counter, .so.is-grid .so__bar { visibility: hidden; }
-  .so.is-grid .so__bar { height: 0; overflow: hidden; margin: 0; }
-  .so.is-grid .tiles { height: auto; flex-wrap: wrap; overflow: visible; align-items: stretch; }
-  .so.is-grid .tiles > li { display: block; }
-  .so.is-grid .tiles > li.only-m { display: none; }
-  .so.is-grid .tile, .so.is-grid .tile.is-active,
-  .so.is-grid .tiles:has(.tile:hover) .tile.is-active:not(:hover) { height: 140px; background: rgba(255, 255, 255, .1); color: inherit; }
-  .so.is-grid .tile:hover, .so.is-grid .tile:focus-visible { height: 140px; background: var(--white); color: var(--dk); }
-  .so.is-grid .tile .abox, .so.is-grid .tile::after { display: none; }
+  .so.is-grid .so__counter, .so.is-grid .so__arrows { visibility: hidden; }
+  .so.is-grid [data-so-panel="industries"] .tiles { height: auto; flex-wrap: wrap; overflow: visible; align-items: stretch; }
+  .so.is-grid [data-so-panel="industries"] .tiles > li.only-m { display: none; }
+  .so.is-grid [data-so-panel="industries"] .tile, .so.is-grid [data-so-panel="industries"] .tile.is-active,
+  .so.is-grid [data-so-panel="industries"] .tiles:has(.tile:hover) .tile.is-active:not(:hover) { height: 140px; background: rgba(255, 255, 255, .1); color: inherit; }
+  .so.is-grid [data-so-panel="industries"] .tile:hover, .so.is-grid [data-so-panel="industries"] .tile:focus-visible { height: 140px; background: var(--white); color: var(--dk); }
+  .so.is-grid [data-so-panel="industries"] .tile .abox { display: none; }
+  .so.is-grid [data-so-panel="industries"] .tile::after { opacity: 0; }
+  .so.is-grid [data-so-panel="industries"] .tile:hover::after, .so.is-grid [data-so-panel="industries"] .tile:focus-visible::after { opacity: 1; }
 }
-
 /* Меню, вариант 2: «Контакты» шестым пунктом в строке разделов */
 .menu__tab--contacts { display: none; }
 .menu.is-v2 .menu__tab--contacts { display: flex; align-items: center; justify-content: center; }
