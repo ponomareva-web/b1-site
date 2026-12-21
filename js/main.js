@@ -85,13 +85,7 @@
     aTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
   }
 
-  /* ---------- Проекты: иконки по клику на заголовок ---------- */
-  const pTitle = $('.projects__title');
-  if (pTitle) {
-    const t = () => $('#projects').classList.toggle('is-icons');
-    pTitle.addEventListener('click', t);
-    pTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
-  }
+  /* Проекты: иконки клиентов всегда видны (вариант без иконок убран) */
 
   /* ---------- «Деловые женщины»: живой фон из пятен (как на РЕД СОФТ) ----------
      Семь пятен из макета (204:12) медленно дрейфуют, растут и поворачиваются. Рисуются на маленьком canvas
