@@ -1238,3 +1238,8 @@ body.menu-open .aiw { display: none; }
   .msvc.is-plate .msvc__dir.is-active::after { opacity: 1; }
   .msvc.is-plate .msvc__dir:hover:not(.is-active) { transform: none; }
 }
+/* «Перейти в раздел» — 12px, как текст тегов «В фокусе» */
+@media (min-width: 1024px) {
+  .msvc__list a.msvc__go { font-size: 12px; font-weight: 500; line-height: normal; letter-spacing: 0; gap: 6px; }
+  .msvc__list a.msvc__go svg { width: 16px; height: 16px; }
+}
