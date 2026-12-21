@@ -1146,3 +1146,9 @@ html { scrollbar-gutter: stable; }
 .pcard__client-icon { position: absolute; left: 24px; top: 240px; width: 64px; height: 64px; transition: opacity .3s; pointer-events: none; }
 .projects.is-icons .pcard__client-icon { opacity: 0; }
 @media (max-width: 1023px) { .pcard__client-icon { position: static; width: 56px; height: 56px; margin-top: 16px; } }
+
+/* клиентская иконка: в 1,5 раза меньше (42), отступ до подписи клиента вдвое меньше (18), по ховеру исчезает */
+@media (min-width: 1024px) {
+  .pcard__client-icon { top: auto; bottom: 78px; width: 42px; height: 42px; }
+}
+.pcard__link:hover .pcard__client-icon, .pcard__link:focus-visible .pcard__client-icon { opacity: 0; }
