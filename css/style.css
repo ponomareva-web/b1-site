@@ -1127,3 +1127,8 @@ html { scrollbar-gutter: stable; }
   .career__box { height: var(--vh4); }
   .career__cards .card:hover, .career__cards .card:focus-visible { min-height: var(--vh4); }
 }
+/* карточки по ховеру вырастают до середины между свёрнутой карточкой и верхом видео / зелёной плашки */
+@media (min-width: 1024px) {
+  .women__cards .card--low:hover, .women__cards .card--low:focus-visible { min-height: calc(70px + min(360px, calc(clamp(640px, var(--screen, 800px), 800px) - 440px)) / 2); }
+  .career__cards .card:hover, .career__cards .card:focus-visible { min-height: calc(70px + var(--vh4) / 2); }
+}
