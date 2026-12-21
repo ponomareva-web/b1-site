@@ -1084,3 +1084,27 @@ html { scrollbar-gutter: stable; }
   .menu__panel:not([data-panel="services"]) .mgroup__h { display: none; }
   .mpanel__all { display: inline-flex; grid-column: 1; grid-row: 1; align-self: start; justify-self: start; margin-top: 8px; }
 }
+
+/* ссылка «Перейти в раздел» под услугами направления, справа */
+.msvc__go { display: none; }
+@media (min-width: 1024px) {
+  .msvc__go { display: inline-flex; align-items: center; gap: 8px; grid-column: 2; justify-self: end; margin-top: 20px; font-size: 15px; color: var(--dk); transition: color .2s; }
+  .msvc__go svg { width: 24px; height: 24px; transition: transform .25s var(--ease); }
+  .msvc__go:hover { color: var(--green); }
+  .msvc__go:hover svg { transform: translateX(4px); }
+}
+@media (min-width: 1024px) {
+  .msvc__list { position: relative; }
+  .msvc__go { position: absolute; top: 100%; right: 0; margin-top: 20px; }
+}
+@media (min-width: 1024px) { .msvc__list { width: max-content; margin-bottom: 56px; } }
+/* пункты меню: высота 55 как в макете и для двухстрочных — «Консалтинг» снова помещается */
+@media (min-width: 1024px) {
+  .msvc__list li, .menu__panel:not([data-panel="services"]) .mgroup__list li, .menu__panel:not([data-panel="services"]) .mgroup__list li:nth-child(n) {
+    align-items: center; min-height: 55px; padding: 8px 24px 8px 0;
+  }
+  .msvc__list li::after, .menu__panel:not([data-panel="services"]) .mgroup__list li::after { top: 50%; margin-top: -6px; }
+  .msvc__list { margin-bottom: 44px; }
+  .msvc__go { margin-top: 12px; }
+}
+@media (min-width: 1024px) { .msvc__list { margin-bottom: 0; } .msvc__go { margin-top: 8px; } }
