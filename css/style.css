@@ -1177,3 +1177,24 @@ html { scrollbar-gutter: stable; }
   .msvc__list a.msvc__go::after { display: none; }
   .msvc__list a.msvc__go:hover { transform: none; }
 }
+
+/* Актуальное — по макету 391:10230: карточки 385, заголовок 22/600, фото 192 снизу */
+@media (min-width: 1024px) {
+  .acard { height: 385px; }
+  .acard__title { font-size: 22px; font-weight: 600; line-height: 1.1; }
+  .acard__media { height: 192px; }
+}
+.actual__title { cursor: pointer; }
+/* вариант 2 (391:11161): серый фон блока, белые карточки 410, фото 205; кнопки белые */
+.actual { transition: background-color .4s; }
+.actual.is-v2 { background: var(--lg); }
+.actual.is-v2 .acard__link { background: var(--white); border-color: transparent; }
+.actual.is-v2 .btn--light, .actual.is-v2 .btn--tag { background: var(--white); }
+@media (min-width: 1024px) {
+  .actual.is-v2 .acard { height: 410px; }
+  .actual.is-v2 .acard__media { height: 205px; }
+}
+.actual.is-v2 .btn--light, .actual.is-v2 .btn--light:disabled { background: var(--white); }
+.actual.is-v2 .acard__link:hover .acard__title, .actual.is-v2 .acard__link:focus-visible .acard__title { color: var(--dk); }
+/* по наведению теги на фото встают в строку, как в макете */
+@media (min-width: 1024px) { .acard__link:hover .tags, .acard__link:focus-visible .tags { flex-direction: row; } }
