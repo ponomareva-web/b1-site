@@ -1134,3 +1134,10 @@ html { scrollbar-gutter: stable; }
 }
 /* «Перейти в раздел» — зелёным */
 @media (min-width: 1024px) { .msvc__go { color: var(--green); } .msvc__go:hover { color: #3f964a; } }
+
+/* пункты меню появляются «лесенкой» — при смене направления и при смене раздела */
+@keyframes mStair { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .msvc__list li, .menu__panel .mgroup__list li { animation: mStair .45s var(--ease) both; animation-delay: calc(var(--i, 0) * 28ms); }
+  .msvc__list { animation: none; }
+}
