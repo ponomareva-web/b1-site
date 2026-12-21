@@ -1152,3 +1152,16 @@ html { scrollbar-gutter: stable; }
   .pcard__client-icon { top: auto; bottom: 78px; width: 42px; height: 42px; }
 }
 .pcard__link:hover .pcard__client-icon, .pcard__link:focus-visible .pcard__client-icon { opacity: 0; }
+/* пункты меню: уголок — у правого края на уровне первой строки текста; по наведению пункт слегка сдвигается вправо */
+@media (min-width: 1024px) {
+  .msvc__list li::after, .menu__panel:not([data-panel="services"]) .mgroup__list li::after { display: none; }
+  .msvc__list a, .menu__panel:not([data-panel="services"]) .mgroup__list a { position: relative; display: block; flex: 1; transition: color .2s, transform .3s var(--ease); }
+  .msvc__list a::after, .menu__panel:not([data-panel="services"]) .mgroup__list a::after {
+    content: ""; position: absolute; top: 3px; right: -24px; width: 12px; height: 12px; background: var(--green);
+    clip-path: polygon(0 0, 100% 0, 100% 100%); opacity: 0; transition: opacity .2s, transform .3s var(--ease); pointer-events: none;
+  }
+  .msvc__list a:hover, .menu__panel:not([data-panel="services"]) .mgroup__list a:hover { transform: translateX(8px); }
+  .msvc__list a:hover::after, .menu__panel:not([data-panel="services"]) .mgroup__list a:hover::after { opacity: 1; transform: translateX(-8px); }
+  .msvc__dir { transition: color .2s, transform .3s var(--ease); }
+  .msvc__dir:hover:not(.is-active) { transform: translateX(8px); }
+}
