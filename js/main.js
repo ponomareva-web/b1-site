@@ -301,9 +301,6 @@
   // п.8: «Все услуги» переключает вид активного направления (без плашки / серая плашка с уголком)
   const svcAll = $('.msvc > .msvc__all', menu);
   /* вариант меню с серыми плашками убран */
-  // второй вариант меню: «Контакты» шестым пунктом — переключается кликом по логотипу при открытом меню
-  const logo = $('.header__logo');
-  logo && logo.addEventListener('click', e => { if (!document.body.classList.contains('menu-open')) return; e.preventDefault(); menu.classList.toggle('is-v2'); });
   // клик по затемнению под панелью закрывает меню
   menu.addEventListener('click', e => { if (e.target === menu) setMenu(false); });
 
