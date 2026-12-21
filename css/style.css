@@ -1043,7 +1043,7 @@ html { scrollbar-gutter: stable; }
 }
 
 /* проекты: по умолчанию без иконок; клик по заголовку — вариант с иконками */
-.projects__title { cursor: pointer; }
+.projects__title { cursor: default; }
 .pcard__icon { opacity: 0; transition: opacity .3s; }
 .projects.is-icons .pcard__icon { opacity: 1; }
 /* меню по макету 292:1016: серая шапка, белые кнопки, направления без плашки, колонки от 374 с шагом 56 */
