@@ -1197,7 +1197,7 @@ html { scrollbar-gutter: stable; }
 .actual.is-v2 .btn--light, .actual.is-v2 .btn--light:disabled { background: var(--white); }
 .actual.is-v2 .acard__link:hover .acard__title, .actual.is-v2 .acard__link:focus-visible .acard__title { color: var(--dk); }
 /* по наведению теги на фото встают в строку, как в макете */
-@media (min-width: 1024px) { .acard__link:hover .tags, .acard__link:focus-visible .tags { flex-direction: row; } }
+/* теги в карточке всегда в две строки, и по ховеру тоже */
 
 @media (min-width: 1024px) { .acard__title { max-width: 378px; padding-right: 0; } } /* ширина заголовка как в макете */
 
