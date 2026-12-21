@@ -1171,3 +1171,9 @@ html { scrollbar-gutter: stable; }
 .pcard__client-icon { opacity: 0; }
 .projects.is-icons .pcard__client-icon { opacity: 1; }
 .projects.is-icons .pcard__link:hover .pcard__client-icon, .projects.is-icons .pcard__link:focus-visible .pcard__client-icon { opacity: 0; }
+/* «Перейти в раздел» не должна попадать под правила пунктов списка */
+@media (min-width: 1024px) {
+  .msvc__list a.msvc__go { position: absolute; top: 100%; right: 0; display: inline-flex; flex: none; margin-top: 8px; }
+  .msvc__list a.msvc__go::after { display: none; }
+  .msvc__list a.msvc__go:hover { transform: none; }
+}
