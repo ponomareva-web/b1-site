@@ -185,6 +185,7 @@
   let lastFocus = null;
   const setMenu = open => {
     document.body.classList.toggle('menu-open', open);
+    if (open && window.fixMenuH) requestAnimationFrame(window.fixMenuH);
     document.body.classList.toggle('is-locked', open);
     toggles.forEach(b => {
       b.setAttribute('aria-expanded', String(open));
@@ -260,6 +261,20 @@
     dlists.forEach(l => { const on = l.dataset.dir === d.dataset.dir; l.hidden = !on; l.classList.toggle('is-active', on); });
   };
   dirs.forEach(d => { const go = () => { if (!d.classList.contains('is-active')) smooth(() => pickDir(d)); }; d.addEventListener('mouseenter', go); d.addEventListener('click', go); d.addEventListener('focus', go); });
+  // одна высота шторки — под самый большой раздел/направление, чтобы не скакала
+  window.fixMenuH = () => {
+    if (!mIn || mqMobile.matches) { if (mIn) mIn.style.minHeight = ''; return; }
+    const tab0 = $('.menu__tab[aria-selected="true"]', menu) || $('.menu__tab', menu), dir0 = $('.msvc__dir.is-active', menu);
+    mIn.style.minHeight = ''; let max = 0;
+    $$('.menu__tab', menu).forEach(t => {
+      selectTab(t);
+      if (t.dataset.tab === 'services') dirs.forEach(d => { pickDir(d); max = Math.max(max, mIn.offsetHeight); });
+      else max = Math.max(max, mIn.offsetHeight);
+    });
+    selectTab(tab0); if (dir0) pickDir(dir0);
+    mIn.style.minHeight = max + 'px';
+  };
+  window.addEventListener('resize', () => { if (document.body.classList.contains('menu-open')) window.fixMenuH(); });
   // клик по затемнению под панелью закрывает меню
   menu.addEventListener('click', e => { if (e.target === menu) setMenu(false); });
 
