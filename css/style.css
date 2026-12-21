@@ -1230,3 +1230,11 @@ html { scrollbar-gutter: stable; }
 .aiw__send:hover { background: var(--green); }
 .aiw__send svg { width: 22px; height: 22px; }
 body.menu-open .aiw { display: none; }
+/* п.8: второй вариант активного направления — серая плашка с уголком (по клику на «Все услуги») */
+@media (min-width: 1024px) {
+  .msvc.is-plate .msvc__dir { padding: 16px 24px; width: 334px; }
+  .msvc.is-plate .msvc__dir.is-active { background: var(--lg) !important; }
+  .msvc.is-plate .msvc__dir::after { display: block; top: 8px; right: 9px; }
+  .msvc.is-plate .msvc__dir.is-active::after { opacity: 1; }
+  .msvc.is-plate .msvc__dir:hover:not(.is-active) { transform: none; }
+}
