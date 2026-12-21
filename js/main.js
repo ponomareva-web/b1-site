@@ -66,6 +66,14 @@
     focusTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
   }
 
+  /* ---------- Актуальное: второй вариант по клику на заголовок ---------- */
+  const aTitle = $('.actual__title');
+  if (aTitle) {
+    const t = () => $('#actual').classList.toggle('is-v2');
+    aTitle.addEventListener('click', t);
+    aTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+  }
+
   /* ---------- Проекты: иконки по клику на заголовок ---------- */
   const pTitle = $('.projects__title');
   if (pTitle) {
