@@ -1141,3 +1141,8 @@ html { scrollbar-gutter: stable; }
   .msvc__list li, .menu__panel .mgroup__list li { animation: mStair .45s var(--ease) both; animation-delay: calc(var(--i, 0) * 28ms); }
   .msvc__list { animation: none; }
 }
+
+/* проекты: клиентские иконки из пака (по умолчанию); клик по заголовку — иконки услуг */
+.pcard__client-icon { position: absolute; left: 24px; top: 240px; width: 64px; height: 64px; transition: opacity .3s; pointer-events: none; }
+.projects.is-icons .pcard__client-icon { opacity: 0; }
+@media (max-width: 1023px) { .pcard__client-icon { position: static; width: 56px; height: 56px; margin-top: 16px; } }
