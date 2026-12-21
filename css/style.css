@@ -388,7 +388,7 @@ body.menu-open .btn--menu .i-close, body.menu-open .btn--burger .i-close { displ
 }
 .so__num { font-size: 240px; line-height: 1; letter-spacing: -.02em; }
 .so__sup { font-size: 40px; line-height: .9; margin: 33px 0 0 12px; }
-.so__cap { position: absolute; right: -73px; bottom: 30px; font-size: 15px; letter-spacing: -.01em; }
+.so__cap { position: absolute; right: -73px; bottom: 30px; font-size: 15px; letter-spacing: normal; line-height: 1.2; font-weight: 500; }
 .so__sup + .so__cap { right: auto; left: calc(100% - 24px); }
 .so__bottom { position: absolute; left: var(--pad); right: var(--pad); top: 426px; bottom: 24px; display: flex; flex-direction: column; }
 .so__bar { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 8px; align-items: center; }
