@@ -1165,3 +1165,4 @@ html { scrollbar-gutter: stable; }
   .msvc__dir { transition: color .2s, transform .3s var(--ease); }
   .msvc__dir:hover:not(.is-active) { transform: translateX(8px); }
 }
+@media (min-width: 1024px) { .pcard__client-icon { bottom: 72px; } } /* отступ до подписи клиента: 18 → 12 */
