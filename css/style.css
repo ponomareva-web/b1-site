@@ -1247,3 +1247,5 @@ body.menu-open .aiw { display: none; }
 @media (min-width: 1024px) { .msvc.is-plate .msvc__lists { padding-left: 24px; } }
 /* Актуальное: основной вариант той же высоты, что второй — 410, фото 205 */
 @media (min-width: 1024px) { .acard { height: 410px; } .acard__media { height: 205px; } }
+/* новости: без уголка на фото */
+.ncard__img::after { display: none !important; }
