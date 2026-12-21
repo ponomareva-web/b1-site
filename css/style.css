@@ -1184,7 +1184,7 @@ html { scrollbar-gutter: stable; }
   .acard__title { font-size: 22px; font-weight: 600; line-height: 1.1; }
   .acard__media { height: 192px; }
 }
-.actual__title { cursor: pointer; }
+.actual__title { cursor: default; }
 /* вариант 2 (391:11161): серый фон блока, белые карточки 410, фото 205; кнопки белые */
 .actual { transition: background-color .4s; }
 .actual.is-v2 { background: var(--lg); }
