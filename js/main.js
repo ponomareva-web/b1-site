@@ -78,7 +78,19 @@
   }
 
   /* ---------- Актуальное: второй вариант по клику на заголовок ---------- */
-  /* «Актуальное»: только вариант с серым фоном и белыми карточками */
+  /* «Актуальное»: по клику на заголовок — вариант, где фото открываются лесенкой и остаются */
+  const aTitle = $('.actual__title');
+  if (aTitle) {
+    const t = () => {
+      const sec = $('#actual'); const on = sec.classList.toggle('is-photos');
+      $$('.acard', sec).forEach((c, i) => {
+        if (on) setTimeout(() => sec.classList.contains('is-photos') && c.classList.add('is-shown'), Math.min(i, 6) * 150);
+        else c.classList.remove('is-shown');
+      });
+    };
+    aTitle.addEventListener('click', t);
+    aTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+  }
 
 
   /* Проекты: иконки клиентов всегда видны (вариант без иконок убран) */
@@ -305,6 +317,18 @@
       btn.setAttribute('aria-expanded', String(open));
     });
   });
+
+  /* ---------- Услуги и отрасли: по клику на заголовок — вариант «все 12 отраслей в две строки» ---------- */
+  const soTitle = $('.so__title');
+  if (soTitle) {
+    const t = () => {
+      const s = $('#so');
+      if (s.dataset.state !== 'industries') { const b = $('[data-so-tab="industries"]', s); b && b.click(); }
+      s.classList.toggle('is-grid');
+    };
+    soTitle.addEventListener('click', t);
+    soTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+  }
 
   /* ---------- Услуги и отрасли: вкладки ---------- */
   const so = $('#so');
