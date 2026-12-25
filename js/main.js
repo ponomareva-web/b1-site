@@ -521,43 +521,4 @@
   document.addEventListener('click', e => { if (!e.target.closest('.tip')) closeTips(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTips(); });
 
-  /* ---------- «В фокусе»: строка по кругу — таскать и листать стрелками без конца ---------- */
-  const row = $('.hero__tags');
-  if (row) {
-    const fbox = $('.hero__focus');
-    const orig = [...row.children];
-    // по копии тегов слева и справа; видны только в виде «в одну строку»
-    [0, 1].forEach(k => orig.forEach(li => {
-      const c = li.cloneNode(true); c.classList.add('is-clone'); c.setAttribute('aria-hidden', 'true');
-      $$('a', c).forEach(x => { x.tabIndex = -1; x.removeAttribute('data-anim'); x.classList.remove('is-in'); });
-      k ? row.appendChild(c) : row.insertBefore(c, row.children[orig.indexOf(li)]);
-    }));
-    const on = () => fbox && fbox.dataset.fv === '1';
-    const setW = () => orig[orig.length - 1].offsetLeft + orig[orig.length - 1].offsetWidth + 8 - orig[0].offsetLeft;
-    const center = () => { if (on()) row.scrollLeft = orig[0].offsetLeft - row.firstElementChild.offsetLeft; };
-    const wrap = () => {
-      if (!on()) return;
-      const w = setW(), base = orig[0].offsetLeft - row.firstElementChild.offsetLeft;
-      if (row.scrollLeft < base - w / 2) { row.scrollLeft += w; s0 += w; }
-      else if (row.scrollLeft > base + w / 2) { row.scrollLeft -= w; s0 -= w; }
-    };
-    const [prev, next] = $$('.hero__arrow');
-    const step = d => row.scrollBy({ left: d * row.clientWidth * .5, behavior: 'smooth' });
-    prev && prev.addEventListener('click', () => step(-1));
-    next && next.addEventListener('click', () => step(1));
-    row.addEventListener('scroll', wrap, { passive: true });
-    let x0 = 0, s0 = 0, down = false, moved = false;
-    row.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || !on()) return; down = true; moved = false; x0 = e.clientX; s0 = row.scrollLeft; });
-    window.addEventListener('pointermove', e => {
-      if (!down) return;
-      const dx = e.clientX - x0;
-      if (!moved && Math.abs(dx) > 4) { moved = true; row.classList.add('is-drag'); }
-      if (moved) row.scrollLeft = s0 - dx;
-    });
-    window.addEventListener('pointerup', () => { down = false; setTimeout(() => row.classList.remove('is-drag'), 0); });
-    row.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
-    row.addEventListener('dragstart', e => e.preventDefault());
-    fbox && new MutationObserver(() => requestAnimationFrame(center)).observe(fbox, { attributes: true, attributeFilter: ['data-fv'] });
-    window.addEventListener('resize', center);
-  }
 })();
