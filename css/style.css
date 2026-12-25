@@ -1490,3 +1490,5 @@ body:not(.fn-tri) .fn { background: rgba(255, 255, 255, .2); backdrop-filter: bl
 @keyframes arrowHintW { 0%, 100% { transform: none; background-color: var(--dk); color: var(--white); } 40% { transform: translateX(4px); background-color: var(--white); color: var(--dk); } }
 .so .so__arrow.is-hint, body.nav-contrast .so .so__arrow.is-hint { animation: arrowHintW 1.2s var(--ease) 3; box-shadow: none; }
 .so .so__arrow.is-hint svg { color: inherit; stroke: currentColor; }
+/* круг сноски — тон как у тегов «В фокусе» на фото (на светлом участке иначе получается белёсым) */
+body:not(.fn-tri) .fn { background: rgba(72, 76, 78, .82); }
