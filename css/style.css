@@ -1557,3 +1557,15 @@ body:not(.fn-tri) .hero__note-ast::before { content: "1"; display: inline-flex; 
 .hero { pointer-events: none; } .hero a, .hero button, .hero [role="button"], .hero .tag, .hero .hero__title, .hero .hero__sub, .hero .fn, .hero .hero__focus, .hero .hero__switch, .hero .hero__note, .hero .region { pointer-events: auto; }
 .hero__figures-title { display: none !important; }
 @media (min-width: 1024px) { .hero__focus:not([data-fv="s"]) .hero__tags { max-height: none; overflow: visible; } } /* 4-я строка тегов снова видна */
+/* «Актуальное»: теги без плашек, хэштегами, в белой части над фото */
+#actual .acard .tags { flex-direction: row; flex-wrap: wrap; gap: 4px 16px; }
+#actual .acard .tag { height: auto !important; padding: 0 !important; background: none !important; border-radius: 0; color: var(--gray, #7a7a7c); line-height: 1.3; backdrop-filter: none; }
+#actual .acard .tag::before { content: "#"; }
+#actual .acard .tag:hover { color: var(--green); }
+@media (min-width: 1024px) { .actual.is-v2 .acard__link { padding-bottom: calc(205px + 24px); } }
+@media (max-width: 1023px) { #actual .acard__link { padding-bottom: calc(50% + 24px); } }
+/* «Проекты» (оба варианта): теги без плашек, хэштегами */
+#projects .pcard .tags { flex-direction: row; flex-wrap: wrap; gap: 4px 16px; }
+#projects .pcard .tag { height: auto !important; padding: 0 !important; background: none !important; border-radius: 0; color: var(--gray); line-height: 1.3; }
+#projects .pcard .tag::before { content: "#"; }
+#projects .pcard .tag:hover { color: var(--green); }
