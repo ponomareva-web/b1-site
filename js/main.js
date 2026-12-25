@@ -64,17 +64,9 @@
   setTagSize(true);
 
   /* ---------- «В фокусе»: смена вида тегов по клику на заголовок ---------- */
-  const focusTitle = $('.hero__focus-title');
-  if (focusTitle) {
-    const box = focusTitle.closest('.hero__focus');
-    const order = ['0', 's']; // крупные теги по макету 24.12 ↔ прежние мелкие
-    const next = () => setTagSize(!document.body.classList.contains('tags-big'));
-    focusTitle.addEventListener('click', next);
-    focusTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
-  }
 
   /* ---------- п.7: вариант карточек с единой структурой — клик по заголовку «Актуального» / «Проектов» ---------- */
-  [['.actual__title', '#actual', 'is-row'], ['.projects__title', '#projects', 'is-u']].forEach(([t, sec, cls]) => {
+  [['.projects__title', '#projects', 'is-u']].forEach(([t, sec, cls]) => {
     const el = $(t); if (!el) return;
     const go = () => $(sec).classList.toggle(cls);
     el.addEventListener('click', go);
@@ -125,7 +117,7 @@
 
   /* ---------- Теги в «Актуальном» и «Проектах»: клик по любому тегу меняет размер (крупные, как в «В фокусе») ---------- */
   document.addEventListener('click', e => {
-    const t = e.target.closest('.acard .tag, .pcard .tag');
+    const t = e.target.closest('.acard .tag, .pcard .tag, .hero__tags .tag');
     if (!t) return;
     e.preventDefault(); e.stopPropagation();
     setTagSize(!document.body.classList.contains('tags-big'));
