@@ -1498,3 +1498,5 @@ body.fn-tri .figure .fn::before { top: -2px; }
 @keyframes arrowHint { 0%, 100% { transform: none; box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); background: var(--dk); color: var(--white); } 40% { transform: translateX(4px); box-shadow: 0 0 0 6px rgba(255, 255, 255, .45); background: var(--white); color: var(--dk); } }
 .so__arrow:active, .so__arrow:focus { background: var(--white); color: var(--dk); }
 .so__arrow:focus:not(:hover):not(:focus-visible) { background: var(--dk); color: var(--white); }
+/* п.3: межстрочный главного заголовка больше — запятая не упирается в «б» */
+.hero .h-hero { line-height: 1; }
