@@ -73,6 +73,7 @@
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
   /* ---------- п.5: контрастный вариант стрелок и «Смотреть все» — клик по «Смотреть все» / «Все …» ---------- */
+  document.body.classList.add('nav-contrast'); // по умолчанию чёрная плашка со стрелкой (контраст 18,7:1)
   $$('.section__nav .btn--tag, .section__more .btn--tag, .so__all').forEach(b => b.addEventListener('click', e => {
     e.preventDefault(); document.body.classList.toggle('nav-contrast');
   }));
