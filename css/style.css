@@ -1184,7 +1184,7 @@ html { scrollbar-gutter: stable; }
   .acard__title { font-size: 22px; font-weight: 600; line-height: 1.1; }
   .acard__media { height: 192px; }
 }
-.actual__title { cursor: pointer; }
+.actual__title { cursor: default; }
 /* вариант 2 (391:11161): серый фон блока, белые карточки 410, фото 205; кнопки белые */
 .actual { transition: background-color .4s; }
 .actual.is-v2 { background: var(--lg); }
@@ -1304,3 +1304,34 @@ body.tags-big .acard .tag--s, body.tags-big .pcard .tag--s { height: 40px; paddi
 .region.is-open .i { transform: rotate(180deg); }
 body.menu-open .region__btn { background: var(--white); color: var(--dk); }
 @media (max-width: 1023px) { .region { display: none; } }
+
+/* п.11: сноска — цифра 1 вместо звёздочки, как в макете 24.12 */
+.fn { position: relative; top: -.55em; margin-left: 1px; font-size: .645em; line-height: 0; vertical-align: baseline; letter-spacing: 0; }
+.hero__note-ast { left: -17px; top: 0; opacity: 1; }
+/* п.12: «35 + лет» на первом экране — как в макете: 35 — 56px, плюс крупнее (32px), «лет» 18px */
+@media (min-width: 1024px) {
+  .stat-inline { position: relative; gap: 0; }
+  .stat-inline__num { font-size: 56px; line-height: .9; letter-spacing: -.04em; }
+  .stat-inline__side { position: relative; width: 40px; margin-left: 15px; padding: 0; }
+  .stat-inline__side > span:first-child { position: absolute; left: 0; top: -5px; font-size: 32px; font-weight: 500; line-height: 1; letter-spacing: 0; }
+  .stat-inline__side > span:last-child { position: absolute; left: 2px; top: 26px; font-size: 18px; font-weight: 500; line-height: 1.2; letter-spacing: 0; }
+}
+@media (max-width: 1023px) { .hero__note { padding-left: 16px; } .hero__note-ast { left: 0; } }
+
+/* п.15: Услуги — 5 направлений (+ «Специальные направления»), выбранное раскрыто; подуслуги (до 6) справа сверху и «Перейти в раздел» */
+.so__go { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 15px; color: var(--white); transition: opacity .2s; }
+.so__go .i { width: 24px; height: 24px; }
+.so__go:hover { opacity: .7; }
+.so__subs.is-in .tags > li { animation: panelIn .45s var(--ease) both; }
+.so__subs.is-in .tags > li:nth-child(2) { animation-delay: .04s; } .so__subs.is-in .tags > li:nth-child(3) { animation-delay: .08s; }
+.so__subs.is-in .tags > li:nth-child(4) { animation-delay: .12s; } .so__subs.is-in .tags > li:nth-child(5) { animation-delay: .16s; }
+.so__subs.is-in .tags > li:nth-child(6) { animation-delay: .2s; }
+@media (min-width: 1024px) {
+  .tiles--svc > li { flex-basis: calc((100% - 32px) / 5); }
+  .so__panel[data-so-panel="services"] .tile:not(:hover):not(:focus-visible):not(.is-active),
+  .so__panel[data-so-panel="services"] .tiles:has(.tile:hover) .tile.is-active:not(:hover) { height: 140px; }
+  .so__panel[data-so-panel="services"] .so__subs { position: absolute; top: calc(384px - var(--sec-h, 800px)); left: calc(50% + 4px); width: 692px; }
+  .so__panel[data-so-panel="services"] .so__subs .tags--wrap { position: static; width: auto; }
+  .so__subs .tag--glass { height: 40px; padding: 0 24px; font-size: 15px; letter-spacing: -.01em; }
+}
+@media (max-width: 1023px) { .so__subs { margin-top: 8px; } }
