@@ -972,7 +972,6 @@ br.m { display: none; }
   .menu__panel:not([data-panel="services"]) .mgroup__list a { font-size: 15px; line-height: 18px; }
 }
 /* при открытии меню полоса прокрутки не пропадает — ширина страницы и масштаб не меняются, кнопки не скачут */
-html { scrollbar-gutter: stable; }
 @media (min-width: 1024px) { .menu__panel:not([data-panel="services"]) .mgroup__h { background: none; } }
 /* кнопка в разделах меню — по ширине содержимого, размеры как у «Все услуги» */
 @media (min-width: 1024px) {
@@ -1418,7 +1417,6 @@ body.fn-tri .hero__note-ast::before { width: 8px; height: 8px; }
 body:not(.nav-contrast) .btn--tag:not(:hover) .abox--gray, body:not(.nav-contrast) .so__all:not(:hover) .abox { --bg: #dcdcdc; }
 body:not(.nav-contrast) .actual .btn--tag:not(:hover):not(:focus-visible) .abox, body:not(.nav-contrast) .actual > .container .btn--tag:not(:hover) .abox { --bg: #dcdcdc; --fg: var(--dk); }
 /* меню: место под полосу прокрутки зарезервировано — при открытии меню страница не сдвигается */
-html { scrollbar-gutter: stable; }
 
 /* фото мужчины — второе, чуть выше */
 @media (min-width: 1024px) {
@@ -1426,4 +1424,5 @@ html { scrollbar-gutter: stable; }
 }
 /* меню: блокируем прокрутку на html, полоса прокрутки остаётся местом — без скачка */
 body.is-locked { overflow: visible; }
-html:has(body.is-locked) { overflow: hidden; }
+html:has(body.is-locked) { overflow: hidden; padding-right: var(--sbw, 0px); }
+body.menu-open .header, body.menu-open #menu { right: var(--sbw, 0px); }
