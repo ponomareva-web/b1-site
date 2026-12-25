@@ -1555,3 +1555,5 @@ body:not(.fn-tri) .hero__note-ast::before { content: "1"; display: inline-flex; 
 .hero__about { position: relative; z-index: 3; }
 .hero__bg, .hero__bg * { pointer-events: none; }
 .hero { pointer-events: none; } .hero a, .hero button, .hero [role="button"], .hero .tag, .hero .hero__title, .hero .hero__sub, .hero .fn, .hero .hero__focus, .hero .hero__switch, .hero .hero__note, .hero .region { pointer-events: auto; }
+.hero__figures-title { display: none !important; }
+@media (min-width: 1024px) { .hero__focus:not([data-fv="s"]) .hero__tags { max-height: none; overflow: visible; } } /* 4-я строка тегов снова видна */
