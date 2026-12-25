@@ -1397,3 +1397,14 @@ body.fn-tri .hero__note-ast::before { width: 8px; height: 8px; }
   .so__arrow:not(:disabled):hover, .so__arrow:focus-visible { background: var(--white); color: var(--dk); }
   .so__arrow:disabled { opacity: .35; }
 }
+/* п.7, проекты (единая структура): отступ до описания вдвое меньше; по ховеру контент чуть поднимается, чтобы описание не наезжало на теги */
+@media (min-width: 1024px) {
+  .projects.is-u .pcard__desc { margin-top: 12px; }
+  .projects.is-u .pcard__title { transition: color .25s, margin-top .35s var(--ease); }
+  .projects.is-u .pcard__link:hover .pcard__title, .projects.is-u .pcard__link:focus-visible .pcard__title { margin-top: 12px; }
+  .projects.is-u .pcard__link:hover .pcard__tags, .projects.is-u .pcard__link:focus-visible .pcard__tags { padding-top: 16px; }
+}
+/* «Деловые женщины»: видео строго 16:9, прижато к низу; при нехватке высоты растёт вверх */
+@media (min-width: 1024px) {
+  .women .women__video, .women[data-wv] .women__video { top: auto; bottom: 8px; height: auto; aspect-ratio: 16 / 9; }
+}
