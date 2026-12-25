@@ -1481,3 +1481,6 @@ body.fn-tri .figure .fn::before { top: -2px; }
   body.tags-big .acard .tag--s, body.tags-big .pcard .tag--s,
   .so__subs .tag--glass { height: 36px; padding: 0 20px; font-size: 14px; letter-spacing: -.01em; }
 }
+/* сноска «1» — маленькая цифра в зелёном круге */
+body:not(.fn-tri) .fn { display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; margin-left: 3px; border-radius: 50%; background: var(--green); color: var(--white); font-size: 8px; font-weight: 600; line-height: 1; top: -7px; vertical-align: baseline; }
+body:not(.fn-tri) .figure .fn { width: 11px; height: 11px; font-size: 7px; }
