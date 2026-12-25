@@ -1362,3 +1362,11 @@ body.nav-contrast .btn--sq.btn--light { color: var(--dk); }
 .actual.is-v2 .btn--tag:hover, .actual.is-v2 .btn--tag:focus-visible { background: var(--green); color: var(--white); }
 .actual.is-v2 .btn--tag:hover .abox, .actual.is-v2 .btn--tag:focus-visible .abox,
 body.nav-contrast .actual .btn--tag:hover .abox, body.nav-contrast .projects .btn--tag:hover .abox, body.nav-contrast .news .btn--tag:hover .abox { --bg: rgba(255, 255, 255, .2); --fg: var(--white); }
+
+/* теги: −15% от крупного варианта (40/15/24 → 34/13/20) — «В фокусе», крупные теги карточек, подуслуги */
+@media (min-width: 1024px) {
+  .hero__focus:not([data-fv="s"]) .hero__tags .tag--glass { height: 34px; padding: 0 20px; font-size: 13px; }
+  .hero__focus:not([data-fv="s"]) .hero__tags { max-width: 600px; }
+  .so__subs .tag--glass { height: 34px; padding: 0 20px; font-size: 13px; }
+}
+body.tags-big .acard .tag--s, body.tags-big .pcard .tag--s { height: 34px; padding: 0 20px; font-size: 13px; }
