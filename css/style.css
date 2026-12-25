@@ -1550,3 +1550,8 @@ body:not(.fn-tri) .hero__note-ast { font-size: 0; top: 3px; left: -18px; }
 body:not(.fn-tri) .hero__note-ast::before { content: "1"; display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; border-radius: 50%; background: rgba(72, 76, 78, .82); backdrop-filter: blur(44px); -webkit-backdrop-filter: blur(44px); color: var(--white); font-size: 8px; font-weight: 700; line-height: 1; }
 @media (max-width: 1023px) { body:not(.fn-tri) .hero__note-ast { left: 0; top: 2px; } }
 @media (min-width: 1024px) { #projects .section__head { align-items: flex-end; } }
+
+.stat-txt[data-alt] { cursor: pointer; }
+.hero__about { position: relative; z-index: 3; }
+.hero__bg, .hero__bg * { pointer-events: none; }
+.hero { pointer-events: none; } .hero a, .hero button, .hero [role="button"], .hero .tag, .hero .hero__title, .hero .hero__sub, .hero .fn, .hero .hero__focus, .hero .hero__switch, .hero .hero__note, .hero .region { pointer-events: auto; }
