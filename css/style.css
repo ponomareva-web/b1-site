@@ -1484,3 +1484,5 @@ body.fn-tri .figure .fn::before { top: -2px; }
 /* сноска «1» — маленькая цифра в зелёном круге */
 body:not(.fn-tri) .fn { display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; margin-left: 3px; border-radius: 50%; background: var(--green); color: var(--white); font-size: 8px; font-weight: 600; line-height: 1; top: -7px; vertical-align: baseline; }
 body:not(.fn-tri) .figure .fn { width: 11px; height: 11px; font-size: 7px; }
+/* круг сноски — матовое стекло, как теги «В фокусе» */
+body:not(.fn-tri) .fn { background: rgba(255, 255, 255, .2); backdrop-filter: blur(44px); -webkit-backdrop-filter: blur(44px); }
