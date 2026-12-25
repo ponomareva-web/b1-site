@@ -259,7 +259,10 @@
   const setMenu = open => {
     document.body.classList.toggle('menu-open', open);
     if (open && window.fixMenuH) requestAnimationFrame(window.fixMenuH);
+    const de = document.documentElement;
+    if (open) { const z = parseFloat(getComputedStyle(de).zoom) || 1; de.style.setProperty('--sbw', Math.max(0, innerWidth - de.clientWidth) / z + 'px'); }
     document.body.classList.toggle('is-locked', open);
+    if (!open) de.style.setProperty('--sbw', '0px');
     toggles.forEach(b => {
       b.setAttribute('aria-expanded', String(open));
       if (b.classList.contains('btn--burger')) b.setAttribute('aria-label', open ? 'Закрыть меню' : 'Меню');
