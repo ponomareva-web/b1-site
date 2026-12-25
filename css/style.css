@@ -1503,3 +1503,9 @@ body:not(.fn-tri) .fn { font-weight: 700; }
   .hero__figures .figure p { font-size: 13px; }
   .hero__figures .figure p br { display: none; }
 }
+/* мобильная: в «Актуальном» видна часть следующей карточки */
+@media (max-width: 1023px) {
+  #actual-track { scroll-padding-left: 16px; gap: 8px; }
+  #actual-track > * { flex: 0 0 calc(100% - 56px) !important; width: calc(100% - 56px) !important; }
+}
+@media (max-width: 1023px) { #actual-track .acard__title { font-size: 18px; } }
