@@ -1488,3 +1488,13 @@ body.menu-open .header, body.menu-open #menu { right: var(--sbw, 0px); }
 body.fn-tri .fn::before, body.fn-tri .hero__note-ast::before { background: var(--white); }
 body.fn-tri .hero__sub .fn::before { top: -3px; }
 body.fn-tri .figure .fn::before { top: -2px; }
+/* отрасли: плитка по ховеру растёт вдвое меньше */
+@media (min-width: 1024px) {
+  #so-track { height: 181px; }
+  #so-track .tile:hover, #so-track .tile:focus-visible, #so-track .tile.is-active { height: 181px; }
+  #so-track:has(.tile:hover) .tile.is-active:not(:hover) { height: 140px; }
+}
+/* подсказка стрелки — белым, не зелёным */
+@keyframes arrowHint { 0%, 100% { transform: none; box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); background: var(--dk); color: var(--white); } 40% { transform: translateX(4px); box-shadow: 0 0 0 6px rgba(255, 255, 255, .45); background: var(--white); color: var(--dk); } }
+.so__arrow:active, .so__arrow:focus { background: var(--white); color: var(--dk); }
+.so__arrow:focus:not(:hover):not(:focus-visible) { background: var(--dk); color: var(--white); }
