@@ -251,14 +251,17 @@
 
   /* ---------- Шапка: на месте вверху страницы, при прокрутке уезжает вместе с контентом (без закреплённой плашки) ---------- */
   const header = $('#header');
-  let lastY = window.scrollY;
+  let lastY = window.scrollY, upFrom = null;
   const onScroll = () => {
     if (!reduce && !ticking) { ticking = true; requestAnimationFrame(parallax); }
     // при обратной прокрутке, если ушли дальше ~1,5 экрана, шапка выезжает сверху
     const y = window.scrollY, up = y < lastY - 2, down = y > lastY + 2;
+    if (down) upFrom = null; else if (up && upFrom === null) upFrom = lastY;
     if (y > innerHeight * 1.5) {
       header.classList.add('is-sticky');
-      if (up) header.classList.add('is-shown'); else if (down) header.classList.remove('is-shown');
+      // выезжает только после прокрутки назад примерно на один экран
+      if (up && upFrom !== null && upFrom - y >= innerHeight) header.classList.add('is-shown');
+      else if (down) header.classList.remove('is-shown');
     } else if (y < innerHeight * 0.5) {
       header.classList.remove('is-sticky', 'is-shown');
     } else if (down) header.classList.remove('is-shown');
