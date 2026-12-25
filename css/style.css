@@ -1495,3 +1495,4 @@ body:not(.fn-tri) .fn { background: rgba(72, 76, 78, .82); }
 body:not(.fn-tri) .fn { font-weight: 700; }
 .scroll-progress { height: 3px; }
 @media (min-width: 1024px) { .hero__focus-title { font-size: 14px; letter-spacing: -.01em; } }
+@media (min-width: 1024px) { .hero__focus:not([data-fv="s"]) .hero__tags { max-height: 124px; overflow: hidden; } } /* крупные теги: не больше 3 строк, четвёртая скрыта */
