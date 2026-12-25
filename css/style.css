@@ -1277,3 +1277,30 @@ body.menu-open .aiw { display: none; }
 .menu.is-v2 .menu__tab--contacts { display: flex; align-items: center; justify-content: center; }
 .menu.is-v2 .mgroup__contacts { display: none !important; }
 @media (min-width: 1024px) { .menu.is-v2 .menu__tabs { grid-template-columns: repeat(6, 1fr); } }
+
+/* B1REDESIGN-89 п.2+9: «В фокусе» — плашки по макету 24.12: 40px, 15px, поля 24, отступ 8; клик по заголовку — прежний мелкий размер */
+@media (min-width: 1024px) {
+  .hero__focus:not([data-fv="s"]) { top: calc(606px * var(--hs, 1)); }
+  .hero__focus:not([data-fv="s"]) .hero__tags { max-width: 674px; }
+  .hero__focus:not([data-fv="s"]) .hero__tags .tag--glass { height: 40px; padding: 0 24px; font-size: 15px; letter-spacing: -.01em; }
+}
+/* п.1: теги в «Актуальном» и «Проектах» — крупный вариант (размер как в «В фокусе»), фон серый; смена по клику на любой тег */
+.acard .tag, .pcard .tag { cursor: pointer; }
+body.tags-big .acard .tag--s, body.tags-big .pcard .tag--s { height: 40px; padding: 0 24px; font-size: 15px; letter-spacing: -.01em; }
+
+/* п.4: переключатель страны — как в макете 24.12: «Россия ▾» слева в зоне инструментов шапки, список вниз */
+.region { position: relative; margin-right: auto; }
+.region__list {
+  position: absolute; top: calc(100% + 8px); left: 0; min-width: 100%; z-index: 30;
+  margin: 0; padding: 8px; list-style: none; background: var(--white); border-radius: var(--r);
+  box-shadow: 0 8px 24px rgba(18, 18, 20, .12);
+  opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .2s, transform .2s, visibility .2s;
+}
+.region.is-open .region__list { opacity: 1; visibility: visible; transform: none; }
+.region__list a { display: block; padding: 10px 16px; border-radius: 6px; font-size: 15px; color: var(--dk); white-space: nowrap; transition: background-color .2s, color .2s; }
+.region__list a:hover, .region__list a:focus-visible { background: var(--lg); }
+.region__list a.is-cur { color: var(--green); }
+.region .i { transition: transform .2s; }
+.region.is-open .i { transform: rotate(180deg); }
+body.menu-open .region__btn { background: var(--white); color: var(--dk); }
+@media (max-width: 1023px) { .region { display: none; } }
