@@ -1538,3 +1538,14 @@ body:not(.fn-tri) .fn { font-weight: 700; }
   .btn--burger { position: fixed; top: 16px; right: 16px; z-index: 60; }
   body:not(.menu-open) .btn--burger { background: rgba(18, 18, 20, .55); color: var(--white); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
 }
+/* ховер кнопок «Смотреть все» / «Все услуги» / «Все отрасли» — везде зелёный */
+@media (hover: hover) {
+  .btn--tag:not(.menu__subscribe):hover, .btn--tag:not(.menu__subscribe):focus-visible,
+  body.nav-contrast .btn--tag:not(.menu__subscribe):hover, body.nav-contrast .btn--tag:not(.menu__subscribe):focus-visible { background: var(--green) !important; color: var(--white) !important; }
+  .btn--tag:not(.menu__subscribe):hover .abox, .btn--tag:not(.menu__subscribe):focus-visible .abox,
+  body.nav-contrast .btn--tag:not(.menu__subscribe):hover .abox, body.nav-contrast .btn--tag:not(.menu__subscribe):focus-visible .abox { --bg: rgba(255, 255, 255, .2) !important; --fg: var(--white) !important; background: rgba(255, 255, 255, .2) !important; color: var(--white) !important; }
+}
+/* маркер сноски внизу — такой же кружок с «1» */
+body:not(.fn-tri) .hero__note-ast { font-size: 0; top: 3px; left: -18px; }
+body:not(.fn-tri) .hero__note-ast::before { content: "1"; display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; border-radius: 50%; background: rgba(72, 76, 78, .82); backdrop-filter: blur(44px); -webkit-backdrop-filter: blur(44px); color: var(--white); font-size: 8px; font-weight: 700; line-height: 1; }
+@media (max-width: 1023px) { body:not(.fn-tri) .hero__note-ast { left: 0; top: 2px; } }
