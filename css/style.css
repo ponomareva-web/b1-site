@@ -1522,3 +1522,4 @@ body:not(.fn-tri) .fn { font-weight: 700; }
 }
 @media (max-width: 1023px) { .so:not(.is-grid) #so-track .tile { font-size: 13px; hyphens: auto; overflow-wrap: anywhere; } }
 @media (max-width: 1023px) { #actual { padding-top: 24px; } }
+@media (max-width: 1023px) { .so .so__in { padding-top: 48px; } }
