@@ -73,6 +73,12 @@
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
   /* ---------- п.5: контрастный вариант стрелок и «Смотреть все» — клик по «Смотреть все» / «Все …» ---------- */
+  /* текст под «35+»: второй вариант по клику */
+  $$('.stat-txt[data-alt]').forEach(p => {
+    const swap = () => { const t = p.textContent; p.textContent = p.dataset.alt; p.dataset.alt = t; };
+    p.addEventListener('click', swap);
+    p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); swap(); } });
+  });
   document.body.classList.add('nav-contrast'); // по умолчанию чёрная плашка со стрелкой (контраст 18,7:1)
 
   /* ---------- п.6: подсказка, что отрасли листаются — стрелка «вперёд» мигает при первом показе блока ---------- */
