@@ -380,57 +380,16 @@
     });
   });
 
-  /* ---------- Услуги и отрасли: по клику на заголовок — варианты: обычный → 12 отраслей сеткой → «2 вариант» (список справа) ---------- */
+  /* ---------- Услуги и отрасли: по клику на заголовок — вариант «все 12 отраслей в две строки» ---------- */
   const soTitle = $('.so__title');
-  const soEl = $('#so');
-  if (soEl) {
-    // «2 вариант» (макет 692:1794): справа матовая панель со списком направлений и подуслугами тегами
-    const dirs = $$('.msvc__dir').map(b => ({ d: b.dataset.dir, t: b.textContent.replace(/\s+/g, ' ').trim() }));
-    const inds = $$('[data-so-panel="industries"] .tile > span:first-child', soEl).map(s => s.textContent.replace(/\s+/g, ' ').trim());
-    const v2 = document.createElement('div');
-    v2.className = 'so2';
-    v2.innerHTML = `<h2 class="so2__title" role="button" tabindex="0" title="Сменить вид">Услуги<br> и отрасли</h2>
-      <div class="so2__panel">
-        <div class="so2__tabs"><button class="so2__tab is-active" type="button" data-k="s">Услуги</button><button class="so2__tab" type="button" data-k="i">Отрасли</button></div>
-        <a class="btn btn--tag so2__all" href="#"><span data-so2="all">Все услуги</span><span class="abox abox--dark"><svg><use href="#i-arrow"/></svg></span></a>
-        <ul class="so2__list" data-k="s">${dirs.map((x, i) => `<li><a href="#" data-dir="${x.d}"${i === 1 ? ' class="is-active"' : ''}>${x.t}</a></li>`).join('')}</ul>
-        <ul class="so2__list so2__list--ind" data-k="i" hidden>${inds.map((t, i) => `<li><a href="#"${i === 1 ? ' class="is-active"' : ''}>${t}</a></li>`).join('')}</ul>
-        <ul class="so2__tags"></ul>
-      </div>`;
-    soEl.appendChild(v2);
-    const tags = $('.so2__tags', v2);
-    const subs = d => $$(`.msvc__list[data-dir="${d}"] ul a`).slice(0, 5).map(a => a.textContent);
-    let shownD = null;
-    const showSubs = d => {
-      if (d === shownD) return; shownD = d;
-      tags.innerHTML = d == null ? '' : subs(d).map(t => `<li><a class="tag tag--glass" href="#">${t}</a></li>`).join('');
-      if (!reduce) { tags.classList.remove('is-in'); void tags.offsetWidth; tags.classList.add('is-in'); }
+  if (soTitle) {
+    const t = () => {
+      const s = $('#so');
+      if (s.dataset.state !== 'industries') { const b = $('[data-so-tab="industries"]', s); b && b.click(); }
+      s.classList.toggle('is-grid');
     };
-    const curD = () => { const l = $('.so2__list[data-k="s"]', v2); const a = $('a:hover', l) || $('a.is-active', l); return a ? a.dataset.dir : '1'; };
-    $$('.so2__list', v2).forEach(l => {
-      l.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); $$('a', l).forEach(x => x.classList.toggle('is-active', x === a)); if (l.dataset.k === 's') showSubs(curD()); });
-      if (l.dataset.k === 's') ['mouseover', 'mouseleave'].forEach(ev => l.addEventListener(ev, () => requestAnimationFrame(() => showSubs(curD()))));
-    });
-    $$('.so2__tab', v2).forEach(b => b.addEventListener('click', () => {
-      const k = b.dataset.k;
-      $$('.so2__tab', v2).forEach(x => x.classList.toggle('is-active', x === b));
-      $$('.so2__list', v2).forEach(l => { l.hidden = l.dataset.k !== k; });
-      $('[data-so2="all"]', v2).textContent = k === 's' ? 'Все услуги' : 'Все отрасли';
-      v2.dataset.k = k;
-      showSubs(k === 's' ? curD() : null);
-    }));
-    showSubs('1');
-    const cycle = () => {
-      if (soEl.classList.contains('is-v2')) { soEl.classList.remove('is-v2'); return; }
-      if (soEl.classList.contains('is-grid')) { soEl.classList.remove('is-grid'); soEl.classList.add('is-v2'); return; }
-      if (soEl.dataset.state !== 'industries') { const b = $('[data-so-tab="industries"]', soEl); b && b.click(); }
-      soEl.classList.add('is-grid');
-    };
-    [soTitle, $('.so2__title', v2)].forEach(t => {
-      if (!t) return;
-      t.addEventListener('click', cycle);
-      t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycle(); } });
-    });
+    soTitle.addEventListener('click', t);
+    soTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
   }
 
   /* ---------- Услуги и отрасли: вкладки ---------- */
