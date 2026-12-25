@@ -1472,3 +1472,5 @@ body.menu-open .header, body.menu-open #menu { right: var(--sbw, 0px); }
   .hero__figures .figure__num { font-size: 48px; }
   .hero__figures .hero__note { max-width: 260px; }
 }
+/* мобильная: ровные отступы между героем и «Актуальным» */
+@media (max-width: 1023px) { #actual { padding-top: 0; } #actual .section__head, #actual .actual__title { margin-top: 0; } }
