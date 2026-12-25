@@ -66,6 +66,29 @@
     focusTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
   }
 
+  /* ---------- п.7: вариант карточек с единой структурой — клик по заголовку «Актуального» / «Проектов» ---------- */
+  [['.actual__title', '#actual', 'is-row'], ['.projects__title', '#projects', 'is-u']].forEach(([t, sec, cls]) => {
+    const el = $(t); if (!el) return;
+    const go = () => $(sec).classList.toggle(cls);
+    el.addEventListener('click', go);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  /* ---------- п.5: контрастный вариант стрелок и «Смотреть все» — клик по «Смотреть все» / «Все …» ---------- */
+  $$('.section__nav .btn--tag, .section__more .btn--tag, .so__all').forEach(b => b.addEventListener('click', e => {
+    e.preventDefault(); document.body.classList.toggle('nav-contrast');
+  }));
+  /* ---------- п.6: подсказка, что отрасли листаются — стрелка «вперёд» мигает при первом показе блока ---------- */
+  const soH = $('#so');
+  if (soH && !reduce && 'IntersectionObserver' in window) {
+    const hint = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return;
+      hint.disconnect();
+      const nx = $('.so__arrows [data-slide="next"]', soH);
+      if (nx) { setTimeout(() => nx.classList.add('is-hint'), 900); setTimeout(() => nx.classList.remove('is-hint'), 900 + 3600); }
+    }, { threshold: 0.6 });
+    hint.observe(soH);
+  }
+
   /* ---------- Переключатель страны (п.4): видна «Россия», по клику — список с «Беларусью» ---------- */
   const region = $('.region');
   if (region) {
