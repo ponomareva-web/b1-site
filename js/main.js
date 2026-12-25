@@ -60,11 +60,34 @@
   const focusTitle = $('.hero__focus-title');
   if (focusTitle) {
     const box = focusTitle.closest('.hero__focus');
-    const order = ['0', '2', '1']; // стеклянные → белые → в одну строку
-    const next = () => { box.dataset.fv = order[(order.indexOf(box.dataset.fv || '0') + 1) % 3]; };
+    const order = ['0', 's']; // крупные теги по макету 24.12 ↔ прежние мелкие
+    const next = () => { box.dataset.fv = order[(order.indexOf(box.dataset.fv || '0') + 1) % order.length]; };
     focusTitle.addEventListener('click', next);
     focusTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
   }
+
+  /* ---------- Переключатель страны (п.4): видна «Россия», по клику — список с «Беларусью» ---------- */
+  const region = $('.region');
+  if (region) {
+    const rb = $('.region__btn', region), cur = $('.region__cur', region);
+    const setR = on => { region.classList.toggle('is-open', on); rb.setAttribute('aria-expanded', String(on)); };
+    rb.addEventListener('click', e => { e.stopPropagation(); setR(!region.classList.contains('is-open')); });
+    $$('.region__list a', region).forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      $$('.region__list a', region).forEach(x => { x.classList.toggle('is-cur', x === a); x.setAttribute('aria-selected', String(x === a)); });
+      cur.textContent = a.textContent; setR(false);
+    }));
+    document.addEventListener('click', e => { if (!region.contains(e.target)) setR(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setR(false); });
+  }
+
+  /* ---------- Теги в «Актуальном» и «Проектах»: клик по любому тегу меняет размер (крупные, как в «В фокусе») ---------- */
+  document.addEventListener('click', e => {
+    const t = e.target.closest('.acard .tag, .pcard .tag');
+    if (!t) return;
+    e.preventDefault(); e.stopPropagation();
+    document.body.classList.toggle('tags-big');
+  }, true);
 
   /* ---------- ИИ-помощник ---------- */
   const aiw = $('#aiw');
@@ -79,18 +102,8 @@
 
   /* ---------- Актуальное: второй вариант по клику на заголовок ---------- */
   /* «Актуальное»: по клику на заголовок — вариант, где фото открываются лесенкой и остаются */
-  const aTitle = $('.actual__title');
-  if (aTitle) {
-    const t = () => {
-      const sec = $('#actual'); const on = sec.classList.toggle('is-photos');
-      $$('.acard', sec).forEach((c, i) => {
-        if (on) setTimeout(() => sec.classList.contains('is-photos') && c.classList.add('is-shown'), Math.min(i, 6) * 150);
-        else c.classList.remove('is-shown');
-      });
-    };
-    aTitle.addEventListener('click', t);
-    aTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
-  }
+  /* «Актуальное»: оставлен вариант со статичными фото (п.14) — фото открываются лесенкой при первом показе и остаются */
+
 
 
   /* Проекты: иконки клиентов всегда видны (вариант без иконок убран) */
@@ -152,19 +165,24 @@
   /* ---------- «Актуальное»: волна фото при первом появлении ----------
      Карточки по очереди приоткрывают фото на полкарточки и снова прячут — подсказка, что их можно нажать. */
   const actual = $('#actual');
-  if (actual && !reduce && 'IntersectionObserver' in window && matchMedia('(hover: hover)').matches) {
-    const wave = new IntersectionObserver(es => {
-      if (!es[0].isIntersecting) return;
-      wave.disconnect();
-      const track = $('#actual-track', actual);
-      const tr = track.getBoundingClientRect();
-      const cards = $$('.acard', track).filter(c => { const r = c.getBoundingClientRect(); return r.left < tr.right - 10 && r.right > tr.left + 10; });
-      cards.forEach((c, i) => {
-        setTimeout(() => c.classList.add('is-peek'), 450 + i * 150);   // быстрая волна слева направо
-        setTimeout(() => c.classList.remove('is-peek'), 450 + i * 150 + 450);
-      });
-    }, { threshold: 0.55 });
-    wave.observe(actual);
+  if (actual) {
+    const allCards = $$('.acard', actual);
+    if (!reduce && 'IntersectionObserver' in window) {
+      const wave = new IntersectionObserver(es => {
+        if (!es[0].isIntersecting) return;
+        wave.disconnect();
+        const track = $('#actual-track', actual);
+        const tr = track.getBoundingClientRect();
+        let i = 0;
+        allCards.forEach(c => {
+          const r = c.getBoundingClientRect();
+          const vis = r.left < tr.right - 10 && r.right > tr.left + 10;
+          if (vis) setTimeout(() => c.classList.add('is-shown'), 300 + (i++) * 150); // лесенка слева направо
+          else c.classList.add('is-shown');
+        });
+      }, { threshold: 0.35 });
+      wave.observe(actual);
+    } else allCards.forEach(c => c.classList.add('is-shown'));
   }
 
 
@@ -303,6 +321,13 @@
   /* вариант меню с серыми плашками убран */
   // клик по затемнению под панелью закрывает меню
   menu.addEventListener('click', e => { if (e.target === menu) setMenu(false); });
+  // п.18: клик по свободной серой области шапки при открытом меню тоже закрывает меню
+  const hdr = $('.header');
+  hdr && hdr.addEventListener('click', e => {
+    if (!document.body.classList.contains('menu-open')) return;
+    if (e.target.closest('a, button, input, .region')) return;
+    setMenu(false);
+  });
 
   $$('.mgroup.is-acc', menu).forEach(g => {
     const btn = $('.mgroup__h', g);
@@ -372,6 +397,22 @@
     item.classList.add('is-active');
     item.setAttribute('aria-current', 'true');
   }));
+
+  /* ---------- Услуги (п.15): у плитки направления — до 6 подуслуг из меню и «Перейти в раздел» ---------- */
+  const svcList = $('.tiles--svc');
+  if (svcList) {
+    const box = $('.so__subs'), ul = $('ul', box);
+    const subs = d => $$(`.msvc__list[data-dir="${d}"] ul a`).slice(0, 6).map(a => a.textContent);
+    let shown = null;
+    const render = d => {
+      if (d === shown) return; shown = d;
+      ul.innerHTML = subs(d).map(t => `<li><a class="tag tag--glass" href="#">${t}</a></li>`).join('');
+      if (!reduce) { box.classList.remove('is-in'); void box.offsetWidth; box.classList.add('is-in'); }
+    };
+    const cur = () => ($('.tile:hover, .tile:focus-visible', svcList) || $('.tile.is-active', svcList) || {}).dataset?.dir || '1';
+    $$('.tile', svcList).forEach(t => ['mouseenter', 'mouseleave', 'focus', 'blur', 'click'].forEach(ev => t.addEventListener(ev, () => requestAnimationFrame(() => render(cur())))));
+    render(cur());
+  }
 
   /* ---------- Фон «Услуг и отраслей» под отрасль ----------
      У плиток с data-bg есть свой фон: «АПК и агротех» — колосья (по умолчанию), «Горнодобывающая» — камни.
