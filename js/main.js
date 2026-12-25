@@ -122,7 +122,7 @@
 
   /* ---------- Теги в «Актуальном» и «Проектах»: клик по любому тегу меняет размер (крупные, как в «В фокусе») ---------- */
   document.addEventListener('click', e => {
-    const t = e.target.closest('.acard .tag, .pcard .tag, .hero__tags .tag');
+    const t = e.target.closest('.hero__tags .tag');
     if (!t) return;
     e.preventDefault(); e.stopPropagation();
     setTagSize(!document.body.classList.contains('tags-big'));
