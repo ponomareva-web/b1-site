@@ -1464,3 +1464,11 @@ body.menu-open .header, body.menu-open #menu { right: var(--sbw, 0px); }
 /* мобильная: «Связаться с нами» не на всю ширину */
 @media (max-width: 1023px) { .hero__cta.btn--block { width: auto; align-self: flex-start; display: inline-flex; padding: 0 24px; max-width: max-content; } }
 @media (max-width: 1023px) { .hero__focus { display: none; } } /* «В фокусе» на мобильной убран */
+/* мобильная: цифры о Группе в две колонки */
+@media (max-width: 1023px) {
+  .hero__figures { flex-direction: row; flex-wrap: wrap; column-gap: 16px; row-gap: 32px; }
+  .hero__figures > * { flex: 0 0 100%; }
+  .hero__figures .figure { flex: 0 0 calc(50% - 8px); min-width: 0; }
+  .hero__figures .figure__num { font-size: 48px; }
+  .hero__figures .hero__note { max-width: 260px; }
+}
