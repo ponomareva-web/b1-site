@@ -1396,3 +1396,17 @@ body.fn-tri .hero__note-ast::before { width: 8px; height: 8px; }
   .acard .tag--s, .pcard .tag--s { height: 32px; padding: 0 14px; font-size: 12px; letter-spacing: 0; }
   body.tags-big .acard .tag--s, body.tags-big .pcard .tag--s { height: 34px; padding: 0 20px; font-size: 13px; letter-spacing: -.01em; }
 }
+/* «Деловые женщины»: верх текста по верху видео 16:9 */
+@media (min-width: 1024px) {
+  .women { container-type: inline-size; }
+  .women .women__text, .women[data-wv] .women__text { top: calc(100% - 8px - (50cqw - 4px - var(--pad)) * 9 / 16 - 4px); }
+}
+/* «Деловые женщины» и «Карьера»: карточки по ховеру растут вдвое меньше */
+@media (min-width: 1024px) {
+  .women__cards .card--low:hover, .women__cards .card--low:focus-visible,
+  .career__cards .card:hover, .career__cards .card:focus-visible { min-height: calc(70px + (70px + min(360px, calc(clamp(640px, var(--screen, 800px), 800px) - 440px)) / 2) / 2); }
+}
+/* «Карьера»: зелёная плашка = две высоты кнопки */
+@media (min-width: 1024px) {
+  .career__box { top: auto; bottom: 0; height: calc(280px * var(--wr, 1)); }
+}
