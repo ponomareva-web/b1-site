@@ -1599,3 +1599,11 @@ body:not(.fn-tri) .fn, body:not(.fn-tri) .hero__note-ast::before {
 }
 body:not(.fn-tri) .hero__note-ast::before { content: ""; }
 body:not(.fn-tri) .figure .fn { width: 12px; height: 12px; }
+/* выезжающая шапка — как шапка открытого меню (серый фон, тёмный логотип, белые кнопки), переход в меню бесшовный */
+@media (min-width: 1024px) {
+  .header.is-sticky { background: var(--lg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .header.is-sticky::before { display: none; }
+  .header.is-sticky .logo-light { visibility: hidden; }
+  .header.is-sticky .logo-dark { visibility: visible; }
+  .header.is-sticky .btn--menu, .header.is-sticky .btn--icon, .header.is-sticky .btn--lang, .header.is-sticky .region__btn, .header.is-sticky .header__by { background: var(--white); color: var(--dk); }
+}
