@@ -1475,3 +1475,9 @@ body.fn-tri .figure .fn::before { top: -2px; }
 .so__arrow:focus:not(:hover):not(:focus-visible) { background: var(--dk); color: var(--white); }
 /* п.3: межстрочный главного заголовка больше — запятая не упирается в «б» */
 .hero .h-hero { line-height: 1; }
+/* крупные теги: 36px, шрифт 14px — «В фокусе», «Актуальное», «Проекты», подуслуги в «Услугах» */
+@media (min-width: 1024px) {
+  .hero__focus:not([data-fv="s"]) .hero__tags .tag--glass,
+  body.tags-big .acard .tag--s, body.tags-big .pcard .tag--s,
+  .so__subs .tag--glass { height: 36px; padding: 0 20px; font-size: 14px; letter-spacing: -.01em; }
+}
