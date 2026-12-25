@@ -1419,3 +1419,11 @@ body:not(.nav-contrast) .btn--tag:not(:hover) .abox--gray, body:not(.nav-contras
 body:not(.nav-contrast) .actual .btn--tag:not(:hover):not(:focus-visible) .abox, body:not(.nav-contrast) .actual > .container .btn--tag:not(:hover) .abox { --bg: #dcdcdc; --fg: var(--dk); }
 /* меню: место под полосу прокрутки зарезервировано — при открытии меню страница не сдвигается */
 html { scrollbar-gutter: stable; }
+
+/* фото мужчины — второе, чуть выше */
+@media (min-width: 1024px) {
+  .hero__bg .hero__alt--man { top: calc(622px * var(--hs, 1) - 0.432 * var(--lw, 1440px) - 0.06 * var(--lw, 1440px)); min-height: calc(100% - 622px * var(--hs, 1) + 0.492 * var(--lw, 1440px)); }
+}
+/* меню: блокируем прокрутку на html, полоса прокрутки остаётся местом — без скачка */
+body.is-locked { overflow: visible; }
+html:has(body.is-locked) { overflow: hidden; }
