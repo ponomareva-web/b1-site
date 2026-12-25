@@ -1484,3 +1484,7 @@ body.menu-open .header, body.menu-open #menu { right: var(--sbw, 0px); }
   .so .tiles.tiles--svc .tile .abox { display: flex; position: static; align-self: flex-end; }
 }
 @media (max-width: 1023px) { .pcard__desc { display: none !important; } } /* мобильная: без текста ховера в проектах */
+/* треугольник сноски — белый, верх по высоте строчных букв */
+body.fn-tri .fn::before, body.fn-tri .hero__note-ast::before { background: var(--white); }
+body.fn-tri .hero__sub .fn::before { top: -3px; }
+body.fn-tri .figure .fn::before { top: -2px; }
