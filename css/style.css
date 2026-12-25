@@ -867,9 +867,6 @@ br.m { display: none; }
 .hero__focus-title { cursor: pointer; pointer-events: auto; width: fit-content; }
 @media (min-width: 1024px) {
   /* вид 2 — одна строка крупных стеклянных тегов до края экрана, листается вбок, без автодвижения */
-    flex-wrap: nowrap; max-width: none; margin-right: calc(-1 * var(--pad)); padding-right: var(--pad);
-    overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
-  }
   /* вид 3 — светлые плашки в несколько строк */
   /* размер и положение — как у стеклянных тегов, меняется только цвет */
 }
@@ -1435,7 +1432,6 @@ body.menu-open .header, body.menu-open #menu { right: var(--sbw, 0px); }
   .projects.is-u .pcard__link:hover .pcard__client, .projects.is-u .pcard__link:focus-visible .pcard__client { transform: none; }
 }
 
-}
 /* мобильная: «Связаться с нами» не на всю ширину */
 @media (max-width: 1023px) { .hero__cta.btn--block { width: auto; align-self: flex-start; display: inline-flex; padding: 0 24px; max-width: max-content; } }
 @media (max-width: 1023px) { .hero__focus { display: none; } } /* «В фокусе» на мобильной убран */
@@ -1496,3 +1492,14 @@ body:not(.fn-tri) .fn { font-weight: 700; }
 .scroll-progress { height: 3px; }
 @media (min-width: 1024px) { .hero__focus-title { font-size: 14px; letter-spacing: -.01em; } }
 @media (min-width: 1024px) { .hero__focus:not([data-fv="s"]) .hero__tags { max-height: 124px; overflow: hidden; } } /* крупные теги: не больше 3 строк, четвёртая скрыта */
+/* мобильная: цифры о Группе — цифры мельче, свободнее */
+@media (max-width: 1023px) {
+  .hero__figures { column-gap: 24px; row-gap: 28px; }
+  .hero__figures .figure { flex: 0 0 calc(50% - 12px); padding-right: 12px; }
+  .hero__figures .figure__num { font-size: 40px; }
+}
+@media (max-width: 1023px) {
+  .hero__figures .figure { padding-right: 0; }
+  .hero__figures .figure p { font-size: 13px; }
+  .hero__figures .figure p br { display: none; }
+}
