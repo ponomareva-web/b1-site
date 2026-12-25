@@ -1509,3 +1509,15 @@ body:not(.fn-tri) .fn { font-weight: 700; }
   #actual-track > * { flex: 0 0 calc(100% - 56px) !important; width: calc(100% - 56px) !important; }
 }
 @media (max-width: 1023px) { #actual-track .acard__title { font-size: 18px; } }
+/* мобильная: отрасли — свайп влево, по 4 (2×2), видна следующая колонка */
+@media (max-width: 1023px) {
+  .so:not(.is-grid) #so-track { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: calc(50% - 24px); gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px; scroll-padding: 0 16px; scrollbar-width: none; height: auto; }
+  .so:not(.is-grid) #so-track::-webkit-scrollbar { display: none; }
+  .so:not(.is-grid) #so-track > li { scroll-snap-align: start; min-width: 0; }
+  .so:not(.is-grid) #so-track .tile { height: 140px !important; min-height: 0; padding: 16px; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 8px; font-size: 14px; }
+  .so:not(.is-grid) #so-track .tile br { display: none; }
+  .so:not(.is-grid) #so-track .tile .abox { position: static; align-self: flex-end; }
+  /* кнопки — по ширине текста, слева */
+  .so__all, .btn--tag.btn--block { width: auto !important; max-width: max-content; align-self: flex-start; display: inline-flex; gap: 16px; }
+}
+@media (max-width: 1023px) { .so:not(.is-grid) #so-track .tile { font-size: 13px; hyphens: auto; overflow-wrap: anywhere; } }
