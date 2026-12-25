@@ -251,8 +251,18 @@
 
   /* ---------- Шапка: на месте вверху страницы, при прокрутке уезжает вместе с контентом (без закреплённой плашки) ---------- */
   const header = $('#header');
+  let lastY = window.scrollY;
   const onScroll = () => {
     if (!reduce && !ticking) { ticking = true; requestAnimationFrame(parallax); }
+    // при обратной прокрутке, если ушли дальше ~1,5 экрана, шапка выезжает сверху
+    const y = window.scrollY, up = y < lastY - 2, down = y > lastY + 2;
+    if (y > innerHeight * 1.5) {
+      header.classList.add('is-sticky');
+      if (up) header.classList.add('is-shown'); else if (down) header.classList.remove('is-shown');
+    } else if (y < innerHeight * 0.5) {
+      header.classList.remove('is-sticky', 'is-shown');
+    } else if (down) header.classList.remove('is-shown');
+    if (up || down) lastY = y;
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -429,6 +439,15 @@
     counter.classList.remove('is-in');
     setTimeout(() => { swap(); counter.classList.add('is-in'); }, 350);
   }));
+
+  // по умолчанию первыми показываем услуги (без анимации)
+  (() => {
+    const key = 'services', d = soData[key];
+    so.dataset.state = key; so.dataset.counter = key;
+    $$('[data-so-tab]', so).forEach(b => { const on = b.dataset.soTab === key; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', String(on)); });
+    $$('[data-so-panel]', so).forEach(p => { p.hidden = p.dataset.soPanel !== key; });
+    $('[data-so="num"]', so).textContent = d.num; $('[data-so="cap"]', so).textContent = d.cap; $('[data-so="all"]', so).textContent = d.all;
+  })();
 
   /* ---------- Выбранная отрасль / услуга остаётся активной ---------- */
   $$('.tiles').forEach(list => list.addEventListener('click', e => {
