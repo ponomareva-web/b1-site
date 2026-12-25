@@ -89,6 +89,18 @@
     hint.observe(soH);
   }
 
+  /* ---------- Зелёная полоска прогресса прокрутки сверху ---------- */
+  const sp = $('.scroll-progress span');
+  if (sp) {
+    let raf = 0;
+    const upd = () => { raf = 0; const h = document.documentElement.scrollHeight - innerHeight; sp.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    addEventListener('resize', upd); upd();
+  }
+
+  /* ---------- п.11: сноска — цифра 1 ↔ фирменный треугольник, клик по ссылке «Победы и награды» ---------- */
+  $$('.hero__note a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.body.classList.toggle('fn-tri'); }));
+
   /* ---------- Переключатель страны (п.4): видна «Россия», по клику — список с «Беларусью» ---------- */
   const region = $('.region');
   if (region) {
