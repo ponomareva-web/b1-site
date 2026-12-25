@@ -1426,3 +1426,5 @@ body:not(.nav-contrast) .actual .btn--tag:not(:hover):not(:focus-visible) .abox,
 body.is-locked { overflow: visible; }
 html:has(body.is-locked) { overflow: hidden; padding-right: var(--sbw, 0px); }
 body.menu-open .header, body.menu-open #menu { right: var(--sbw, 0px); }
+.fn, .hero__note-ast { cursor: pointer; }
+.fn::after { content: ''; position: absolute; inset: -8px -6px; } /* зона клика по сноске */
