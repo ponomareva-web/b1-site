@@ -1570,3 +1570,11 @@ body:not(.fn-tri) .hero__note-ast::before { content: "1"; display: inline-flex; 
 #projects .pcard .tag::before { content: "#"; }
 #projects .pcard .tag:hover { color: var(--green); }
 @media (min-width: 1024px) { .hero__focus-title { font-size: 18px; letter-spacing: normal; line-height: 1.2; } } /* «В фокусе» = размер лида */
+/* проекты: хэштеги в одну строку где помещаются, плотнее */
+#projects .pcard__tags, #projects.is-u .pcard__tags { max-width: none !important; width: 100%; gap: 2px 14px; height: auto; min-height: 0; }
+#projects .pcard .tag, #projects .pcard__tags .tag { height: auto !important; padding: 0 !important; background: none !important; border-radius: 0; color: var(--gray); line-height: 1.3; }
+#projects .pcard__tags .tag::before { content: "#"; }
+#projects .pcard__tags .tag:hover { color: var(--green); }
+#actual .acard .tags { gap: 2px 14px; }
+@media (min-width: 1024px) { #projects:not(.is-u) .pcard__tags { height: 40px !important; } }
+@media (min-width: 1024px) { .hero__focus:not([data-fv="s"]) { top: calc(606px * var(--hs, 1) - 44px); } } /* 4 строки влезают в экран */
