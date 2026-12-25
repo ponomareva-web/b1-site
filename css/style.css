@@ -1461,3 +1461,6 @@ body.menu-open .header, body.menu-open #menu { right: var(--sbw, 0px); }
   .so2__tags.is-in li { animation: panelIn .5s var(--ease) both; }
 }
 .so2__list[hidden] { display: none; }
+/* мобильная: «Связаться с нами» не на всю ширину */
+@media (max-width: 1023px) { .hero__cta.btn--block { width: auto; align-self: flex-start; display: inline-flex; padding: 0 24px; max-width: max-content; } }
+@media (max-width: 1023px) { .hero__focus { display: none; } } /* «В фокусе» на мобильной убран */
