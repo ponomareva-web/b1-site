@@ -1385,3 +1385,9 @@ body.fn-tri .hero__note-ast::before { width: 8px; height: 8px; }
 /* Полоска прогресса прокрутки страницы — фирменный зелёный, поверх шапки */
 .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 1000; pointer-events: none; }
 .scroll-progress span { display: block; height: 100%; background: var(--green); transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
+/* стрелки листания: обе чёрные, по ховеру зелёные */
+.slide-btns .btn--sq.btn--light, .slide-btns .btn--sq.btn--dark,
+.actual.is-v2 .slide-btns .btn--light, .actual.is-v2 .slide-btns .btn--light:disabled { background: var(--dk); color: var(--white); transition: background-color .25s, opacity .25s; }
+.slide-btns .btn--sq.btn--light:not(:disabled):hover, .slide-btns .btn--sq.btn--dark:not(:disabled):hover,
+.slide-btns .btn--sq.btn--light:focus-visible, .slide-btns .btn--sq.btn--dark:focus-visible { background: var(--green); color: var(--white); }
+.slide-btns .btn--sq.btn--light:disabled, .slide-btns .btn--sq.btn--dark:disabled { opacity: .3; }
