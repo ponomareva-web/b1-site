@@ -1370,3 +1370,18 @@ body.nav-contrast .actual .btn--tag:hover .abox, body.nav-contrast .projects .bt
   .so__subs .tag--glass { height: 34px; padding: 0 20px; font-size: 13px; }
 }
 body.tags-big .acard .tag--s, body.tags-big .pcard .tag--s { height: 34px; padding: 0 20px; font-size: 13px; }
+/* «В фокусе», мелкий вариант: ширина под три ряда, как у крупного (порядок тегов из макета) */
+@media (min-width: 1024px) { .hero__focus[data-fv="s"] .hero__tags { max-width: 520px; } }
+/* п.11, вариант: сноска фирменным треугольником вместо цифры 1 — переключение кликом по ссылке «Победы и награды» */
+body.fn-tri .fn, body.fn-tri .hero__note-ast { font-size: 0; }
+body.fn-tri .fn::before, body.fn-tri .hero__note-ast::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; background: var(--green); clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+body.fn-tri .fn { top: 0; margin-left: 3px; line-height: 0; }
+body.fn-tri .fn::before { position: relative; top: -10px; }
+body.fn-tri .figure .fn::before { top: -9px; width: 6px; height: 6px; }
+body.fn-tri .hero__note-ast { top: 4px; left: -15px; }
+body.fn-tri .hero__note-ast::before { width: 8px; height: 8px; }
+/* Полоска прогресса прокрутки страницы — фирменный зелёный, поверх шапки */
+.scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 1000; pointer-events: none; }
+.scroll-progress span { display: block; height: 100%; background: var(--green); transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
