@@ -1417,3 +1417,5 @@ body.fn-tri .hero__note-ast::before { width: 8px; height: 8px; }
 /* серая плашка стрелки в белых кнопках «Смотреть все» / «Все услуги» — темнее фона секции */
 body:not(.nav-contrast) .btn--tag:not(:hover) .abox--gray, body:not(.nav-contrast) .so__all:not(:hover) .abox { --bg: #dcdcdc; }
 body:not(.nav-contrast) .actual .btn--tag:not(:hover):not(:focus-visible) .abox, body:not(.nav-contrast) .actual > .container .btn--tag:not(:hover) .abox { --bg: #dcdcdc; --fg: var(--dk); }
+/* меню: место под полосу прокрутки зарезервировано — при открытии меню страница не сдвигается */
+html { scrollbar-gutter: stable; }
