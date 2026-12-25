@@ -1474,3 +1474,13 @@ body.menu-open .header, body.menu-open #menu { right: var(--sbw, 0px); }
 }
 /* мобильная: ровные отступы между героем и «Актуальным» */
 @media (max-width: 1023px) { #actual { padding-top: 0; } #actual .section__head, #actual .actual__title { margin-top: 0; } }
+/* мобильная: услуги — только направления, по две в строку со свайпом, без тегов */
+@media (max-width: 1023px) {
+  .so__subs { display: none !important; }
+  .so .tiles.tiles--svc { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px; scroll-padding: 0 16px; scrollbar-width: none; height: auto; }
+  .so .tiles.tiles--svc::-webkit-scrollbar { display: none; }
+  .so .tiles.tiles--svc > li { flex: 0 0 calc(50% - 4px); scroll-snap-align: start; }
+  .so .tiles.tiles--svc .tile { height: 160px; min-height: 0; padding: 16px; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 12px; font-size: 15px; }
+  .so .tiles.tiles--svc .tile .abox { display: flex; position: static; align-self: flex-end; }
+}
+@media (max-width: 1023px) { .pcard__desc { display: none !important; } } /* мобильная: без текста ховера в проектах */
