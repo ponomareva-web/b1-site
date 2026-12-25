@@ -56,12 +56,19 @@
     heroSwitch.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
   }
 
+  /* ---------- Единый размер тегов в «В фокусе», «Актуальном» и «Проектах»: крупные ↔ мелкие ---------- */
+  const setTagSize = big => {
+    document.body.classList.toggle('tags-big', big);
+    const fb = $('.hero__focus'); if (fb) fb.dataset.fv = big ? '0' : 's';
+  };
+  setTagSize(true);
+
   /* ---------- «В фокусе»: смена вида тегов по клику на заголовок ---------- */
   const focusTitle = $('.hero__focus-title');
   if (focusTitle) {
     const box = focusTitle.closest('.hero__focus');
     const order = ['0', 's']; // крупные теги по макету 24.12 ↔ прежние мелкие
-    const next = () => { box.dataset.fv = order[(order.indexOf(box.dataset.fv || '0') + 1) % order.length]; };
+    const next = () => setTagSize(!document.body.classList.contains('tags-big'));
     focusTitle.addEventListener('click', next);
     focusTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
   }
@@ -121,7 +128,7 @@
     const t = e.target.closest('.acard .tag, .pcard .tag');
     if (!t) return;
     e.preventDefault(); e.stopPropagation();
-    document.body.classList.toggle('tags-big');
+    setTagSize(!document.body.classList.contains('tags-big'));
   }, true);
 
   /* ---------- ИИ-помощник ---------- */
