@@ -74,9 +74,7 @@
   });
   /* ---------- п.5: контрастный вариант стрелок и «Смотреть все» — клик по «Смотреть все» / «Все …» ---------- */
   document.body.classList.add('nav-contrast'); // по умолчанию чёрная плашка со стрелкой (контраст 18,7:1)
-  $$('.section__nav .btn--tag, .section__more .btn--tag, .so__all').forEach(b => b.addEventListener('click', e => {
-    e.preventDefault(); document.body.classList.toggle('nav-contrast');
-  }));
+
   /* ---------- п.6: подсказка, что отрасли листаются — стрелка «вперёд» мигает при первом показе блока ---------- */
   const soH = $('#so');
   if (soH && !reduce && 'IntersectionObserver' in window) {
