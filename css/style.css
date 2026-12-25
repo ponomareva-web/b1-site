@@ -867,17 +867,11 @@ br.m { display: none; }
 .hero__focus-title { cursor: pointer; pointer-events: auto; width: fit-content; }
 @media (min-width: 1024px) {
   /* вид 2 — одна строка крупных стеклянных тегов до края экрана, листается вбок, без автодвижения */
-  .hero__focus[data-fv="1"] .hero__focus-title { font-size: 24px; font-weight: 600; line-height: .9; letter-spacing: -.02em; margin-bottom: 32px; }
-  .hero__focus[data-fv="1"] .hero__tags {
     flex-wrap: nowrap; max-width: none; margin-right: calc(-1 * var(--pad)); padding-right: var(--pad);
     overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
   }
-  .hero__focus[data-fv="1"] .hero__tags::-webkit-scrollbar { display: none; }
-  .hero__focus[data-fv="1"] .hero__tags .tag--glass { height: 40px; padding: 0 24px; font-size: 15px; }
   /* вид 3 — светлые плашки в несколько строк */
   /* размер и положение — как у стеклянных тегов, меняется только цвет */
-  .hero__focus[data-fv="2"] .hero__tags .tag--glass { background: var(--lg); color: var(--dk); backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .hero__focus[data-fv="2"] .hero__tags .tag--glass:hover { background: var(--white); }
 }
 
 /* «Деловые женщины»: ещё две композиции (макеты «вариант 2» и «вариант 3»), смена по клику на заголовок; фон тот же */
@@ -932,19 +926,10 @@ br.m { display: none; }
 @media (min-width: 1024px) { .msvc__all .abox { --bg: rgba(255, 255, 255, .2); --fg: var(--white); } }
 
 /* «В фокусе», вид в одну строку: строку можно таскать мышью, стрелки — те же, что в «Отраслях» */
-.hero__arrows { display: none; }
 @media (min-width: 1024px) {
-  .hero__focus[data-fv="1"] .hero__arrows { position: absolute; top: -13px; left: calc(var(--pad) + (100% - 2 * var(--pad) + var(--gut)) * 9 / 12); display: flex; pointer-events: auto; }
-  .hero__focus[data-fv="1"] .hero__tags { cursor: grab; user-select: none; -webkit-user-select: none; }
-  .hero__focus[data-fv="1"] .hero__tags.is-drag { cursor: grabbing; }
-  .hero__focus[data-fv="1"] .hero__tags.is-drag a { pointer-events: none; }
-  .hero__focus[data-fv="1"] .hero__tags a { -webkit-user-drag: none; }
 }
 /* стрелки «В фокусе»: стеклянные, белые — только по ховеру */
 @media (min-width: 1024px) {
-  .hero__arrow.so__arrow, .hero__arrow.so__arrow:disabled { background: rgba(255, 255, 255, .1); color: var(--white); backdrop-filter: blur(104px); -webkit-backdrop-filter: blur(104px); transition: background-color .25s, color .25s, opacity .25s; }
-  .hero__arrow.so__arrow:hover, .hero__arrow.so__arrow:focus-visible { background: var(--white); color: var(--dk); }
-  .hero__arrow.so__arrow:disabled { opacity: .5; }
 }
 
 /* меню «Услуги»: строки двух колонок на одной высоте, длинные названия — в две строки по центру пункта */
@@ -955,8 +940,6 @@ br.m { display: none; }
 }
 
 /* копии тегов для бесконечной строки — только в виде «в одну строку» */
-.hero__tags .is-clone { display: none; }
-@media (min-width: 1024px) { .hero__focus[data-fv="1"] .hero__tags .is-clone { display: list-item; list-style: none; } }
 /* меню: отступ от шапки до вкладок меньше в полтора раза (69 → 46) */
 @media (min-width: 1024px) { .menu__in { padding-top: 118px; } }
 /* направления меню — точно по макету 150:3815 */
@@ -1007,7 +990,6 @@ html { scrollbar-gutter: stable; }
 .menu__subscribe { display: none !important; }
 
 /* вид «в одну строку» — чуть ниже */
-@media (min-width: 1024px) { .hero__focus[data-fv="1"] { top: calc(622px * var(--hs, 1) + 48px); } }
 /* «Деловые женщины», вариант 2 — в один экран: блок по высоте экрана, нижние карточки поднимаются вместе с ним */
 @media (min-width: 1024px) {
   .women[data-wv="1"] .women__in { height: clamp(640px, var(--screen, 800px), 800px); }
