@@ -440,7 +440,7 @@
   const svcList = $('.tiles--svc');
   if (svcList) {
     const box = $('.so__subs'), ul = $('ul', box);
-    const subs = d => $$(`.msvc__list[data-dir="${d}"] ul a`).slice(0, 6).map(a => a.textContent);
+    const subs = d => $$(`.msvc__list[data-dir="${d}"] ul a`).slice(0, 5).map(a => a.textContent);
     let shown = null;
     const render = d => {
       if (d === shown) return; shown = d;
