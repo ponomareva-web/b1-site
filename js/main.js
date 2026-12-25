@@ -98,7 +98,7 @@
   }
 
   /* ---------- п.11: сноска — цифра 1 ↔ фирменный треугольник, клик по ссылке «Победы и награды» ---------- */
-  $$('.hero__note a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.body.classList.toggle('fn-tri'); }));
+  $$('.hero__note a, .fn, .hero__note-ast').forEach(a => a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); document.body.classList.toggle('fn-tri'); }));
 
   /* ---------- Переключатель страны (п.4): видна «Россия», по клику — список с «Беларусью» ---------- */
   const region = $('.region');
