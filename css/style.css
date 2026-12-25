@@ -1521,3 +1521,4 @@ body:not(.fn-tri) .fn { font-weight: 700; }
   .so__all, .btn--tag.btn--block { width: auto !important; max-width: max-content; align-self: flex-start; display: inline-flex; gap: 16px; }
 }
 @media (max-width: 1023px) { .so:not(.is-grid) #so-track .tile { font-size: 13px; hyphens: auto; overflow-wrap: anywhere; } }
+@media (max-width: 1023px) { #actual { padding-top: 24px; } }
