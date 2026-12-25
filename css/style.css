@@ -1612,3 +1612,6 @@ body:not(.fn-tri) .figure .fn { width: 12px; height: 12px; }
   .header.is-sticky { box-shadow: 0 8px 24px -12px rgba(18, 18, 20, .18); transition: transform .4s var(--ease), box-shadow .25s; }
   body.menu-open .header.is-sticky { box-shadow: none; }
 }
+/* хэштеги в карточках не кликабельны — без ховера */
+#actual .acard .tag, #actual .acard .tag:hover, #projects .pcard .tag, #projects .pcard .tag:hover, #projects .pcard__tags .tag:hover,
+.ncard__tags .tag, .ncard__link:hover .ncard__tags .tag, .ncard__tags .tag:hover { color: var(--gray) !important; cursor: inherit; pointer-events: none; }
