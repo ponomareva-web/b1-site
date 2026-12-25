@@ -481,7 +481,9 @@
     btn.addEventListener('click', () => {
       const item = track.firstElementChild;
       const gap = parseFloat(getComputedStyle(track).columnGap) || 8;
-      const step = item.offsetWidth + gap; // в px макета, как scrollLeft
+      const one = item.offsetWidth + gap; // в px макета, как scrollLeft
+      // отрасли листаются сразу экраном (по 6), остальные ленты — по одной карточке
+      const step = track.id === 'so-track' ? Math.max(one, Math.round(track.clientWidth / one) * one) : one;
       track.scrollBy({ left: btn.dataset.slide === 'next' ? step : -step, behavior: reduce ? 'auto' : 'smooth' });
     });
   });
