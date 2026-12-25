@@ -1493,3 +1493,4 @@ body:not(.fn-tri) .fn { background: rgba(255, 255, 255, .2); backdrop-filter: bl
 /* круг сноски — тон как у тегов «В фокусе» на фото (на светлом участке иначе получается белёсым) */
 body:not(.fn-tri) .fn { background: rgba(72, 76, 78, .82); }
 body:not(.fn-tri) .fn { font-weight: 700; }
+.scroll-progress { height: 3px; }
