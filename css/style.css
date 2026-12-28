@@ -1558,33 +1558,32 @@ body:not(.fn-tri) .hero__note-ast::before { content: "1"; display: inline-flex; 
 .hero__figures-title { display: none !important; }
 @media (min-width: 1024px) { .hero__focus:not([data-fv="s"]) .hero__tags { max-height: none; overflow: visible; } } /* 4-я строка тегов снова видна */
 /* «Актуальное»: теги без плашек, хэштегами, в белой части над фото */
-#actual .acard .tags { flex-direction: row; flex-wrap: wrap; gap: 4px 16px; }
-#actual .acard .tag { height: auto !important; padding: 0 !important; background: none !important; border-radius: 0; color: var(--gray, #7a7a7c); line-height: 1.3; backdrop-filter: none; }
-#actual .acard .tag::before { content: "#"; }
-#actual .acard .tag:hover { color: var(--green); }
-@media (min-width: 1024px) { .actual.is-v2 .acard__link { padding-bottom: calc(205px + 24px); } }
-@media (max-width: 1023px) { #actual .acard__link { padding-bottom: calc(50% + 24px); } }
+#actual:not(.is-chips) .acard .tags { flex-direction: row; flex-wrap: wrap; gap: 4px 16px; }
+#actual:not(.is-chips) .acard .tag { height: auto !important; padding: 0 !important; background: none !important; border-radius: 0; color: var(--gray, #7a7a7c); line-height: 1.3; backdrop-filter: none; }
+#actual:not(.is-chips) .acard .tag::before { content: "#"; }
+#actual:not(.is-chips) .acard .tag:hover { color: var(--green); }
+@media (min-width: 1024px) { #actual:not(.is-chips).is-v2 .acard__link { padding-bottom: calc(205px + 24px); } }
+@media (max-width: 1023px) { #actual:not(.is-chips) .acard__link { padding-bottom: calc(50% + 24px); } }
 /* «Проекты» (оба варианта): теги без плашек, хэштегами */
-#projects .pcard .tags { flex-direction: row; flex-wrap: wrap; gap: 4px 16px; }
-#projects .pcard .tag { height: auto !important; padding: 0 !important; background: none !important; border-radius: 0; color: var(--gray); line-height: 1.3; }
-#projects .pcard .tag::before { content: "#"; }
-#projects .pcard .tag:hover { color: var(--green); }
+#projects:not(.is-chips) .pcard .tags { flex-direction: row; flex-wrap: wrap; gap: 4px 16px; }
+#projects:not(.is-chips) .pcard .tag { height: auto !important; padding: 0 !important; background: none !important; border-radius: 0; color: var(--gray); line-height: 1.3; }
+#projects:not(.is-chips) .pcard .tag::before { content: "#"; }
+#projects:not(.is-chips) .pcard .tag:hover { color: var(--green); }
 @media (min-width: 1024px) { .hero__focus-title { font-size: 18px; letter-spacing: normal; line-height: 1.2; } } /* «В фокусе» = размер лида */
 /* проекты: хэштеги в одну строку где помещаются, плотнее */
-#projects .pcard__tags, #projects.is-u .pcard__tags { max-width: none !important; width: 100%; gap: 2px 14px; height: auto; min-height: 0; }
-#projects .pcard .tag, #projects .pcard__tags .tag { height: auto !important; padding: 0 !important; background: none !important; border-radius: 0; color: var(--gray); line-height: 1.3; }
-#projects .pcard__tags .tag::before { content: "#"; }
-#projects .pcard__tags .tag:hover { color: var(--green); }
-#actual .acard .tags { gap: 2px 14px; }
-@media (min-width: 1024px) { #projects:not(.is-u) .pcard__tags { height: 40px !important; } }
+#projects:not(.is-chips) .pcard__tags, #projects.is-u:not(.is-chips) .pcard__tags { max-width: none !important; width: 100%; gap: 2px 14px; height: auto; min-height: 0; }
+#projects:not(.is-chips) .pcard .tag, #projects:not(.is-chips) .pcard__tags .tag { height: auto !important; padding: 0 !important; background: none !important; border-radius: 0; color: var(--gray); line-height: 1.3; }
+#projects:not(.is-chips) .pcard__tags .tag::before { content: "#"; }
+#projects:not(.is-chips) .pcard__tags .tag:hover { color: var(--green); }
+#actual:not(.is-chips) .acard .tags { gap: 2px 14px; }
+@media (min-width: 1024px) { #projects:not(.is-u):not(.is-chips) .pcard__tags { height: 40px !important; } }
 @media (min-width: 1024px) { .hero__focus:not([data-fv="s"]) { top: calc(606px * var(--hs, 1) - 44px); } } /* 4 строки влезают в экран */
 
 /* «Новости»: тег хэштегом под заголовком */
-.ncard__tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 2px 14px; }
-.ncard__tags .tag { height: auto !important; padding: 0 !important; background: none !important; border-radius: 0; color: var(--gray); font-size: 14px; line-height: 1.3; }
-.ncard__tags .tag::before { content: "#"; }
-.ncard__link:hover .ncard__tags .tag { color: var(--green); }
-.ncard__tags { padding: 0 16px; }
+#news:not(.is-chips) .ncard__tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 2px 14px; }
+#news:not(.is-chips) .ncard__tags .tag { height: auto !important; padding: 0 !important; background: none !important; border-radius: 0; color: var(--gray); font-size: 14px; line-height: 1.3; }
+#news:not(.is-chips) .ncard__tags .tag::before { content: "#"; }
+#news:not(.is-chips) .ncard__tags { padding: 0 16px; }
 
 /* шапка: при обратной прокрутке (дальше 1,5 экрана) выезжает сверху */
 @media (min-width: 1024px) {
@@ -1613,5 +1612,19 @@ body:not(.fn-tri) .figure .fn { width: 12px; height: 12px; }
   body.menu-open .header.is-sticky { box-shadow: none; }
 }
 /* хэштеги в карточках не кликабельны — без ховера */
-#actual .acard .tag, #actual .acard .tag:hover, #projects .pcard .tag, #projects .pcard .tag:hover, #projects .pcard__tags .tag:hover,
-.ncard__tags .tag, .ncard__link:hover .ncard__tags .tag, .ncard__tags .tag:hover { color: var(--gray) !important; cursor: inherit; pointer-events: none; }
+#actual:not(.is-chips) .acard .tag, #actual:not(.is-chips) .acard .tag:hover, #projects:not(.is-chips) .pcard .tag, #projects:not(.is-chips) .pcard .tag:hover, #projects:not(.is-chips) .pcard__tags .tag:hover,
+#news:not(.is-chips) .ncard__tags .tag, #news:not(.is-chips) .ncard__link:hover #news:not(.is-chips) .ncard__tags .tag, #news:not(.is-chips) .ncard__tags .tag:hover { color: var(--gray) !important; cursor: inherit; pointer-events: none; }
+
+/* вариант «теги-кнопки» (клик по заголовку блока): в «Новостях» тег снова на фото */
+.ncard__ptag { display: none; }
+#news.is-chips .ncard__tags { display: none; }
+#news.is-chips .ncard__ptag { display: inline-flex; }
+.is-chips .tag { cursor: pointer; }
+/* ОС 28.12, «Услуги и отрасли»: вариант со всеми отделами направления — 2 колонки, над кнопками, левее */
+@media (min-width: 1024px) {
+  .so.is-subs-all .so__panel[data-so-panel="services"] .so__subs { top: calc(384px - var(--sec-h, 800px) + 16px); height: 336px; display: flex; flex-direction: column; justify-content: flex-end; left: calc((100% + 8px) / 5); width: calc(80% - 1.6px); }
+  .so.is-subs-all .so__subs .tags--wrap { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 9), auto); gap: 6px 8px; justify-items: start; }
+  .so.is-subs-all .so__subs .tag--glass { height: 32px; padding: 0 16px; font-size: 14px; }
+  .so.is-subs-all .so__go { position: absolute; left: calc(50% + 4px); bottom: 6px; margin: 0; }
+}
+.is-chips .acard .tag:hover, .is-chips .pcard .tag:hover, .is-chips .ncard__ptag:hover { background: var(--green) !important; color: var(--white) !important; }
