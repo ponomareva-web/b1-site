@@ -489,6 +489,7 @@
       const list = subs(d);
       ul.style.setProperty('--rows', Math.ceil((list.length + 1) / 2)); // в правой колонке всегда остаётся место под «Перейти в раздел»
       ul.innerHTML = list.map(t => `<li><a class="tag tag--glass" href="#">${t}</a></li>`).join('');
+      if (so.classList.contains('is-subs-all')) { const go = $('.so__go', box); if (go) { const li = document.createElement('li'); li.className = 'so__go-li'; li.appendChild(go.cloneNode(true)); ul.appendChild(li); } } // «Перейти в раздел» — сразу под списком правой колонки
       if (!reduce) { box.classList.remove('is-in'); void box.offsetWidth; box.classList.add('is-in'); }
     };
     const cur = () => ($('.tile:hover, .tile:focus-visible', svcList) || $('.tile.is-active', svcList) || {}).dataset?.dir || '1';
