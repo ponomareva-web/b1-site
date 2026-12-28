@@ -1630,3 +1630,9 @@ body:not(.fn-tri) .figure .fn { width: 12px; height: 12px; }
   .so.is-subs-all .so__subs li.so__go-li .so__go { margin: 0; }
 }
 .is-chips .acard .tag:hover, .is-chips .pcard .tag:hover, .is-chips .ncard__ptag:hover { background: var(--green) !important; color: var(--white) !important; }
+/* все направления: строго две колонки по сетке, длинный тег переносится */
+@media (min-width:1024px){
+  .so.is-subs-all .so__subs .tags--wrap { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .so.is-subs-all .so__subs .tags--wrap > li { max-width: 100%; min-width: 0; }
+  .so.is-subs-all .so__subs .tag--glass { height: auto; min-height: 32px; padding: 7px 16px; white-space: normal; line-height: 18px; max-width: 100%; text-align: left; }
+}
