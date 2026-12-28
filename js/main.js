@@ -409,18 +409,16 @@
   /* ---------- Услуги и отрасли: по клику на заголовок — вариант «все 12 отраслей в две строки» ---------- */
   const soTitle = $('.so__title');
   if (soTitle) {
-    // по кругу: обычный → услуги со всеми отделами в 2 колонки → все 12 отраслей → обычный
-    let soI = 0;
+    // клик по заголовку переключает вариант только текущей вкладки: в услугах — все отделы в 2 колонки, в отраслях — все 12 отраслей
     const t = () => {
       const s = $('#so'), all = $('[data-so="all"]', s);
-      soI = (soI + 1) % 3;
-      s.classList.toggle('is-subs-all', soI === 1);
-      s.classList.toggle('is-grid', soI === 2);
-      const tab = soI === 2 ? 'industries' : 'services';
-      if (s.dataset.state !== tab) { const b = $(`[data-so-tab="${tab}"]`, s); b && b.click(); }
-      if (soI === 1) { const c = $('.tiles--svc .tile[data-dir="2"]', s); c && c.click(); }
-      s.dispatchEvent(new Event('subs:mode'));
-      setTimeout(() => { if (all) all.textContent = soI === 2 ? 'Перейти в раздел' : (s.dataset.state === 'industries' ? 'Все отрасли' : 'Все услуги'); }, 400);
+      if (s.dataset.state === 'industries') {
+        s.classList.toggle('is-grid');
+        if (all) all.textContent = s.classList.contains('is-grid') ? 'Перейти в раздел' : 'Все отрасли';
+      } else {
+        s.classList.toggle('is-subs-all');
+        s.dispatchEvent(new Event('subs:mode'));
+      }
     };
     soTitle.addEventListener('click', t);
     soTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
@@ -451,7 +449,7 @@
     const swap = () => {
       $('[data-so="num"]', so).textContent = d.num;
       $('[data-so="cap"]', so).textContent = d.cap;
-      $('[data-so="all"]', so).textContent = d.all;
+      $('[data-so="all"]', so).textContent = (key === 'industries' && so.classList.contains('is-grid')) ? 'Перейти в раздел' : d.all;
       so.dataset.counter = key;
     };
     if (reduce) { swap(); return; }
