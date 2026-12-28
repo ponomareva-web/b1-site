@@ -66,9 +66,17 @@
   /* ---------- «В фокусе»: смена вида тегов по клику на заголовок ---------- */
 
   /* ---------- п.7: вариант карточек с единой структурой — клик по заголовку «Актуального» / «Проектов» ---------- */
-  [['.projects__title', '#projects', 'is-u']].forEach(([t, sec, cls]) => {
+  // ОС 28.12: теги-кнопки вторым вариантом. «Актуальное», «Новости» — клик по заголовку; «Проекты» — 4 состояния по кругу
+  const prState = [['is-u'], ['is-u', 'is-chips'], [], ['is-chips']];
+  let prI = 0;
+  [['.actual__title', '#actual', 'is-chips'], ['.news__title', '#news', 'is-chips'], ['.projects__title', '#projects', null]].forEach(([t, sec, cls]) => {
     const el = $(t); if (!el) return;
-    const go = () => $(sec).classList.toggle(cls);
+    const go = () => {
+      const s = $(sec);
+      if (cls) { s.classList.toggle(cls); return; }
+      prI = (prI + 1) % prState.length;
+      s.classList.remove('is-u', 'is-chips'); prState[prI].forEach(c => s.classList.add(c));
+    };
     el.addEventListener('click', go);
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
@@ -401,10 +409,18 @@
   /* ---------- Услуги и отрасли: по клику на заголовок — вариант «все 12 отраслей в две строки» ---------- */
   const soTitle = $('.so__title');
   if (soTitle) {
+    // по кругу: обычный → услуги со всеми отделами в 2 колонки → все 12 отраслей → обычный
+    let soI = 0;
     const t = () => {
-      const s = $('#so');
-      if (s.dataset.state !== 'industries') { const b = $('[data-so-tab="industries"]', s); b && b.click(); }
-      s.classList.toggle('is-grid');
+      const s = $('#so'), all = $('[data-so="all"]', s);
+      soI = (soI + 1) % 3;
+      s.classList.toggle('is-subs-all', soI === 1);
+      s.classList.toggle('is-grid', soI === 2);
+      const tab = soI === 2 ? 'industries' : 'services';
+      if (s.dataset.state !== tab) { const b = $(`[data-so-tab="${tab}"]`, s); b && b.click(); }
+      if (soI === 1) { const c = $('.tiles--svc .tile[data-dir="2"]', s); c && c.click(); }
+      s.dispatchEvent(new Event('subs:mode'));
+      setTimeout(() => { if (all) all.textContent = soI === 2 ? 'Перейти в раздел' : (s.dataset.state === 'industries' ? 'Все отрасли' : 'Все услуги'); }, 400);
     };
     soTitle.addEventListener('click', t);
     soTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
@@ -466,16 +482,19 @@
   const svcList = $('.tiles--svc');
   if (svcList) {
     const box = $('.so__subs'), ul = $('ul', box);
-    const subs = d => $$(`.msvc__list[data-dir="${d}"] ul a`).slice(0, 5).map(a => a.textContent);
+    const subs = d => { const a = $$(`.msvc__list[data-dir="${d}"] ul a`).map(a => a.textContent); return so.classList.contains('is-subs-all') ? a : a.slice(0, 5); };
     let shown = null;
-    const render = d => {
-      if (d === shown) return; shown = d;
-      ul.innerHTML = subs(d).map(t => `<li><a class="tag tag--glass" href="#">${t}</a></li>`).join('');
+    const render = (d, force) => {
+      if (d === shown && !force) return; shown = d;
+      const list = subs(d);
+      ul.style.setProperty('--rows', Math.ceil((list.length + 1) / 2)); // в правой колонке всегда остаётся место под «Перейти в раздел»
+      ul.innerHTML = list.map(t => `<li><a class="tag tag--glass" href="#">${t}</a></li>`).join('');
       if (!reduce) { box.classList.remove('is-in'); void box.offsetWidth; box.classList.add('is-in'); }
     };
     const cur = () => ($('.tile:hover, .tile:focus-visible', svcList) || $('.tile.is-active', svcList) || {}).dataset?.dir || '1';
     $$('.tile', svcList).forEach(t => ['mouseenter', 'mouseleave', 'focus', 'blur', 'click'].forEach(ev => t.addEventListener(ev, () => requestAnimationFrame(() => render(cur())))));
     render(cur());
+    so.addEventListener('subs:mode', () => render(cur(), true));
   }
 
   /* ---------- Фон «Услуг и отраслей» под отрасль ----------
@@ -515,6 +534,7 @@
   });
   $$('#actual-track, #so-track').forEach(track => {
     track.addEventListener('scroll', () => updateArrows(track), { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(() => updateArrows(track)).observe(track); // стрелки оживают, когда скрытая лента показывается
     window.addEventListener('resize', () => updateArrows(track));
     updateArrows(track);
   });
